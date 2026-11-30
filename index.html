@@ -183,12 +183,21 @@ label.f span{display:block;margin-bottom:6px}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;z-index:95;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 
-footer{background:var(--card);border-top:1px solid var(--line)}
-footer .wrap{padding:28px 18px;display:grid;gap:18px;grid-template-columns:1.3fr 1fr 1fr;font-size:14px}
-footer h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
-footer p{margin:0 0 4px;color:var(--ink2)}
-.copy{text-align:center;color:var(--mute);font-size:12.5px;padding:0 0 22px}
-@media(max-width:720px){footer .wrap{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#fff;position:relative}
+footer::before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--c) 0 25%,var(--m) 25% 50%,var(--y) 50% 75%,#fff 75%)}
+footer .wrap{padding:40px 18px 30px;display:grid;gap:30px;grid-template-columns:1.25fr 1fr 1fr 1fr;font-size:15px}
+footer .logo-box{background:#fff;display:inline-block;padding:10px 14px;border-radius:12px;margin-bottom:14px}
+footer .logo-box .logo{height:42px;margin:0}
+footer .tag{margin:0;color:#fff;font-weight:700;font-size:15.5px;line-height:1.45;max-width:280px}
+footer h4{margin:0 0 14px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--y)}
+footer .it{display:flex;gap:11px;align-items:flex-start;margin:0 0 12px;color:#fff;font-weight:600;line-height:1.45;text-decoration:none}
+footer a.it:hover b{color:var(--c)}
+footer .it svg{width:20px;height:20px;flex:none;margin-top:1px;stroke:var(--c)}
+footer .it b{display:block;font-weight:800;font-size:16px;letter-spacing:.01em;transition:color .15s}
+footer .it small{display:block;color:#aeb3c5;font-weight:600;font-size:12.5px}
+.copy{border-top:1px solid rgba(255,255,255,.12);text-align:center;color:#aeb3c5;font-size:13px;font-weight:600;padding:16px 18px 90px;background:var(--ink)}
+@media(max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){footer .wrap{grid-template-columns:1fr;gap:24px}}
 
 /* tombol melayang WhatsApp & Instagram */
 .float-sos{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;gap:10px;align-items:center}
@@ -202,7 +211,7 @@ footer p{margin:0 0 4px;color:var(--ink2)}
 @keyframes pulse{to{transform:scale(1.5);opacity:0}}
 @media(max-width:560px){.float-sos{right:12px;bottom:12px}.float-sos a{width:50px;height:50px}.float-sos svg{width:27px;height:27px}}
 @media(prefers-reduced-motion:reduce){.float-sos .f-wa::before{animation:none}}
-.copy{padding-bottom:90px}
+
 </style>
 </head>
 <body>
@@ -334,9 +343,23 @@ footer p{margin:0 0 4px;color:var(--ink2)}
 
 <footer>
   <div class="wrap">
-    <div><img class="logo" src="logo.png" alt="Cirrus Digital Printing"><p id="fTag"></p></div>
-    <div><h4>Alamat</h4><p id="fAlamat"></p></div>
-    <div><h4>Jam buka & kontak</h4><p id="fJam"></p><p id="fWa"></p></div>
+    <div>
+      <div class="logo-box"><img class="logo" src="logo.png" alt="Cirrus Digital Printing"></div>
+      <p class="tag" id="fTag"></p>
+    </div>
+    <div>
+      <h4>Alamat</h4>
+      <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="fAlamat"></span></div>
+    </div>
+    <div>
+      <h4>Jam Operasional</h4>
+      <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="fJam"></span></div>
+    </div>
+    <div>
+      <h4>Hubungi Kami</h4>
+      <a class="it" id="fWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg><span><small>WhatsApp</small><b id="fWaNo"></b></span></a>
+      <a class="it" id="fIgLink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg><span><small>Instagram</small><b>@cirrusdigitalprinting</b></span></a>
+    </div>
   </div>
   <div class="copy" id="fCopy"></div>
 </footer>
@@ -417,10 +440,11 @@ function copy(t){try{navigator.clipboard.writeText(t).then(function(){toast('Dis
 $('fTag').textContent=INFO.tagline;
 $('hTitle').textContent=INFO.judul; $('hSub').textContent=INFO.subjudul;
 $('hBadges').innerHTML=INFO.keunggulan.map(function(k){return '<span>✓ '+esc(k)+'</span>'}).join('');
-$('fAlamat').textContent=INFO.alamat; $('fJam').textContent=INFO.jam; $('fWa').textContent='WhatsApp '+INFO.wa;
-$('fCopy').textContent='© '+new Date().getFullYear()+' '+INFO.nama;
+$('fAlamat').textContent=INFO.alamat; $('fJam').textContent=INFO.jam;
+$('fWaNo').textContent=String(INFO.wa).replace(/^(\d{4})(\d{4})(\d+)$/,'$1-$2-$3'); $('fWa').href=waLink(INFO.pesanWa);
+$('fCopy').textContent='© '+new Date().getFullYear()+' '+INFO.nama+'. All rights reserved.';
 $('fWaBtn').href=waLink(INFO.pesanWa);
-$('fIg').href=INFO.instagram;
+$('fIg').href=INFO.instagram; $('fIgLink').href=INFO.instagram;
 $('noteWa').href=waLink(INFO.pesanWa);
 $('bWa').href=waLink(INFO.pesanWa);
 $('cWa').href=waLink('Hallo Admin Cirrus, saya mau konfirmasi pembayaran.');

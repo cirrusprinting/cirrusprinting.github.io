@@ -135,6 +135,12 @@ label.f span{display:block;margin-bottom:6px}
 .nominal{background:#fff0f7;border:1px solid #ffc2df;border-radius:14px;padding:16px 18px;margin:14px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .nominal small{display:block;font-size:13px;font-weight:700;color:var(--ink2)}
 .nominal b{display:block;font-size:30px;letter-spacing:-.02em;color:var(--m);line-height:1.15}
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+.inv>div{background:#f7f8fb;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.inv small{display:block;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.inv b{display:block;font-size:20px;letter-spacing:.06em;margin-top:2px;font-variant-numeric:tabular-nums}
+.sukses{background:var(--okbg);border:1px solid #bfe6d2;border-radius:var(--r);padding:16px 18px}
+.sukses b{color:var(--ok);font-size:16px}
 
 /* popup */
 .pop-ov{position:fixed;inset:0;background:rgba(15,18,30,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;animation:fd .2s}
@@ -276,7 +282,7 @@ footer p{margin:0 0 4px;color:var(--ink2)}
           <div class="card pad" style="text-align:center">
             <h3 style="margin:0 0 12px">QRIS</h3>
             <img src="foto/qris.jpg" alt="QRIS Cirrus Digital Printing" style="width:100%;max-width:280px;display:block;margin:0 auto;border-radius:12px;border:1px solid #e4e7ef">
-            <a class="btn sm" href="foto/qris.jpg" download="QRIS-Cirrus.png" style="margin-top:12px">Simpan gambar QRIS</a>
+            <a class="btn sm" href="foto/qris.jpg" download="QRIS-Cirrus.jpg" style="margin-top:12px">Simpan gambar QRIS</a>
             <p class="muted" style="font-size:13px;margin:12px 0 0">Bisa dibayar dengan semua e-wallet & m-banking.</p>
           </div>
           <div class="card pad">
@@ -342,7 +348,6 @@ var ORDER_URL = 'order/';
 var API_URL = 'https://script.google.com/macros/s/AKfycbwa6lJbvoLVHZXk_RHkzt3ln5Mpf14NIRJbJ2ZeGUEeJ0f078I97wxjutpIHY65lqW7/exec';
 
 var REKENING = [
-
   { bank:'DANA',    nomor:'0881080007701',  nama:'Cirrus Digital Printing', warna:'#118ee9' }
 ];
 /* ================================================================= */
@@ -520,8 +525,10 @@ function cekPembayaran(o){
   return '';
 }
 
-/* ---------- PROSES PEMBAYARAN → nominal yang harus dibayar ---------- */
+/* ---------- PROSES PEMBAYARAN → kode order, no HP & nominal yang harus dibayar ---------- */
+function hpSamar(h2){return '08xxxxxx'+String(h2||'').slice(-2)}
 function htmlBayar(o){
+  var h2=$('bHp').value.trim();
   $('bWa').href=waLink('Hallo Cirrus, saya mau kirim bukti bayar untuk kode order '+o.kode+' a.n. '+o.nama+' sebesar '+rp(o.sisa)+'.');
   var items=o.items.map(function(x){
     return '<div class="line"><span>'+esc(x.produk)+'<br><span class="muted" style="font-size:13px">'+esc(x.ukuran)+' × '+esc(x.qty)+'</span></span><b>'+rp(x.total)+'</b></div>';
@@ -532,12 +539,14 @@ function htmlBayar(o){
   }else if(!o.sisa){
     atas='<p style="margin:14px 0 0"><span class="pill p-ok">Lunas</span> <span class="muted" style="font-size:13.5px">Tidak ada tagihan yang perlu dibayar. Terima kasih!</span></p>';
   }else{
-    atas='<div class="nominal"><div style="flex:1"><small>'+(o.dibayar?'Sisa yang perlu dibayar':'Total yang perlu dibayar')+'</small><b>'+rp(o.sisa)+'</b></div>'+
+    atas='<div class="nominal"><div style="flex:1"><small>'+(o.dibayar?'Sisa yang harus dibayarkan':'Nominal yang harus dibayarkan')+'</small><b>'+rp(o.sisa)+'</b></div>'+
       '<button class="btn sm" type="button" data-n="'+o.sisa+'">Salin nominal</button></div>'+
-      '<p class="muted" style="margin:0;font-size:13px">Transfer sesuai nominal di atas ke rekening atau QRIS di samping.</p>';
+      '<p class="muted" style="margin:0;font-size:13px">Transfer tepat sesuai nominal di atas ke rekening atau QRIS di samping.</p>';
   }
-  return '<div class="card pad"><h3 style="margin:0">Tagihan <span class="code">#'+esc(o.kode)+'</span></h3>'+
-    '<p class="muted" style="margin:4px 0 0;font-size:13.5px">a.n. '+esc(o.nama)+' · '+o.items.length+' item</p>'+atas+
+  return '<div class="card pad"><h3 style="margin:0">Tagihan Pembayaran</h3>'+
+    '<p class="muted" style="margin:4px 0 0;font-size:13.5px">a.n. '+esc(o.nama)+' · '+o.items.length+' item · '+tglId(o.tanggal)+'</p>'+
+    '<div class="inv"><div><small>Kode Order</small><b>#'+esc(o.kode)+'</b></div><div><small>No. HP</small><b>'+esc(hpSamar(h2))+'</b></div></div>'+
+    atas+
     '<div style="margin-top:12px">'+items+'</div>'+
     '<div class="line"><span><b>Total pesanan</b></span><b>'+rp(o.total)+'</b></div>'+
     (o.dibayar?'<div class="line"><span>Sudah dibayar</span><b style="color:var(--ok)">'+rp(o.dibayar)+'</b></div>':'')+
@@ -554,6 +563,22 @@ $('rekList').innerHTML=REKENING.map(function(r){
   return '<div class="pay"><span class="bank" style="background:'+esc(r.warna||'#151827')+'">'+esc(r.bank)+'</span><div style="flex:1;min-width:0"><b style="font-variant-numeric:tabular-nums;letter-spacing:.02em">'+esc(r.nomor)+'</b><div class="muted" style="font-size:13px">a.n. '+esc(r.nama)+'</div></div><button class="btn sm" data-n="'+esc(r.nomor)+'">Salin</button></div>';
 }).join('');
 $('rekList').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(b)copy(b.dataset.n)});
+
+/* ---------- datang dari halaman order (setelah checkout): tagihan langsung tampil ---------- */
+(function(){
+  var q=new URLSearchParams(location.search),k=q.get('kode')||'',h=q.get('hp')||'';
+  if(!/^\d{4}$/.test(k)||!/^\d{2}$/.test(h))return;
+  history.replaceState(null,'',location.pathname+'#proses');   // kode tidak tertinggal di alamat
+  show('proses');
+  $('bKode').value=k;$('bHp').value=h;
+  if(q.get('baru')){
+    $('fBayar').insertAdjacentHTML('beforebegin','<div class="sukses"><b>✓ Pesanan berhasil dibuat!</b>'+
+      '<p style="margin:6px 0 0">Kode order Anda: <span class="code" style="font-size:18px">#'+esc(k)+'</span><br>'+
+      '<span class="muted" style="font-size:13px">Simpan kode ini untuk Lacak Pesanan & Cek Pembayaran.</span></p></div>');
+  }
+  jalankan('fBayar','bKode','bHp','bHasil',htmlBayar);
+  setTimeout(function(){$('bayar').scrollIntoView({behavior:'smooth'})},200);
+})();
 </script>
 </body>
 </html>

@@ -141,6 +141,17 @@ label.f span{display:block;margin-bottom:6px}
 .inv b{display:block;font-size:20px;letter-spacing:.06em;margin-top:2px;font-variant-numeric:tabular-nums}
 .sukses{background:var(--okbg);border:1px solid #bfe6d2;border-radius:var(--r);padding:16px 18px}
 .sukses b{color:var(--ok);font-size:16px}
+.info-ok{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#e0f9fc;border:1px solid #a8eef5;border-radius:var(--r);padding:16px 18px}
+.info-ok .ic{width:34px;height:34px;flex:none;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:800}
+.info-ok div{flex:1;min-width:200px;font-weight:700}
+
+/* running text */
+.marquee{overflow:hidden;background:var(--ink);color:var(--y);border-radius:12px;padding:10px 0;margin-bottom:16px;white-space:nowrap;font-weight:700;font-size:14px}
+.marquee span{display:inline-block;animation:mq 26s linear infinite}
+.marquee i{font-style:normal;padding:0 40px}
+.marquee:hover span{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee span{animation:none}}
 
 /* popup */
 .pop-ov{position:fixed;inset:0;background:rgba(15,18,30,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;animation:fd .2s}
@@ -233,6 +244,7 @@ footer p{margin:0 0 4px;color:var(--ink2)}
   <!-- ============ PEMBAYARAN ============ -->
   <section id="bayar" class="hide">
     <div class="sec-head"><div><h2>Pembayaran</h2><p>Cek status pembayaran atau lakukan pembayaran pesanan Anda.</p></div></div>
+    <div class="marquee" role="note" aria-label="INVOICE hanya akan muncul jika Pembayaran sudah terkonfirmasi"><span aria-hidden="true"><i>📄 INVOICE hanya akan muncul jika Pembayaran sudah terkonfirmasi</i><i>📄 INVOICE hanya akan muncul jika Pembayaran sudah terkonfirmasi</i><i>📄 INVOICE hanya akan muncul jika Pembayaran sudah terkonfirmasi</i><i>📄 INVOICE hanya akan muncul jika Pembayaran sudah terkonfirmasi</i></span></div>
     <nav class="subtabs" id="payTabs">
       <button data-p="cek" class="on">Cek Pembayaran</button>
       <button data-p="proses">Proses Pembayaran</button>
@@ -438,6 +450,7 @@ function digits(el){el.addEventListener('input',function(){this.value=this.value
 
 var BULAN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 function tglId(s){if(!s)return '-';var p=String(s).split('-');return p.length<3?s:(+p[2])+' '+BULAN[+p[1]-1]+' '+p[0]}
+function hpSamar(h2){return '08xxxxxx'+String(h2||'').slice(-2)}
 
 // notifikasi kuning dengan tanda seru merah
 function alertSalah(pesan){
@@ -509,12 +522,16 @@ function popup(html){
 function tutupPopup(){var d=$('popOv');if(d)d.remove()}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupPopup()});
 
-/* ---------- CEK PEMBAYARAN → popup ---------- */
+/* ---------- CEK PEMBAYARAN → popup (+ invoice jika sudah OK) ---------- */
+var ORDER_OK=null;   // data order terakhir yang sudah terkonfirmasi (untuk invoice)
 function cekPembayaran(o){
   if(o.konfirmasi){
+    ORDER_OK=o;
     popup('<div class="big ok">'+IKON_OK+'</div><h3 style="color:var(--ok)">PEMBAYARAN DITERIMA</h3>'+
       '<p>Terima kasih '+esc(o.nama)+', pembayaran untuk order <span class="code">#'+esc(o.kode)+'</span> sudah kami terima.</p>'+
-      '<div class="acts"><button class="btn pri block" data-tutup>Tutup</button></div>');
+      '<div class="acts"><button class="btn wa block" id="btnInvoice">📄 Unduh / Cetak Invoice (PDF)</button>'+
+      '<button class="btn block" data-tutup>Tutup</button></div>');
+    $('btnInvoice').onclick=function(){bukaInvoice(ORDER_OK,$('cHp').value.trim())};
   }else{
     var wa=waLink('Hallo Admin Cirrus, saya mau konfirmasi pembayaran untuk kode order '+o.kode+' a.n. '+o.nama+'.');
     popup('<div class="big wait">'+IKON_WAIT+'</div><h3>Belum Terkonfirmasi</h3>'+
@@ -526,9 +543,13 @@ function cekPembayaran(o){
 }
 
 /* ---------- PROSES PEMBAYARAN → kode order, no HP & nominal yang harus dibayar ---------- */
-function hpSamar(h2){return '08xxxxxx'+String(h2||'').slice(-2)}
 function htmlBayar(o){
   var h2=$('bHp').value.trim();
+  if(o.konfirmasi){
+    return '<div class="info-ok"><span class="ic">✓</span><div>Kode ini tidak memiliki tagihan, silahkan lacak pesanan.'+
+      '<div class="muted" style="font-weight:500;font-size:13px;margin-top:2px">Pembayaran order #'+esc(o.kode)+' sudah terkonfirmasi. Invoice bisa diunduh di menu Cek Pembayaran.</div></div>'+
+      '<button class="btn pri sm" type="button" data-lacak="'+esc(o.kode)+'" data-hp="'+esc(h2)+'">Lacak Pesanan</button></div>';
+  }
   $('bWa').href=waLink('Hallo Cirrus, saya mau kirim bukti bayar untuk kode order '+o.kode+' a.n. '+o.nama+' sebesar '+rp(o.sisa)+'.');
   var items=o.items.map(function(x){
     return '<div class="line"><span>'+esc(x.produk)+'<br><span class="muted" style="font-size:13px">'+esc(x.ukuran)+' × '+esc(x.qty)+'</span></span><b>'+rp(x.total)+'</b></div>';
@@ -552,7 +573,52 @@ function htmlBayar(o){
     (o.dibayar?'<div class="line"><span>Sudah dibayar</span><b style="color:var(--ok)">'+rp(o.dibayar)+'</b></div>':'')+
     '</div>';
 }
-$('bHasil').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(b)copy(b.dataset.n)});
+$('bHasil').addEventListener('click',function(e){
+  var b=e.target.closest('[data-n]');if(b)return copy(b.dataset.n);
+  var l=e.target.closest('[data-lacak]');
+  if(l){location.hash='lacak';$('lKode').value=l.dataset.lacak;$('lHp').value=l.dataset.hp;jalankan('fLacak','lKode','lHp','lHasil',htmlLacak)}
+});
+
+/* ---------- INVOICE (hanya untuk pembayaran yang sudah terkonfirmasi) ---------- */
+function bukaInvoice(o,h2){
+  if(!o||!o.konfirmasi)return toast('Invoice hanya tersedia jika pembayaran sudah terkonfirmasi');
+  var base=location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'');
+  var noInv='INV-'+String(o.tanggal||'').replace(/-/g,'')+'-'+o.kode;
+  var baris=o.items.map(function(x,i){
+    return '<tr><td>'+(i+1)+'</td><td>'+esc(x.produk)+'</td><td>'+esc(x.ukuran)+'</td><td class="c">'+esc(x.qty)+'</td><td class="r">'+rp(x.harga)+'</td><td class="r">'+rp(x.total)+'</td></tr>';
+  }).join('');
+  var html=('<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invoice '+noInv+'</title><style>'+
+    '*{box-sizing:border-box}body{margin:0;background:#eef0f5;font:13.5px/1.5 Arial,Helvetica,sans-serif;color:#151827}'+
+    '.page{max-width:800px;margin:20px auto;background:#fff;padding:36px 40px;position:relative;overflow:hidden}'+
+    '.cmyk{height:6px;background:linear-gradient(90deg,#04d2e6 0 25%,#ff0e82 25% 50%,#ffcc00 50% 75%,#151827 75%);margin:-36px -40px 28px}'+
+    '.top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.top img{height:52px}'+
+    'h1{margin:0;font-size:30px;letter-spacing:.06em;text-align:right}.no{text-align:right;color:#4a5068}'+
+    '.box{display:flex;gap:20px;flex-wrap:wrap;margin:26px 0 18px}.box>div{flex:1;min-width:200px;background:#f4f5f9;border-radius:10px;padding:12px 14px}'+
+    '.box small{display:block;color:#8a90a6;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em}'+
+    'table{width:100%;border-collapse:collapse}th{background:#151827;color:#fff;text-align:left;padding:9px 8px;font-size:12px}td{padding:9px 8px;border-bottom:1px solid #e4e7ef;vertical-align:top}'+
+    '.r{text-align:right;white-space:nowrap}.c{text-align:center}'+
+    '.totwrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:14px}.tot{width:290px;max-width:100%}.tot div{display:flex;justify-content:space-between;padding:6px 0}.tot .g{border-top:2px solid #151827;font-size:17px;font-weight:800}'+
+    '.stamp{transform:rotate(-12deg);border:4px solid #14915f;color:#14915f;font-weight:800;font-size:30px;letter-spacing:.12em;padding:6px 18px;border-radius:10px;opacity:.85;margin-left:20px}'+
+    '.foot{margin-top:30px;padding-top:14px;border-top:1px dashed #c9cdd8;color:#4a5068;font-size:12.5px}'+
+    '.bar{max-width:800px;margin:16px auto 0;text-align:center}.bar button{background:#ff0e82;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer}'+
+    '@media print{body{background:#fff}.page{margin:0;max-width:none;padding:24px 28px}.cmyk{margin:-24px -28px 22px}.bar{display:none}}'+
+    '@media(max-width:600px){.page{padding:24px 18px}.cmyk{margin:-24px -18px 20px}h1,.no{text-align:left}.stamp{font-size:22px}}'+
+    '</style></head><body>'+
+    '<div class="bar"><button onclick="print()">📄 Simpan sebagai PDF / Cetak</button></div>'+
+    '<div class="page"><div class="cmyk"></div>'+
+    '<div class="top"><div><img src="'+base+'logo.png" alt="Cirrus"><div style="margin-top:8px;color:#4a5068">'+esc(INFO.alamat)+'<br>WhatsApp '+esc(INFO.wa)+'</div></div>'+
+    '<div><h1>INVOICE</h1><div class="no"><b>'+noInv+'</b><br>Tanggal: '+tglId(o.tanggal)+'</div></div></div>'+
+    '<div class="box"><div><small>Ditagihkan kepada</small><b>'+esc(o.nama)+'</b><br>No. HP: '+esc(hpSamar(h2))+'</div>'+
+    '<div><small>Kode Order</small><b style="font-size:18px">#'+esc(o.kode)+'</b><br>Status: <b style="color:#14915f">Pembayaran terkonfirmasi</b></div></div>'+
+    '<table><thead><tr><th>No</th><th>Produk</th><th>Ukuran</th><th class="c">Qty</th><th class="r">Harga</th><th class="r">Subtotal</th></tr></thead><tbody>'+baris+'</tbody></table>'+
+    '<div class="totwrap"><div class="stamp">LUNAS</div><div class="tot"><div><span>Subtotal</span><b>'+rp(o.total)+'</b></div><div class="g"><span>TOTAL</span><span>'+rp(o.total)+'</span></div><div style="color:#14915f"><span>Status</span><b>LUNAS ✓</b></div></div></div>'+
+    '<div class="foot">Terima kasih telah mempercayakan cetakan Anda kepada <b>'+esc(INFO.nama)+'</b>.<br>Pantau progres pesanan di <b>cirrusprinting.github.io</b> → Lacak Pesanan (kode order + 2 digit terakhir no. HP).<br>Invoice ini dibuat otomatis dan sah tanpa tanda tangan.</div>'+
+    '</div><scr'+'ipt>window.onload=function(){setTimeout(function(){print()},400)}</scr'+'ipt></body></html>');
+  var url=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  var w=window.open(url,'_blank');
+  if(!w){location.href=url;return}   // pop-up diblokir → buka di tab yang sama
+  setTimeout(function(){URL.revokeObjectURL(url)},60000);
+}
 
 $('fLacak').addEventListener('submit',function(e){e.preventDefault();jalankan('fLacak','lKode','lHp','lHasil',htmlLacak)});
 $('fCek').addEventListener('submit',function(e){e.preventDefault();jalankan('fCek','cKode','cHp','cHasil',cekPembayaran)});

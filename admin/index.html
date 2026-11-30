@@ -114,6 +114,19 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}
 .itemrow{display:grid;grid-template-columns:2fr 1.2fr .6fr 1fr auto;gap:6px;margin-bottom:6px}
 @media(max-width:520px){.itemrow{grid-template-columns:1fr 1fr}}
 .riw{font-size:13px;border-left:3px solid var(--c);padding-left:10px}
+
+/* proses orderan */
+.seg{display:inline-flex;background:#eceef4;border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:6px 11px;border-radius:8px;font-weight:700;font-size:12.5px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.seg button:hover{background:#fff}
+.seg button.on{color:#fff;cursor:default}
+.seg button.on.s-belum{background:var(--bad)}
+.seg button.on.s-ok{background:var(--ok)}
+.seg button.on.s-terima{background:var(--ink)}
+.seg button.on.s-proses{background:var(--m)}
+.seg button.on.s-siap{background:var(--ok)}
+#tblProses td{vertical-align:middle}
+#tblProses .kode{font-size:14px;padding:2px 8px}
 .riw div{padding:2px 0}
 </style>
 </head>
@@ -150,6 +163,7 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}
   <main class="wrap" style="padding-bottom:60px">
     <nav class="tabs" id="tabs">
       <button data-t="ringkasan" class="on">Ringkasan</button>
+      <button data-t="prosesorderan">Proses Orderan</button>
       <button data-t="order">Order</button>
       <button data-t="kas">Kas Keluar Masuk</button>
       <button data-t="talangan">Talangan</button>
@@ -163,6 +177,24 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}
       <div class="stats" id="statNow"></div>
       <div class="row-head" style="margin-top:24px"><h2>Order per Status</h2></div>
       <div class="chips" id="statStatus"></div>
+    </section>
+
+    <!-- PROSES ORDERAN -->
+    <section data-p="prosesorderan" class="hide">
+      <div class="row-head"><h2>Proses Orderan</h2>
+        <div class="r">
+          <input class="in" id="pCari" placeholder="Cari kode / nama / HP" style="width:200px">
+          <select class="in" id="pFilter" style="width:auto">
+            <option value="aktif">Belum beres</option>
+            <option value="belumbayar">Pembayaran belum OK</option>
+            <option value="belumsiap">Belum siap</option>
+            <option value="semua">Semua</option>
+          </select>
+        </div></div>
+      <div class="card pad">
+        <p class="muted" style="margin:0 0 12px;font-size:13px">Klik tombol untuk mengubah. <b>Pembayaran OK</b> → pelanggan melihat "PEMBAYARAN DITERIMA". <b>Progress</b> → langsung tampil di Lacak Pesanan.</p>
+        <div class="tbl-wrap"><table id="tblProses"><thead><tr><th>Kode</th><th>Pelanggan</th><th>Tanggal</th><th style="text-align:right">Total</th><th>Pembayaran</th><th>Progress</th></tr></thead><tbody id="prosesBody"></tbody></table></div>
+      </div>
     </section>
 
     <!-- ORDER -->
@@ -372,7 +404,7 @@ function grupOrder() {
       g[k] = {
         kode: k, nama: o['Nama Pelanggan'], hp: String(o['No. HP'] || ''), tanggal: o['Tanggal'],
         deadline: o['Deadline'], status: o['Status Order'], sumber: o['Sumber Order'],
-        sumberModal: o['Sumber Modal'], riwayat: o['Riwayat'],
+        sumberModal: o['Sumber Modal'], riwayat: o['Riwayat'], konfirmasi: false,
         items: [], total: 0, dibayar: 0, modal: 0, urut: i
       };
       urut.push(g[k]);
@@ -382,6 +414,7 @@ function grupOrder() {
     x.total += num(o['Total']);
     x.dibayar += num(o['Dibayar']);
     x.modal += num(o['Modal (HPP)']);
+    if (String(o['Konfirmasi Bayar'] || '').trim().toUpperCase() === 'OK') x.konfirmasi = true;
     x.urut = i;
   });
   urut.forEach(function (x) {
@@ -394,17 +427,25 @@ function grupOrder() {
 }
 
 /* ---------- tab ---------- */
+// buka tab sesuai alamat, mis. cirrusprinting.github.io/admin/#prosesorderan
+function bukaTab(t) {
+  var ada = Array.prototype.some.call($('tabs').children, function (b) { return b.dataset.t === t; });
+  S.tab = ada ? t : 'ringkasan';
+  Array.prototype.forEach.call($('tabs').children, function (x) { x.classList.toggle('on', x.dataset.t === S.tab); });
+  document.querySelectorAll('[data-p]').forEach(function (p) { p.classList.toggle('hide', p.dataset.p !== S.tab); });
+}
 $('tabs').addEventListener('click', function (e) {
   var b = e.target.closest('button');
   if (!b) return;
-  S.tab = b.dataset.t;
-  Array.prototype.forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); });
-  document.querySelectorAll('[data-p]').forEach(function (p) { p.classList.toggle('hide', p.dataset.p !== S.tab); });
+  history.replaceState(null, '', '#' + b.dataset.t);
+  bukaTab(b.dataset.t);
 });
+window.addEventListener('hashchange', function () { bukaTab(location.hash.slice(1)); });
+bukaTab(location.hash.slice(1));
 
 $('bulan').value = hariIni().slice(0, 7);
 $('kTgl').value = hariIni();
-['bulan', 'cari', 'fStatus'].forEach(function (id) { $(id).addEventListener('input', render); });
+['bulan', 'cari', 'fStatus', 'pCari', 'pFilter'].forEach(function (id) { $(id).addEventListener('input', render); });
 
 function siapkanPilihan() {
   var p = S.data.pilihan;
@@ -423,6 +464,7 @@ function siapkanPilihan() {
 function render() {
   if (!S.data) return;
   renderRingkasan();
+  renderProses();
   renderOrder();
   renderKas();
   renderTalangan();
@@ -465,6 +507,92 @@ function renderRingkasan() {
     return '<span class="chip">' + esc(s) + ': ' + g.filter(function (x) { return x.status === s; }).length + '</span>';
   }).join('');
 }
+
+/* ---------- PROSES ORDERAN ---------- */
+// 3 tahap progress → status di Sheet
+var PROGRESS = [
+  { id: 'terima', label: 'Diterima',           status: 'Diterima' },
+  { id: 'proses', label: 'Diproses',           status: 'Produksi' },
+  { id: 'siap',   label: 'Siap Diambil/Kirim', status: 'Siap Diambil' }
+];
+function tahap(status) {
+  if (status === 'Diterima' || !status) return 'terima';
+  if (status === 'Siap Diambil' || status === 'Selesai') return 'siap';
+  return 'proses';   // Desain, Menunggu Approval, Produksi, Finishing
+}
+
+function renderProses() {
+  var q = $('pCari').value.trim().toLowerCase(), f = $('pFilter').value;
+  var list = grupOrder().filter(function (x) {
+    if (f !== 'semua' && x.batal) return false;
+    if (f === 'aktif' && x.konfirmasi && x.status === 'Selesai') return false;
+    if (f === 'belumbayar' && x.konfirmasi) return false;
+    if (f === 'belumsiap' && tahap(x.status) === 'siap') return false;
+    return !q || (x.kode + ' ' + x.nama + ' ' + x.hp).toLowerCase().indexOf(q) > -1;
+  });
+  $('prosesBody').innerHTML = list.length ? list.slice(0, 150).map(function (x) {
+    var k = esc(x.kode), th = tahap(x.status);
+    return '<tr>' +
+      '<td><span class="kode">' + k + '</span></td>' +
+      '<td><b>' + esc(x.nama) + '</b><div class="muted" style="font-size:12px">' + esc(x.hp) + (x.batal ? ' · <span style="color:var(--bad)">Dibatalkan</span>' : '') + '</div></td>' +
+      '<td style="white-space:nowrap">' + tglId(x.tanggal) + '</td>' +
+      '<td class="n">' + rp(x.total) + (x.sisa ? '<div class="minus" style="font-size:12px">sisa ' + rp(x.sisa) + '</div>' : '<div class="plus" style="font-size:12px">lunas</div>') + '</td>' +
+      '<td><div class="seg">' +
+        '<button class="s-belum' + (x.konfirmasi ? '' : ' on') + '" data-bayar="0" data-k="' + k + '">Belum</button>' +
+        '<button class="s-ok' + (x.konfirmasi ? ' on' : '') + '" data-bayar="1" data-k="' + k + '">OK</button>' +
+      '</div></td>' +
+      '<td><div class="seg">' + PROGRESS.map(function (p) {
+        return '<button class="s-' + p.id + (th === p.id ? ' on' : '') + '" data-prog="' + p.id + '" data-k="' + k + '">' + p.label + '</button>';
+      }).join('') + '</div></td>' +
+    '</tr>';
+  }).join('') : '<tr><td colspan="6" class="empty">Tidak ada order' + (q ? ' yang cocok' : ' di daftar ini') + '.</td></tr>';
+}
+
+$('prosesBody').addEventListener('click', function (e) {
+  var b = e.target.closest('button');
+  if (!b || b.classList.contains('on')) return;
+  var x = cariOrder(b.dataset.k);
+  if (!x) return;
+
+  // ----- progress -----
+  if (b.dataset.prog) {
+    var p = PROGRESS.filter(function (z) { return z.id === b.dataset.prog; })[0];
+    aksi('ubahOrder', { kode: x.kode, status: p.status }, x.kode + ' → ' + p.label);
+    return;
+  }
+
+  // ----- pembayaran: Belum -----
+  if (b.dataset.bayar === '0') {
+    if (!confirm('Batalkan konfirmasi pembayaran order ' + x.kode + '?\nPelanggan akan melihat status "Belum Terkonfirmasi".')) return;
+    aksi('konfirmasiBayar', { kode: x.kode, ok: false }, x.kode + ' → pembayaran Belum');
+    return;
+  }
+
+  // ----- pembayaran: OK -----
+  if (!x.sisa) { aksi('konfirmasiBayar', { kode: x.kode, ok: true }, x.kode + ' → pembayaran OK'); return; }
+  modal('Konfirmasi Pembayaran — ' + x.kode,
+    '<p style="margin:0 0 12px">' + esc(x.nama) + ' · Total ' + rp(x.total) + ' · Sisa <b class="minus">' + rp(x.sisa) + '</b></p>' +
+    '<p style="margin:0 0 12px">Order ini masih ada sisa tagihan di catatan kas. Catat juga uang yang masuk?</p>' +
+    '<div class="fgrid">' +
+      '<label class="f"><span>Nominal diterima (Rp)</span><input class="in rp-in" inputmode="numeric" id="kfNom" value="' + ribu(x.sisa) + '"></label>' +
+      '<label class="f"><span>Metode</span><select class="in" id="kfMet"><option>Transfer</option><option>QRIS</option><option>Tunai</option></select></label>' +
+    '</div>',
+    '<button class="btn" onclick="tutup()">Batal</button>' +
+    '<button class="btn" id="kfSaja">OK saja</button>' +
+    '<button class="btn pink" id="kfCatat">OK + catat pembayaran</button>');
+  $('kfSaja').onclick = function () {
+    this.disabled = true;
+    aksi('konfirmasiBayar', { kode: x.kode, ok: true }, x.kode + ' → pembayaran OK').catch(function () {});
+  };
+  $('kfCatat').onclick = function () {
+    var nom = num($('kfNom').value);
+    if (!nom) return toast('Isi nominal yang diterima', true);
+    this.disabled = true;
+    api('bayar', { kode: x.kode, nominal: nom, tanggal: hariIni(), metode: $('kfMet').value })
+      .then(function () { return aksi('konfirmasiBayar', { kode: x.kode, ok: true }, x.kode + ' → pembayaran OK & tercatat di kas'); })
+      .catch(function (e) { toast(e.message, true); $('kfCatat').disabled = false; });
+  };
+});
 
 /* ---------- ORDER ---------- */
 function renderOrder() {

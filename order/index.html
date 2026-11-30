@@ -395,21 +395,22 @@ function hitung() {
   var fi = $('fFinish').value === '' ? null : j.finishing[+$('fFinish').value];
   if (j.kunci || b.kunci) { $('fHarga').value = '-'; $('calcInfo').innerHTML = 'Untuk produk ini silahkan hubungi WhatsApp.'; return null; }
   if (!P || !L) { $('fHarga').value = 'Rp 0'; $('calcInfo').innerHTML = 'Isi panjang & lebar untuk melihat perhitungan harga.'; return null; }
-  var luasPcs = P * L / 10000, luasTotal = luasPcs * q;
-  var luasBulat = bulatLuas(luasTotal), luasHit = Math.max(luasBulat, j.minLuas || 0);
+  // luas dihitung & dibulatkan PER LEMBAR, lalu dikali jumlah
+  var luasPcs = P * L / 10000;
+  var luasBulat = bulatLuas(luasPcs), luasHit = Math.max(luasBulat, j.minLuas || 0);
   var kel = 2 * (P + L) / 100;
   var hBahan = luasHit * b.harga;
-  var hFin = !fi ? 0 : fi.per === 'm2' ? fi.harga * luasHit : fi.per === 'keliling' ? fi.harga * kel * q : fi.harga * q;
-  var total = Math.ceil((hBahan + hFin) * w.x / 500) * 500;
-  var satuan = Math.round(total / q);
+  var hFin = !fi ? 0 : fi.per === 'm2' ? fi.harga * luasHit : fi.per === 'keliling' ? fi.harga * kel : fi.harga;
+  var satuan = Math.ceil((hBahan + hFin) * w.x / 500) * 500;
+  var total = satuan * q;
   $('fHarga').value = rp(satuan);
   $('calcInfo').innerHTML =
-    'Luas ' + (q > 1 ? fmtM2(luasPcs) + ' × ' + q + ' pcs = ' : '') + '<b>' + fmtM2(luasTotal) + '</b>' +
-    (luasHit !== luasTotal ? ' → dihitung <b>' + fmtM2(luasHit) + '</b>' + (luasHit > luasBulat ? ' (minimal order)' : ' (pembulatan)') : '') +
+    'Luas per lembar <b>' + fmtM2(luasPcs) + '</b>' +
+    (luasHit !== luasPcs ? ' → dihitung <b>' + fmtM2(luasHit) + '</b>' + (luasHit > luasBulat ? ' (minimal order)' : ' (pembulatan)') : '') +
     '<br>' + fmtM2(luasHit) + ' × ' + rp(b.harga) + '/m² = <b>' + rp(hBahan) + '</b>' +
     (fi && hFin ? ' · Finishing <b>' + rp(hFin) + '</b>' : '') +
     (w.x !== 1 ? ' · ' + esc(w.nama) + ' ×' + String(w.x).replace('.', ',') : '') +
-    '<br>Total item ini: <b>' + rp(total) + '</b>';
+    '<br>Harga satuan <b>' + rp(satuan) + '</b> × ' + q + ' pcs = <b>' + rp(total) + '</b>';
   return { jenis: j.nama, bahan: b.nama, waktu: w.nama, p: P, l: L, qty: q, luas: luasHit, finishing: fi ? fi.nama : '', harga: satuan, total: total, catatan: $('fCatatan').value.trim() };
 }
 ['fBahan', 'fWaktu', 'fP', 'fL', 'fQty', 'fFinish'].forEach(function (id) {

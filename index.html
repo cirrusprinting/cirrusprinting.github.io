@@ -92,6 +92,14 @@ main{padding:34px 0 60px}
 .prod .desc{color:var(--mute);font-size:13.5px;flex:1}
 .prod .price{font-size:21px;font-weight:800;letter-spacing:-.02em}
 .prod .price small{font-size:13px;font-weight:600;color:var(--mute)}
+.prod .old{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.prod .old s{font-weight:600}
+.prod .disk{background:var(--m);color:#fff;font-weight:800;font-size:11.5px;padding:2px 7px;border-radius:6px}
+.prod .thumb .tag.promo{background:var(--m);color:#fff}
+.prod .price.tanya{font-size:16px;color:var(--ink2)}
+.prod.skel .thumb{background:linear-gradient(90deg,#eceef4,#f6f7fa,#eceef4);background-size:200% 100%;animation:sk 1.2s linear infinite}
+.prod.skel .body i{display:block;height:12px;border-radius:6px;background:#eceef4;margin:4px 0}
+@keyframes sk{to{background-position:-200% 0}}
 .note{background:#f7f8fb;border:1px dashed #d6dae4;border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink2)}
 
 /* form */
@@ -337,12 +345,12 @@ var INFO = {
   pesanWa: 'Hallo Cirrus, saya mau order..'   // pesan otomatis untuk semua tombol WhatsApp
 };
 
+// Daftar produk, harga & diskon diambil OTOMATIS dari Sheet (admin → Daftar Produk).
+// Daftar di bawah hanya CADANGAN kalau Sheet belum bisa dihubungi.
+// foto: nama file gambar di folder "foto" pada repository GitHub. Jika file tidak ada → tampil ikon berwarna.
 var KATEGORI = ['Semua', 'Banner', 'Stiker', 'Cetak Kertas', 'Display'];
 
 var PRODUK = [
-  // kategori, nama, keterangan, harga, satuan, label (opsional),
-  // foto: nama file gambar di folder "foto" pada repository GitHub.
-  //       Jika file tidak ada / dikosongkan (''), otomatis tampil ikon berwarna.
   { kat:'Banner',       nama:'Banner Indoor',        ket:'Cetak tajam untuk dekorasi & promo di dalam ruangan.', harga:25000, satuan:'m²', label:'Terlaris', foto:'foto/banner-280.jpg' },
   { kat:'Banner',       nama:'Banner Outdoor',       ket:'Bahan tebal & tahan cuaca untuk dipasang di luar ruangan.', harga:35000, satuan:'m²',         foto:'foto/banner-340.jpg' },
   { kat:'Stiker',       nama:'Stiker Vinyl',         ket:'Stiker tahan air untuk label & branding.',      harga:85000, satuan:'m²',                   foto:'foto/stiker-vinyl.jpg' },
@@ -416,29 +424,82 @@ var ICONS={
   'Cetak Kertas':'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"><path d="M18 8h20l10 10v38H18z"/><path d="M38 8v10h10M25 32h16M25 40h16"/></svg>',
   'Display':'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"><rect x="20" y="6" width="24" height="42" rx="2"/><path d="M32 48v10M22 58l10-10 10 10"/></svg>'
 };
-var FILTER='Semua';
-$('chips').innerHTML=KATEGORI.map(function(k){return '<button data-k="'+esc(k)+'"'+(k===FILTER?' class="on"':'')+'>'+esc(k)+'</button>'}).join('');
+var FILTER='Semua', KARTU=PRODUK, PRODUK_KEY='cirrus_produk_v1';
+function drawChips(){
+  $('chips').innerHTML=KATEGORI.map(function(k){return '<button data-k="'+esc(k)+'"'+(k===FILTER?' class="on"':'')+'>'+esc(k)+'</button>'}).join('');
+}
 $('chips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;FILTER=b.dataset.k;Array.prototype.forEach.call(this.children,function(c){c.classList.toggle('on',c===b)});drawProduk()});
+function ikonKat(kat){var ci=Math.max(0,KATEGORI.indexOf(kat)-1)%4;return {bg:THEME[ci],svg:(ICONS[kat]||ICONS['Cetak Kertas']).replace(/#fff/g,(ci===0||ci===2)?'#151827':'#fff')}}
+function hargaHtml(p){
+  if(!(p.harga>0))return '<div class="price tanya">Tanya harga <small>via WhatsApp</small></div>';
+  return (p.diskon>0?'<div class="old"><s>'+rp(p.jual)+'</s><span class="disk">-'+p.diskon+'%</span></div>':'')+
+    '<div class="price">'+(p.mulai?'<small>mulai</small> ':'')+rp(p.harga)+' <small>/ '+esc(p.satuan)+'</small></div>';
+}
 function drawProduk(){
-  $('prodList').innerHTML=PRODUK.filter(function(p){return FILTER==='Semua'||p.kat===FILTER}).map(function(p){
-    var ci=Math.max(0,KATEGORI.indexOf(p.kat)-1)%4, bg=THEME[ci];
-    var icon=(ICONS[p.kat]||ICONS['Cetak Kertas']).replace(/#fff/g,(ci===0||ci===2)?'#151827':'#fff');
-    var media=p.foto?'<img src="'+esc(p.foto)+'" alt="'+esc(p.nama)+'" loading="lazy" data-bg="'+bg+'">':icon;
-    return '<article class="card prod"><div class="thumb'+(p.foto?' foto':'')+'" style="background:'+(p.foto?'#eef0f5':bg)+'">'+(p.label?'<span class="tag">'+esc(p.label)+'</span>':'')+media+'</div>'+
+  $('prodList').innerHTML=KARTU.filter(function(p){return FILTER==='Semua'||p.kat===FILTER}).map(function(p){
+    var ik=ikonKat(p.kat), tag=p.label||(p.diskon>0?'Diskon '+p.diskon+'%':'');
+    var media=p.foto?'<img src="'+esc(p.foto)+'" alt="'+esc(p.nama)+'" loading="lazy" data-kat="'+esc(p.kat)+'">':ik.svg;
+    return '<article class="card prod"><div class="thumb'+(p.foto?' foto':'')+'" style="background:'+(p.foto?'#eef0f5':ik.bg)+'">'+(tag?'<span class="tag'+(p.diskon>0?' promo':'')+'">'+esc(tag)+'</span>':'')+media+'</div>'+
       '<div class="body"><span class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">'+esc(p.kat)+'</span><h3>'+esc(p.nama)+'</h3><div class="desc">'+esc(p.ket)+'</div>'+
-      '<div class="price">'+rp(p.harga)+' <small>/ '+esc(p.satuan)+'</small></div>'+
+      hargaHtml(p)+
       '<a class="btn pri sm order-btn" style="margin-top:6px" href="'+(ORDER_URL?ORDER_URL+'?produk='+encodeURIComponent(p.nama):'#')+'" data-produk="'+esc(p.nama)+'">Order Sekarang</a></div></article>';
   }).join('');
   // foto belum diunggah / salah nama → kembali ke ikon berwarna
   Array.prototype.forEach.call($('prodList').querySelectorAll('.thumb img'),function(img){
     img.addEventListener('error',function(){
-      var p=PRODUK.filter(function(x){return x.foto===img.getAttribute('src')})[0],t=img.parentNode,ci=Math.max(0,KATEGORI.indexOf(p.kat)-1)%4;
-      t.classList.remove('foto');t.style.background=img.dataset.bg;
-      img.outerHTML=(ICONS[p.kat]||ICONS['Cetak Kertas']).replace(/#fff/g,(ci===0||ci===2)?'#151827':'#fff');
+      var ik=ikonKat(img.dataset.kat),t=img.parentNode;
+      t.classList.remove('foto');t.style.background=ik.bg;img.outerHTML=ik.svg;
     });
   });
 }
-drawProduk();
+function drawSkeleton(){
+  $('prodList').innerHTML=[1,2,3,4].map(function(){return '<article class="card prod skel"><div class="thumb"></div><div class="body"><i style="width:40%"></i><i style="width:70%;height:16px"></i><i></i><i style="width:55%;height:18px;margin-top:10px"></i></div></article>'}).join('');
+}
+/* data Sheet → kartu homepage. Kategori diawali "Banner" (satuan m²) digabung jadi 1 kartu per kategori dengan harga "mulai". */
+function isM2(s){return /m\s*(²|2)/i.test(String(s||''))}
+function kartuDariSheet(list){
+  var out=[],grup={};
+  list.forEach(function(p){
+    var banner=/^banner/i.test(p.kategori)&&isM2(p.satuan),c;
+    if(banner){
+      c=grup[p.kategori];
+      if(!c){c=grup[p.kategori]={kat:'Banner',nama:p.kategori,ket:'',foto:'',label:'',satuan:p.satuan,items:[]};out.push(c)}
+    } else { c={kat:p.kategori,nama:p.nama,ket:'',foto:'',label:'',satuan:p.satuan,items:[]};out.push(c) }
+    c.items.push(p);
+    if(!c.ket&&p.ket)c.ket=p.ket; if(!c.foto&&p.foto)c.foto=p.foto; if(!c.label&&p.label)c.label=p.label;
+  });
+  out.forEach(function(c){
+    var aktif=c.items.filter(function(x){return Number(x.akhir)>0});
+    c.harga=0;
+    if(aktif.length){
+      var m=aktif.reduce(function(a,b){return Number(b.akhir)<Number(a.akhir)?b:a});
+      c.harga=Number(m.akhir);c.jual=Number(m.jual);c.diskon=Number(m.diskon)||0;c.mulai=aktif.length>1;
+    }
+  });
+  return out;
+}
+function terapkanProduk(list){
+  if(!list||!list.length)return false;
+  KARTU=kartuDariSheet(list);
+  var k=['Semua'];KARTU.forEach(function(c){if(k.indexOf(c.kat)<0)k.push(c.kat)});
+  KATEGORI=k; if(KATEGORI.indexOf(FILTER)<0)FILTER='Semua';
+  drawChips();drawProduk();return true;
+}
+(function(){
+  var cache=null; try{cache=JSON.parse(localStorage.getItem(PRODUK_KEY)||'null')}catch(e){}
+  drawChips();
+  if(!terapkanProduk(cache))drawSkeleton();
+  var cadangan=function(){if(!cache){KARTU=PRODUK;drawProduk()}};
+  if(!/^https:\/\/script\.google\.com\//.test(API_URL)){cadangan();return}
+  fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:'produk',args:{}})})
+    .then(function(r){return r.json()})
+    .then(function(r){
+      if(!r.ok)return cadangan();
+      var list=JSON.parse(r.data);
+      try{localStorage.setItem(PRODUK_KEY,JSON.stringify(list))}catch(e){}
+      if(!terapkanProduk(list))cadangan();
+    }).catch(cadangan);
+})();
 $('prodList').addEventListener('click',function(e){
   var b=e.target.closest('.order-btn');
   if(b&&!ORDER_URL){e.preventDefault();toast('Halaman Order Pesanan segera hadir')}

@@ -181,7 +181,7 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}
         <div class="row-head"><h2>Catat Kas</h2></div>
         <form id="fKas" class="fgrid">
           <label class="f"><span>Tanggal</span><input class="in" type="date" id="kTgl" required></label>
-          <label class="f"><span>Nominal (Rp)</span><input class="in" type="number" min="1" id="kNom" required></label>
+          <label class="f"><span>Nominal (Rp)</span><input class="in" type="number" min="1"           <label class="f"><span>Nominal (Rp)</span><input class="in rp-in" inputmode="numeric" id="kNom" placeholder="0" required></label>></label>
           <label class="f full"><span>Jenis</span><select class="in" id="kJenis"></select></label>
           <label class="f"><span>Kategori</span><select class="in" id="kKat"></select></label>
           <label class="f"><span>Kode Order (opsional)</span><input class="in" id="kKode" maxlength="4" inputmode="numeric"></label>
@@ -221,7 +221,9 @@ var S = { token: localStorage.getItem(TOKEN_KEY) || '', data: null, tab: 'ringka
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function rp(n) { var v = Math.round(Number(n) || 0); return (v < 0 ? '-Rp ' : 'Rp ') + Math.abs(v).toLocaleString('id-ID'); }
-function num(v) { return Number(v) || 0; }
+function num(v) { if (typeof v === 'number') return v; return Number(String(v == null ? '' : v).replace(/[^\d-]/g, '')) || 0; }
+function ribu(n) { n = Math.round(Number(n) || 0); return n ? n.toLocaleString('id-ID') : ''; }
+document.addEventListener('input', function (e) { var el = e.target; if (!el.classList || !el.classList.contains('rp-in')) return; el.value = ribu(el.value.replace(/\D/g, '')); });
 function tglId(s) { if (!s) return '-'; var p = String(s).split('-'); if (p.length < 3) return s; return p[2] + ' ' + ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][+p[1] - 1] + ' ' + p[0]; }
 function hariIni() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function waNum(n) { n = String(n).replace(/\D/g, ''); return n.indexOf('0') === 0 ? '62' + n.slice(1) : n; }
@@ -368,7 +370,7 @@ $('olist').addEventListener('click', function (e) {
 function mBayar(x) {
   modal('Catat Pembayaran — ' + x.kode,
     '<p style="margin:0 0 12px">' + esc(x.nama) + ' · Total ' + rp(x.total) + ' · Sisa <b class="minus">' + rp(x.sisa) + '</b></p>' +
-    '<div class="fgrid"><label class="f"><span>Nominal (Rp)</span><input class="in" type="number" id="mNom" value="' + (x.sisa || '') + '"></label>' +
+    '<div class="fgrid"><label class="f"><span>Nominal (Rp)</span><input class="in" type="number"     '<div class="fgrid"><label class="f"><span>Nominal (Rp)</span><input class="in rp-in" inputmode="numeric" id="mNom" value="' + ribu(x.sisa) + '"></label>' +"' + (x.sisa || '') + '"></label>' +
     '<label class="f"><span>Tanggal</span><input class="in" type="date" id="mTgl" value="' + hariIni() + '"></label>' +
     '<label class="f full"><span>Metode</span><select class="in" id="mMet"><option>Transfer</option><option>QRIS</option><option>Tunai</option></select></label></div>' +
     '<p class="muted" style="font-size:12.5px;margin:10px 0 0">Otomatis tercatat di KAS sebagai PAYMENT CUSTOMER (IN).</p>',
@@ -379,7 +381,7 @@ function mModal(x) {
   var sm = S.data.pilihan.sumberModal;
   modal('Catat Modal (HPP) — ' + x.kode,
     '<p style="margin:0 0 12px">' + esc(x.nama) + ' · Modal tercatat ' + rp(x.modal) + '</p>' +
-    '<div class="fgrid"><label class="f"><span>Nominal modal (Rp)</span><input class="in" type="number" id="mNom"></label>' +
+    '<div class="fgrid"><label class="f"><span>    '<div class="fgrid"><label class="f"><span>Nominal modal (Rp)</span><input class="in rp-in" inputmode="numeric" id="mNom" placeholder="0"></label>' +</span><input class="in" type="number" id="mNom"></label>' +
     '<label class="f"><span>Tanggal</span><input class="in" type="date" id="mTgl" value="' + hariIni() + '"></label>' +
     '<label class="f full"><span>Sumber dana</span><select class="in" id="mSum">' + sm.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('') + '</select></label>' +
     '<label class="f full"><span>Keterangan</span><input class="in" id="mKet" placeholder="mis. Bahan flexy 340"></label></div>' +
@@ -432,7 +434,7 @@ $('btnOrderBaru').addEventListener('click', function () {
     '<button class="btn" onclick="tutup()">Batal</button><button class="btn pink" id="oOk">Simpan Order</button>');
   function baris() {
     var d = document.createElement('div'); d.className = 'itemrow';
-    d.innerHTML = '<input class="in" placeholder="Banner Outdoor 280"><input class="in" placeholder="300 × 100 cm"><input class="in" type="number" min="1" value="1"><input class="in" type="number" min="0" placeholder="0"><button class="btn sm red" title="Hapus">×</button>';
+        d.innerHTML = '<input class="in" placeholder="Banner Outdoor 280"><input class="in" placeholder="300 × 100 cm"><input class="in" type="number" min="1" value="1"><input class="in rp-in" inputmode="numeric" placeholder="0"><button class="btn sm red" title="Hapus">×</button>'; class="in" placeholder="Banner Outdoor 280"><input class="in" placeholder="300 × 100 cm"><input class="in" type="number" min="1" value="1"><input class="in" type="number" min="0" placeholder="0"><button class="btn sm red" title="Hapus">×</button>';
     d.querySelector('button').onclick = function () { d.remove(); tot(); };
     d.addEventListener('input', tot); $('oItems').appendChild(d);
   }

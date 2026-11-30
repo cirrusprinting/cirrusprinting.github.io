@@ -138,6 +138,11 @@ select.in{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw;text-align:center}
 .toast.err{background:var(--bad)}
 footer{text-align:center;color:var(--mute);font-size:12.5px;padding:0 0 26px}
+  .produk-row{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-top:8px}
+.produk-row button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--ink2);white-space:nowrap}
+.produk-row button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.produk-row button.lk{color:var(--mute)}
+.produk-row button svg{width:14px;height:14px}
 </style>
 </head>
 <body>
@@ -184,7 +189,7 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:0 0 26px}
     <h1>Order Pesanan</h1>
     <p>Pilih jenis cetak, isi ukuran, upload desain, lalu checkout. Bisa pesan beberapa item sekaligus.</p>
   </div>
-
+  <div class="produk-row" id="produkRow"></div>
   <div class="layout">
     <!-- ================= FORM ORDER ================= -->
     <section class="card pad">
@@ -602,7 +607,30 @@ function kirimKeServer(p) {
     toast((e && e.message) || 'Gagal mengirim, coba lagi', true);
   });
 }
-
+/* ---------- menu produk (baris atas) ---------- */
+// kunci: true → diarahkan ke WhatsApp. Hapus "kunci: true" kalau produknya sudah siap.
+var MENU = [
+  { nama: 'Banner' },
+  { nama: 'Stiker Vinyl',         kunci: true },
+  { nama: 'Stiker Cromo A3+',     kunci: true },
+  { nama: 'Print A3+ Art Carton', kunci: true },
+  { nama: 'Kartu Nama',           kunci: true },
+  { nama: 'X-Banner + Rangka',    kunci: true },
+  { nama: 'Roll Up Banner',       kunci: true }
+];
+$('produkRow').innerHTML = MENU.map(function (m, i) {
+  return '<button class="' + (m.kunci ? 'lk' : 'on') + '" data-m="' + i + '">' + (m.kunci ? ikon('i-lock') : '') + esc(m.nama) + '</button>';
+}).join('');
+$('produkRow').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  var m = MENU[+b.dataset.m];
+  if (m.kunci) notifWa(m.nama);
+});
+// dari homepage: tombol "Order Sekarang" produk yang dikunci langsung memunculkan notif
+(function () {
+  var qp = new URLSearchParams(location.search).get('produk');
+  MENU.forEach(function (m) { if (m.kunci && m.nama === qp) setTimeout(function () { notifWa(m.nama); }, 300); });
+})();
 /* ---------- mulai ---------- */
 (function () {
   var q = new URLSearchParams(location.search).get('produk');

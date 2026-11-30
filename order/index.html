@@ -133,12 +133,14 @@ select.in{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 .sum-line{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-bottom:1px dashed var(--line)}
 .sum-line:last-child{border-bottom:0}
 .success{text-align:center;padding:10px 0}
-.success .kode{font-size:38px;font-weight:800;letter-spacing:.2em;background:#f1f3f8;border-radius:14px;padding:10px;margin:12px auto;max-width:220px}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw;text-align:center}
 .toast.err{background:var(--bad)}
+.kirim-load{text-align:center;padding:14px 0}
+.kirim-load .spin{width:46px;height:46px;border:5px solid #eceef4;border-top-color:var(--m);border-radius:50%;margin:0 auto 14px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 footer{text-align:center;color:var(--mute);font-size:12.5px;padding:0 0 26px}
-  .produk-row{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-top:8px}
+.produk-row{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-top:8px}
 .produk-row button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--ink2);white-space:nowrap}
 .produk-row button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .produk-row button.lk{color:var(--mute)}
@@ -290,9 +292,11 @@ var INFO = {
   pesanWa: 'Hallo Cirrus, saya mau order..'
 };
 
-// Diisi nanti setelah Apps Script siap (link berakhiran /exec).
-// Selama kosong, checkout dikirim lewat WhatsApp.
-var API_URL = '';
+// Link Apps Script (berakhiran /exec) — pesanan & file desain langsung masuk ke Sheet
+var API_URL = 'https://script.google.com/macros/s/AKfycbwa6lJbvoLVHZXk_RHkzt3ln5Mpf14NIRJbJ2ZeGUEeJ0f078I97wxjutpIHY65lqW7/exec';
+
+// Halaman pembayaran (homepage → Pembayaran → Proses Pembayaran)
+var BAYAR_URL = '../';
 
 var MAX_MB = 25;   // batas ukuran file upload
 
@@ -341,7 +345,7 @@ function num(v) { var n = parseFloat(String(v).replace(',', '.')); return isNaN(
 function waNum(n) { n = String(n).replace(/\D/g, ''); return n.indexOf('0') === 0 ? '62' + n.slice(1) : n; }
 function waLink(t) { return 'https://wa.me/' + waNum(INFO.wa) + '?text=' + encodeURIComponent(t); }
 function jenis() { return JENIS.filter(function (j) { return j.id === S.jenis; })[0]; }
-function toast(m, err) { var t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2800); }
+function toast(m, err) { var t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3500); }
 function ikon(id) { return '<svg class="i"><use href="#' + id + '"/></svg>'; }
 function mb(b) { return (b / 1048576).toFixed(b > 10485760 ? 0 : 1).replace('.', ','); }
 
@@ -496,7 +500,7 @@ function drawCart() {
   updateGrand();
   $('cartCount').textContent = S.cart.length;
   $('cartList').innerHTML = S.cart.length ? S.cart.map(function (c, i) {
-    var d = c.desain.tipe === 'file' ? '📎 ' + esc(c.desain.isi) + (c.fileObj || !API_URL ? '' : ' <span style="color:var(--bad)">(file perlu dipilih ulang)</span>') : c.desain.tipe === 'link' ? '🔗 Link desain' : '⏳ Desain menyusul';
+    var d = c.desain.tipe === 'file' ? '📎 ' + esc(c.desain.isi) + (c.fileObj ? '' : ' <span style="color:var(--bad)">(file hilang karena halaman dimuat ulang — hapus item ini lalu tambahkan lagi)</span>') : c.desain.tipe === 'link' ? '🔗 Link desain' : '⏳ Desain menyusul';
     return '<div class="ci"><span class="no">' + (i + 1) + '</span><div><h4>' + esc(c.jenis) + ' — ' + esc(c.bahan) + '</h4>' +
       '<div class="meta">' + c.p + ' × ' + c.l + ' cm · ' + c.qty + ' pcs · ' + esc(c.finishing) + ' · ' + esc(c.waktu) + '<br>' + d + (c.catatan ? '<br>📝 ' + esc(c.catatan) : '') + '</div></div>' +
       '<div><div class="price">' + rp(c.total) + '</div><div class="muted" style="font-size:12px;text-align:right">' + rp(c.harga) + '/pcs</div><div style="text-align:right"><button class="x" data-del="' + c.id + '">Hapus</button></div></div></div>';
@@ -510,6 +514,9 @@ $('btnAdd').addEventListener('click', function () { tambahItem(); });
 $('btnCheckout').addEventListener('click', function () {
   if (formTerisi()) { if (!tambahItem(true)) return; }
   if (!S.cart.length) { if (validasi()) toast('Keranjang masih kosong', true); return; }
+  if (S.cart.some(function (c) { return c.desain.tipe === 'file' && !c.fileObj; })) {
+    toast('Ada file desain yang hilang. Hapus item bertanda merah lalu tambahkan lagi.', true); return;
+  }
   bukaCheckout();
 });
 
@@ -535,8 +542,8 @@ function bukaCheckout() {
     '<div style="margin-top:16px;background:#f7f8fb;border-radius:12px;padding:12px 14px">' +
       S.cart.map(function (c, i) { return '<div class="sum-line"><span>' + (i + 1) + '. ' + esc(c.bahan) + ' ' + c.p + '×' + c.l + ' cm ×' + c.qty + '</span><b>' + rp(c.total) + '</b></div>'; }).join('') +
       '<div class="sum-line" style="font-size:16px"><b>Total</b><b style="color:var(--m)">' + rp(tot) + '</b></div></div>' +
-    (API_URL ? '' : '<p class="muted" style="font-size:12.5px;margin:12px 0 0">Pesanan akan dikirim ke WhatsApp Cirrus untuk dikonfirmasi. File desain mohon dilampirkan di chat WhatsApp tersebut.</p>'),
-    '<button class="btn" onclick="tutup()">Kembali</button><button class="btn pink" id="btnKirim">' + ikon('i-check') + (API_URL ? 'Kirim Pesanan' : 'Kirim via WhatsApp') + '</button>');
+    '<p class="muted" style="font-size:12.5px;margin:12px 0 0">Setelah klik <b>Lanjutkan Pembayaran</b>, pesanan & file desain tersimpan dan Anda diarahkan ke halaman pembayaran.</p>',
+    '<button class="btn" onclick="tutup()">Kembali</button><button class="btn pink" id="btnKirim">' + ikon('i-card') + 'Lanjutkan Pembayaran</button>');
   Array.prototype.forEach.call(document.querySelectorAll('input[name=kirim]'), function (r) {
     r.addEventListener('change', function () { $('alamatWrap').classList.toggle('hide', this.value !== 'Dikirim' || !this.checked); });
   });
@@ -550,63 +557,43 @@ function kirimPesanan() {
   if (kirim === 'Dikirim' && !alamat) { $('cAlamat').classList.add('err'); $('cAlamat').focus(); return toast('Isi alamat pengiriman', true); }
   try { localStorage.setItem('cirrus_cust', JSON.stringify({ nama: nama, hp: hp, alamat: alamat })); } catch (e) {}
   var pemesan = { nama: nama, hp: hp, pengambilan: kirim, alamat: kirim === 'Dikirim' ? alamat : '' };
-  if (API_URL) return kirimKeServer(pemesan);
-  kirimLewatWa(pemesan);
+  kirimKeServer(pemesan);
 }
 
-function teksPesanan(p, kode) {
-  var tot = S.cart.reduce(function (a, c) { return a + c.total; }, 0);
-  return '*ORDER BARU — ' + INFO.nama.toUpperCase() + '*' + (kode ? '\nKode order: *' + kode + '*' : '') +
-    '\n\nNama: ' + p.nama + '\nNo. WA: ' + p.hp + '\nPengambilan: ' + p.pengambilan + (p.alamat ? '\nAlamat: ' + p.alamat : '') + '\n' +
-    S.cart.map(function (c, i) {
-      return '\n*' + (i + 1) + '. ' + c.jenis + ' — ' + c.bahan + '*\nUkuran: ' + c.p + ' × ' + c.l + ' cm · Qty: ' + c.qty +
-        '\nFinishing: ' + c.finishing + '\nWaktu: ' + c.waktu +
-        '\nHarga: ' + rp(c.harga) + '/pcs → ' + rp(c.total) +
-        '\nDesain: ' + (c.desain.tipe === 'link' ? c.desain.isi : c.desain.tipe === 'file' ? c.desain.isi + ' (saya lampirkan di chat ini)' : 'menyusul') +
-        (c.catatan ? '\nCatatan: ' + c.catatan : '');
-    }).join('\n') +
-    '\n\n*TOTAL: ' + rp(tot) + '* (belum termasuk ongkir)';
-}
-
-function kirimLewatWa(p) {
-  var url = waLink(teksPesanan(p));
-  modal('Satu langkah lagi',
-    '<div class="success"><p style="margin:0 0 6px">Ringkasan pesanan sudah disiapkan.</p><p class="muted" style="margin:0 0 16px;font-size:13.5px">Tekan tombol di bawah untuk mengirimnya ke WhatsApp Cirrus. ' +
-    (S.cart.some(function (c) { return c.desain.tipe === 'file'; }) ? '<b style="color:var(--ink)">Jangan lupa lampirkan file desain di chat tersebut.</b>' : '') + '</p>' +
-    '<a class="btn wa" style="font-size:16px;padding:13px 22px" target="_blank" rel="noopener" href="' + url + '" id="goWa">' + ikon('i-check') + 'Buka WhatsApp</a></div>');
-  $('goWa').addEventListener('click', function () {
-    setTimeout(function () { S.cart = []; simpanCart(); drawCart(); tutup(); toast('Terima kasih! Pesanan Anda sedang kami proses.'); }, 600);
-  });
-}
-
-/* Dipakai setelah Apps Script tersambung (Tahap berikutnya). */
+/* ---------- simpan ke Sheet lalu ke halaman pembayaran ---------- */
 function kirimKeServer(p) {
-  var btn = $('btnKirim'); btn.disabled = true; btn.textContent = 'Mengirim…';
+  var adaFile = S.cart.some(function (c) { return c.fileObj; });
+  modal('Menyimpan pesanan',
+    '<div class="kirim-load"><div class="spin"></div><b>' + (adaFile ? 'Mengunggah file desain & menyimpan pesanan…' : 'Menyimpan pesanan…') + '</b>' +
+    '<p class="muted" style="margin:6px 0 0;font-size:13px">Mohon tunggu, jangan tutup halaman ini.' + (adaFile ? ' File besar bisa butuh 1–2 menit.' : '') + '</p></div>');
+  $('xM').style.display = 'none';
+  $('ov').replaceWith($('ov').cloneNode(true));   // tidak bisa ditutup selama proses
+
   var items = S.cart.map(function (c) { var x = Object.assign({}, c); delete x.fileObj; return x; });
   var butuhUpload = S.cart.filter(function (c) { return c.fileObj; });
   Promise.all(butuhUpload.map(function (c) {
     return new Promise(function (res, rej) {
-      var r = new FileReader(); r.onerror = rej;
+      var r = new FileReader();
+      r.onerror = function () { rej(new Error('Gagal membaca file ' + c.fileObj.name)); };
       r.onload = function () { res({ id: c.id, nama: c.fileObj.name, mime: c.fileObj.type || 'application/octet-stream', data: String(r.result).split(',')[1] }); };
       r.readAsDataURL(c.fileObj);
     });
   })).then(function (files) {
     return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ name: 'orderWeb', args: { pemesan: p, items: items, files: files } }) });
-  }).then(function (r) { return r.json(); }).then(function (r) {
-    if (!r.ok) throw new Error(r.error || 'Gagal mengirim');
+      body: JSON.stringify({ name: 'orderWeb', args: { pemesan: p, items: items, files: files } }) })
+      .then(function (r) { return r.json(); }, function () { throw new Error('Tidak bisa terhubung. Periksa internet lalu coba lagi.'); });
+  }).then(function (r) {
+    if (!r.ok) throw new Error(r.error || 'Gagal menyimpan pesanan');
     var hasil = JSON.parse(r.data);
-    var url = waLink(teksPesanan(p, hasil.kode));
     S.cart = []; simpanCart(); drawCart();
-    modal('Pesanan terkirim 🎉',
-      '<div class="success"><p style="margin:0">Simpan kode order Anda:</p><div class="kode">' + esc(hasil.kode) + '</div>' +
-      '<p class="muted" style="font-size:13.5px">Pantau progres di menu <b>Lacak Pesanan</b> dengan kode ini + 2 digit terakhir nomor HP Anda.</p>' +
-      '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><a class="btn" href="../#lacak">Lacak Pesanan</a><a class="btn wa" target="_blank" rel="noopener" href="' + url + '">Konfirmasi via WhatsApp</a></div></div>');
+    // ke halaman pembayaran — tagihan langsung tampil sesuai nominal checkout
+    location.href = BAYAR_URL + '?kode=' + encodeURIComponent(hasil.kode) + '&hp=' + encodeURIComponent(hasil.hp2) + '&baru=1#proses';
   }).catch(function (e) {
-    btn.disabled = false; btn.innerHTML = ikon('i-check') + 'Kirim Pesanan';
-    toast((e && e.message) || 'Gagal mengirim, coba lagi', true);
+    tutup();
+    toast((e && e.message) || 'Gagal menyimpan, coba lagi', true);
   });
 }
+
 /* ---------- menu produk (baris atas) ---------- */
 // kunci: true → diarahkan ke WhatsApp. Hapus "kunci: true" kalau produknya sudah siap.
 var MENU = [

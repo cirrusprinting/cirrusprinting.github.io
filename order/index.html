@@ -144,6 +144,9 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:0 0 26px}
 .produk-row button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--ink2);white-space:nowrap}
 .produk-row button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .produk-row button.lk{color:var(--mute)}
+.tabs .promo{background:var(--m);color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;letter-spacing:.04em}
+.calc s.coret{color:var(--mute)}
+.calc .disk{background:#ffe3f0;color:#c4005f;font-weight:800;font-size:11.5px;padding:1px 6px;border-radius:6px}
 .produk-row button svg{width:14px;height:14px}
 </style>
 </head>
@@ -306,7 +309,9 @@ var WAKTU = [
   { nama: 'Express',  ket: '1 hari kerja — hubungi WhatsApp', kunci: true }
 ];
 
-// kunci: true → tidak bisa dipesan online, pelanggan diarahkan ke WhatsApp
+// Jenis cetak & bahan. HARGA, DISKON & daftar bahan diambil otomatis dari Sheet (admin → Daftar Produk):
+// kategori yang diawali "Banner" dengan satuan m² = pilihan bahan. Harga jual 0 → diarahkan ke WhatsApp.
+// Angka di bawah hanya cadangan kalau Sheet belum bisa dihubungi.
 var JENIS = [
   { id: 'outdoor', nama: 'Print Outdoor', ikon: 'i-sun', produk: ['Banner Outdoor'], minLuas: 1,
     bahan: [   // harga per m²
@@ -314,7 +319,7 @@ var JENIS = [
       { nama: 'Flexy China 340 gsm', harga: 35000 },
       { nama: 'Flexy Korea 380 gsm', harga: 55000 },
       { nama: 'Flexy Korea 440 gsm', harga: 60000 },
-      { nama: 'Flexy Jerman',        harga: 0, kunci: true }
+      { nama: 'Flexy Jerman',        harga: 0 }
     ],
     finishing: [   // finishing GRATIS (tanpa biaya tambahan)
       { nama: 'Tanpa finishing (potong pas)' },
@@ -324,12 +329,12 @@ var JENIS = [
       { nama: 'Selongsong atas-bawah' }
     ] },
   { id: 'indoor', nama: 'Print Indoor', ikon: 'i-home', produk: ['Banner Indoor'], minLuas: 1,
-    kunci: true,   // pricelist indoor belum ada → hubungi WhatsApp
     bahan: [
+      { nama: 'Flexy China 280 gsm', harga: 0 },
       { nama: 'Flexy China 340 gsm', harga: 0 },
       { nama: 'Flexy Korea 380 gsm', harga: 0 },
       { nama: 'Flexy Korea 440 gsm', harga: 0 },
-      { nama: 'Flexy Jerman',        harga: 0, kunci: true }
+      { nama: 'Flexy Jerman',        harga: 0 }
     ],
     finishing: [
       { nama: 'Tanpa finishing (potong pas)' }
@@ -359,9 +364,12 @@ try { S.cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch (e) {
 function simpanCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(S.cart.map(function (c) { var x = Object.assign({}, c); delete x.fileObj; return x; }))); } catch (e) {} }
 
 /* ---------- tab jenis cetak ---------- */
-$('jenisTabs').innerHTML = JENIS.map(function (j) {
-  return '<button data-j="' + j.id + '">' + ikon(j.ikon) + esc(j.nama) + '</button>';
-}).join('');
+function drawJenisTabs() {
+  $('jenisTabs').innerHTML = JENIS.map(function (j) {
+    var promo = j.bahan.some(function (b) { return b.diskon > 0 && !b.kunci; });
+    return '<button data-j="' + j.id + '">' + ikon(j.ikon) + esc(j.nama) + (promo ? ' <span class="promo">PROMO</span>' : '') + '</button>';
+  }).join('');
+}
 $('jenisTabs').addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
   pilihJenis(b.dataset.j);
@@ -378,7 +386,7 @@ function pilihJenis(id) {
   S.jenis = id;
   var j = jenis();
   Array.prototype.forEach.call($('jenisTabs').children, function (b) { b.classList.toggle('on', b.dataset.j === id); });
-  $('fBahan').innerHTML = j.bahan.map(function (b, i) { return '<option value="' + i + '">' + (b.kunci && !j.kunci ? '🔒 ' + esc(b.nama) + ' — hubungi WA' : esc(b.nama)) + '</option>'; }).join('');
+  $('fBahan').innerHTML = j.bahan.map(function (b, i) { return '<option value="' + i + '">' + (b.kunci && !j.kunci ? '🔒 ' + esc(b.nama) + ' — hubungi WA' : esc(b.nama) + (b.diskon > 0 ? ' · Diskon ' + b.diskon + '%' : '')) + '</option>'; }).join('');
   var awal = 0; j.bahan.some(function (b, i) { if (!b.kunci) { awal = i; return true; } });
   $('fBahan').value = awal; S.bahanTerakhir = awal;
   $('fFinish').innerHTML = '<option value="">Pilih finishing</option>' + j.finishing.map(function (f, i) { return '<option value="' + i + '">' + esc(f.nama) + '</option>'; }).join('');
@@ -425,9 +433,9 @@ function hitung() {
   $('calcInfo').innerHTML =
     'Luas per lembar <b>' + fmtM2(luasPcs) + '</b>' +
     (luasHit !== luasPcs ? ' → dihitung <b>' + fmtM2(luasHit) + '</b>' + (luasHit > luasBulat ? ' (minimal order)' : ' (pembulatan)') : '') +
-    '<br>' + fmtM2(luasHit) + ' × ' + rp(b.harga) + '/m² = <b>' + rp(satuan) + '</b> per lembar' +
+    '<br>' + fmtM2(luasHit) + ' × ' + (b.diskon > 0 ? '<s class="coret">' + rp(b.jual) + '</s> ' : '') + rp(b.harga) + '/m²' + (b.diskon > 0 ? ' <span class="disk">-' + b.diskon + '%</span>' : '') + ' = <b>' + rp(satuan) + '</b> per lembar' +
     '<br>' + rp(satuan) + ' × ' + q + ' pcs = <b>' + rp(total) + '</b>' + (fi ? ' · Finishing gratis' : '');
-  S.formItem = { jenis: j.nama, bahan: b.nama, waktu: w.nama, p: P, l: L, qty: q, luas: luasHit, finishing: fi ? fi.nama : '', harga: satuan, total: total, catatan: $('fCatatan').value.trim() };
+  S.formItem = { jenis: j.nama, bahan: b.nama, produk: b.produk || (j.produk[0] + ' — ' + b.nama), waktu: w.nama, p: P, l: L, qty: q, luas: luasHit, finishing: fi ? fi.nama : '', harga: satuan, total: total, catatan: $('fCatatan').value.trim() };
   updateGrand();
   return S.formItem;
 }
@@ -595,7 +603,7 @@ function kirimKeServer(p) {
 }
 
 /* ---------- menu produk (baris atas) ---------- */
-// kunci: true → diarahkan ke WhatsApp. Hapus "kunci: true" kalau produknya sudah siap.
+// "Banner" bisa dipesan online. Produk lain (dari Daftar Produk di Sheet) → diarahkan ke WhatsApp.
 var MENU = [
   { nama: 'Banner' },
   { nama: 'Stiker Vinyl',         kunci: true },
@@ -605,26 +613,84 @@ var MENU = [
   { nama: 'X-Banner + Rangka',    kunci: true },
   { nama: 'Roll Up Banner',       kunci: true }
 ];
-$('produkRow').innerHTML = MENU.map(function (m, i) {
-  return '<button class="' + (m.kunci ? 'lk' : 'on') + '" data-m="' + i + '">' + (m.kunci ? ikon('i-lock') : '') + esc(m.nama) + '</button>';
-}).join('');
+function drawMenu() {
+  $('produkRow').innerHTML = MENU.map(function (m, i) {
+    return '<button class="' + (m.kunci ? 'lk' : 'on') + '" data-m="' + i + '">' + (m.kunci ? ikon('i-lock') : '') + esc(m.nama) + '</button>';
+  }).join('');
+}
 $('produkRow').addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
   var m = MENU[+b.dataset.m];
   if (m.kunci) notifWa(m.nama);
 });
 // dari homepage: tombol "Order Sekarang" produk yang dikunci langsung memunculkan notif
-(function () {
-  var qp = new URLSearchParams(location.search).get('produk');
-  MENU.forEach(function (m) { if (m.kunci && m.nama === qp) setTimeout(function () { notifWa(m.nama); }, 300); });
-})();
+var QP = new URLSearchParams(location.search).get('produk'), QP_SUDAH = false;
+function cekProdukDariHomepage() {
+  if (QP_SUDAH || !QP) return;
+  MENU.forEach(function (m) { if (m.kunci && m.nama === QP) { QP_SUDAH = true; setTimeout(function () { notifWa(m.nama); }, 300); } });
+}
+
+/* ---------- harga dari Sheet (Daftar Produk) ---------- */
+var PRODUK_KEY = 'cirrus_produk_v1';
+function isM2(s) { return /m\s*(²|2)/i.test(String(s || '')); }
+function isBanner(p) { return /^banner/i.test(p.kategori) && isM2(p.satuan); }
+function kunciOtomatis() {
+  JENIS.forEach(function (j) {
+    j.bahan.forEach(function (b) { b.kunci = !(b.harga > 0); if (b.jual == null) b.jual = b.harga; b.diskon = b.diskon || 0; });
+    j.kunci = !j.bahan.some(function (b) { return !b.kunci; });
+  });
+}
+function terapkanProduk(list) {
+  if (!list || !list.length) return;
+  var kat = [];
+  list.forEach(function (p) { if (isBanner(p) && kat.indexOf(p.kategori) < 0) kat.push(p.kategori); });
+  if (!kat.length) return;
+  var baru = kat.map(function (k) {
+    var lama = JENIS.filter(function (j) { return j.produk[0] === k; })[0];
+    var j = lama || { id: k.toLowerCase().replace(/[^a-z0-9]+/g, '-'), nama: k, ikon: 'i-sun', produk: [k], minLuas: 1, finishing: [{ nama: 'Tanpa finishing (potong pas)' }] };
+    j.bahan = list.filter(function (p) { return p.kategori === k && isBanner(p); }).map(function (p) {
+      var pref = k + ' — ', nm = p.nama.indexOf(pref) === 0 ? p.nama.slice(pref.length) : p.nama;
+      return { nama: nm, produk: p.nama, harga: Number(p.akhir) || 0, jual: Number(p.jual) || 0, diskon: Number(p.diskon) || 0 };
+    });
+    return j;
+  });
+  JENIS = baru;
+  MENU = [{ nama: 'Banner' }].concat(list.filter(function (p) { return !isBanner(p); }).map(function (p) { return { nama: p.nama, kunci: true }; }));
+}
+function segarkanForm() {
+  var bLama = (jenis() && jenis().bahan[+$('fBahan').value] || {}).nama, fLama = $('fFinish').value;
+  kunciOtomatis(); drawJenisTabs(); drawMenu();
+  if (!jenis()) S.jenis = JENIS[0].id;
+  pilihJenis(S.jenis);
+  var j = jenis();
+  j.bahan.forEach(function (b, i) { if (b.nama === bLama && !b.kunci) { $('fBahan').value = i; S.bahanTerakhir = i; } });
+  if (fLama !== '' && j.finishing[+fLama]) $('fFinish').value = fLama;
+  hitung();
+  cekProdukDariHomepage();
+}
+function muatProduk() {
+  try { terapkanProduk(JSON.parse(localStorage.getItem(PRODUK_KEY) || 'null')); } catch (e) {}
+  if (!/^https:\/\/script\.google\.com\//.test(API_URL)) return;
+  fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: 'produk', args: {} }) })
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (!r.ok) return;
+      var list = JSON.parse(r.data);
+      try { localStorage.setItem(PRODUK_KEY, JSON.stringify(list)); } catch (e) {}
+      terapkanProduk(list); segarkanForm();
+    }).catch(function () {});
+}
+
 /* ---------- mulai ---------- */
 (function () {
-  var q = new URLSearchParams(location.search).get('produk');
+  muatProduk();   // pakai harga tersimpan dulu, lalu diperbarui dari Sheet
+  kunciOtomatis(); drawJenisTabs(); drawMenu();
   var pilih = JENIS[0].id;
-  if (q) JENIS.forEach(function (j) { if (j.produk.indexOf(q) > -1) pilih = j.id; });
+  if (QP) JENIS.forEach(function (j) { if (j.produk.indexOf(QP) > -1) pilih = j.id; });
   pilihJenis(pilih);
+  if (jenis().kunci && QP && jenis().produk.indexOf(QP) > -1) setTimeout(function () { notifWa(jenis().nama); }, 300);
   drawCart();
+  cekProdukDariHomepage();
 })();
 </script>
 </body>

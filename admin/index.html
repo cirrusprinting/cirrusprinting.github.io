@@ -317,7 +317,7 @@ table.rekap tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-weight
    ✏️ PENGATURAN
    ================================================================= */
 var API_URL    = 'https://script.google.com/macros/s/AKfycbwa6lJbvoLVHZXk_RHkzt3ln5Mpf14NIRJbJ2ZeGUEeJ0f078I97wxjutpIHY65lqW7/exec';
-var LINK_LACAK = 'https://cirrusprinting.github.io/#lacak';
+var LINK_LACAK = 'https://cirrusprinting.store/#lacak';
 var TOKO = { nama: 'Cirrus Digital Printing', alamat: 'Kabupaten Tangerang - Banten', wa: '0881080007701' };
 
 // Daftar produk (nama, harga, diskon) diatur di tab Daftar Produk → tersimpan di Sheet.
@@ -695,7 +695,7 @@ function cetakInvoice(x) {
       '<div class="g"><span>TOTAL</span><span>' + rp(x.total) + '</span></div>' +
       '<div><span>Sudah dibayar</span><b>' + rp(cap[0] === 'LUNAS' ? x.total : x.dibayar) + '</b></div>' +
       '<div><span>Sisa tagihan</span><b style="color:' + (cap[0] === 'LUNAS' ? '#14915f' : '#d03050') + '">' + rp(cap[0] === 'LUNAS' ? 0 : x.sisa) + '</b></div></div></div>' +
-    '<div class="foot">Terima kasih telah mempercayakan cetakan Anda kepada <b>' + esc(TOKO.nama) + '</b>.<br>Pantau progres pesanan di <b>cirrusprinting.github.io</b> → Lacak Pesanan (kode order + 2 digit terakhir no. HP).<br>Invoice ini dibuat otomatis dan sah tanpa tanda tangan.</div>' +
+    '<div class="foot">Terima kasih telah mempercayakan cetakan Anda kepada <b>' + esc(TOKO.nama) + '</b>.<br>Pantau progres pesanan di <b>cirrusprinting.store</b> → Lacak Pesanan (kode order + 2 digit terakhir no. HP).<br>Invoice ini dibuat otomatis dan sah tanpa tanda tangan.</div>' +
     '</div><scr' + 'ipt>window.onload=function(){setTimeout(function(){print()},400)}</scr' + 'ipt></body></html>';
   var url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
   var w = window.open(url, '_blank');

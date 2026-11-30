@@ -27,9 +27,6 @@ a{color:inherit}
 header{background:var(--card);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:12px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none}
-.dots{display:grid;grid-template-columns:repeat(2,9px);gap:3px}
-.dots i{width:9px;height:9px;border-radius:50%;display:block}
-.brand small{display:block;font-weight:500;color:var(--mute);font-size:12px}
 .logo{height:40px;width:auto;display:block}
 footer .logo{height:46px;margin-bottom:8px}
 .hdr-wa{margin-left:auto}
@@ -120,8 +117,6 @@ label.f span{display:block;margin-bottom:6px}
 
 .line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
 .line:last-child{border-bottom:0}
-.bar{height:9px;background:#eceef4;border-radius:9px;overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;background:var(--ok);border-radius:9px}
 .riw{font-size:13px;border-left:3px solid var(--c);padding-left:12px;margin-top:6px}
 .riw div{padding:2px 0;color:var(--ink2)}
 
@@ -133,16 +128,36 @@ label.f span{display:block;margin-bottom:6px}
 .spin{width:20px;height:20px;border:3px solid #e4e7ef;border-top-color:var(--m);border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 
+/* sub-tab pembayaran */
+.subtabs{display:flex;gap:6px;background:#eceef4;padding:5px;border-radius:13px;margin-bottom:18px;max-width:520px}
+.subtabs button{flex:1;border:0;background:none;padding:11px 10px;border-radius:9px;font-weight:700;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.subtabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.nominal{background:#fff0f7;border:1px solid #ffc2df;border-radius:14px;padding:16px 18px;margin:14px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nominal small{display:block;font-size:13px;font-weight:700;color:var(--ink2)}
+.nominal b{display:block;font-size:30px;letter-spacing:-.02em;color:var(--m);line-height:1.15}
+
+/* popup */
+.pop-ov{position:fixed;inset:0;background:rgba(15,18,30,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;animation:fd .2s}
+.pop{background:#fff;border-radius:22px;max-width:400px;width:100%;padding:30px 24px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:up .25s}
+.pop .big{width:110px;height:110px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center}
+.pop .big svg{width:62px;height:62px}
+.pop .big.ok{background:var(--ok);box-shadow:0 0 0 10px var(--okbg)}
+.pop .big.wait{background:#f5a400;box-shadow:0 0 0 10px #fff4dc}
+.pop h3{margin:0 0 6px;font-size:21px;letter-spacing:-.01em}
+.pop p{margin:0;color:var(--ink2)}
+.pop .acts{display:grid;gap:8px;margin-top:20px}
+@keyframes fd{from{opacity:0}}
+@keyframes up{from{transform:translateY(16px) scale(.97);opacity:0}}
+
 /* pembayaran */
 .pay{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
 .pay:last-child{border-bottom:0}
 .bank{min-width:62px;text-align:center;font-weight:800;font-size:13px;padding:8px;border-radius:10px;color:#fff}
-.qris-box{border:2px dashed #cfd4e0;border-radius:14px;aspect-ratio:1;max-width:240px;margin:0 auto;display:grid;place-items:center;text-align:center;color:var(--mute);font-weight:600;padding:20px;background:repeating-linear-gradient(45deg,#fafbfd 0 12px,#f3f5f9 12px 24px)}
 .how{counter-reset:s;list-style:none;padding:0;margin:0}
 .how li{counter-increment:s;position:relative;padding:0 0 14px 40px}
 .how li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--y);color:var(--ink);font-weight:800;display:grid;place-items:center;font-size:13px}
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;z-index:95;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 
 footer{background:var(--card);border-top:1px solid var(--line)}
 footer .wrap{padding:28px 18px;display:grid;gap:18px;grid-template-columns:1.3fr 1fr 1fr;font-size:14px}
@@ -176,7 +191,7 @@ footer p{margin:0 0 4px;color:var(--ink2)}
   <nav class="tabs" id="tabs">
     <button data-t="produk" class="on"><i class="dot" style="background:var(--c)"></i>Produk &amp; Harga</button>
     <button data-t="lacak"><i class="dot" style="background:var(--m)"></i>Lacak Pesanan</button>
-    <button data-t="bayar"><i class="dot" style="background:var(--y)"></i>Cek Pembayaran</button>
+    <button data-t="bayar"><i class="dot" style="background:var(--y)"></i>Pembayaran</button>
   </nav>
 </div></div>
 
@@ -209,38 +224,70 @@ footer p{margin:0 0 4px;color:var(--ink2)}
     </div>
   </section>
 
-  <!-- ============ CEK PEMBAYARAN ============ -->
+  <!-- ============ PEMBAYARAN ============ -->
   <section id="bayar" class="hide">
-    <div class="sec-head"><div><h2>Cek Pembayaran</h2><p>Lihat sisa tagihan dan cara membayar pesanan Anda.</p></div></div>
-    <div class="two">
-      <div class="grid" style="align-content:start">
-        <form class="card pad grid" id="fBayar" autocomplete="off">
-          <label class="f"><span>Kode order (4 digit)</span><input class="in" id="bKode" inputmode="numeric" maxlength="4" placeholder="0000" required></label>
-          <label class="f"><span>2 digit terakhir nomor HP</span><input class="in" id="bHp" inputmode="numeric" maxlength="2" placeholder="00" required></label>
-          <button class="btn pri block" style="padding:13px">Cek tagihan</button>
-        </form>
-        <div id="bHasil"></div>
-      </div>
-      <div class="grid" style="align-content:start">
-        <div class="card pad">
-          <h3 style="margin:0 0 4px">Metode pembayaran</h3>
-          <p class="muted" style="margin:0 0 6px;font-size:13.5px">Transfer ke salah satu rekening berikut atau scan QRIS.</p>
-          <div id="rekList"></div>
-        </div>
-        <div class="card pad" style="text-align:center">
-          <h3 style="margin:0 0 12px">QRIS</h3>
-                    <img src="foto/qris.jpg" alt="QRIS Cirrus Digital Printing" style="width:100%;max-width:280px;display:block;margin:0 auto;border-radius:12px;border:1px solid #e4e7ef">
-          <a class="btn sm" href="foto/qris.jpg" download="QRIS-Cirrus.png" style="margin-top:12px">Simpan gambar QRIS</a>
-          <p class="muted" style="font-size:13px;margin:12px 0 0">Bisa dibayar dengan semua e-wallet & m-banking.</p>
+    <div class="sec-head"><div><h2>Pembayaran</h2><p>Cek status pembayaran atau lakukan pembayaran pesanan Anda.</p></div></div>
+    <nav class="subtabs" id="payTabs">
+      <button data-p="cek" class="on">Cek Pembayaran</button>
+      <button data-p="proses">Proses Pembayaran</button>
+    </nav>
+
+    <!-- CEK PEMBAYARAN -->
+    <div id="payCek">
+      <div class="two">
+        <div class="grid" style="align-content:start">
+          <form class="card pad grid" id="fCek" autocomplete="off">
+            <label class="f"><span>Kode order (4 digit)</span><input class="in" id="cKode" inputmode="numeric" maxlength="4" placeholder="0000" required></label>
+            <label class="f"><span>2 digit terakhir nomor HP</span><input class="in" id="cHp" inputmode="numeric" maxlength="2" placeholder="00" required></label>
+            <button class="btn pri block" style="padding:13px">Cek status pembayaran</button>
+          </form>
+          <div id="cHasil"></div>
         </div>
         <div class="card pad">
-          <h3 style="margin:0 0 14px">Setelah membayar</h3>
+          <h3 style="margin:0 0 14px">Sudah transfer?</h3>
           <ol class="how">
-            <li>Simpan bukti transfer / screenshot pembayaran.</li>
-            <li>Kirim bukti ke WhatsApp kami beserta kode order.</li>
-            <li>Kami konfirmasi dan status pembayaran Anda diperbarui.</li>
+            <li>Kirim bukti transfer ke WhatsApp admin beserta kode order.</li>
+            <li>Admin memeriksa dan mengonfirmasi pembayaran Anda.</li>
+            <li>Cek di sini — jika sudah dikonfirmasi akan muncul <b>PEMBAYARAN DITERIMA</b>.</li>
           </ol>
-          <a class="btn wa block" id="bWa" target="_blank" rel="noopener">Kirim bukti bayar</a>
+          <a class="btn wa block" id="cWa" target="_blank" rel="noopener">Hubungi WhatsApp Admin</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROSES PEMBAYARAN -->
+    <div id="payProses" class="hide">
+      <div class="two">
+        <div class="grid" style="align-content:start">
+          <form class="card pad grid" id="fBayar" autocomplete="off">
+            <label class="f"><span>Kode order (4 digit)</span><input class="in" id="bKode" inputmode="numeric" maxlength="4" placeholder="0000" required></label>
+            <label class="f"><span>2 digit terakhir nomor HP</span><input class="in" id="bHp" inputmode="numeric" maxlength="2" placeholder="00" required></label>
+            <button class="btn pri block" style="padding:13px">Tampilkan tagihan</button>
+            <p class="muted" style="margin:0;font-size:13px">Kode order didapat saat checkout dan tertera di nota.</p>
+          </form>
+          <div id="bHasil"></div>
+        </div>
+        <div class="grid" style="align-content:start">
+          <div class="card pad">
+            <h3 style="margin:0 0 4px">Metode pembayaran</h3>
+            <p class="muted" style="margin:0 0 6px;font-size:13.5px">Transfer ke salah satu rekening berikut atau scan QRIS.</p>
+            <div id="rekList"></div>
+          </div>
+          <div class="card pad" style="text-align:center">
+            <h3 style="margin:0 0 12px">QRIS</h3>
+            <img src="foto/qris.jpg" alt="QRIS Cirrus Digital Printing" style="width:100%;max-width:280px;display:block;margin:0 auto;border-radius:12px;border:1px solid #e4e7ef">
+            <a class="btn sm" href="foto/qris.jpg" download="QRIS-Cirrus.png" style="margin-top:12px">Simpan gambar QRIS</a>
+            <p class="muted" style="font-size:13px;margin:12px 0 0">Bisa dibayar dengan semua e-wallet & m-banking.</p>
+          </div>
+          <div class="card pad">
+            <h3 style="margin:0 0 14px">Setelah membayar</h3>
+            <ol class="how">
+              <li>Simpan bukti transfer / screenshot pembayaran.</li>
+              <li>Kirim bukti ke WhatsApp kami beserta kode order.</li>
+              <li>Kami konfirmasi — cek statusnya di menu <b>Cek Pembayaran</b>.</li>
+            </ol>
+            <a class="btn wa block" id="bWa" target="_blank" rel="noopener">Kirim bukti bayar</a>
+          </div>
         </div>
       </div>
     </div>
@@ -291,12 +338,13 @@ var PRODUK = [
 // Alamat halaman "Order Pesanan". Kosongkan ('') selama halamannya belum dibuat.
 var ORDER_URL = 'order/';
 
-// Link Apps Script (berakhiran /exec) — untuk Lacak Pesanan & Cek Pembayaran
+// Link Apps Script (berakhiran /exec) — untuk Lacak Pesanan & Pembayaran
 var API_URL = 'https://script.google.com/macros/s/AKfycbwa6lJbvoLVHZXk_RHkzt3ln5Mpf14NIRJbJ2ZeGUEeJ0f078I97wxjutpIHY65lqW7/exec';
 
 var REKENING = [
-
-  { bank:'DANA',    nomor:'0881080007701',  nama:'Cirrus Digital Printing', warna:'#118ee9' }
+  { bank:'BCA',     nomor:'1234567890',    nama:'Cirrus Digital Printing', warna:'#0060af' },
+  { bank:'BRI',     nomor:'012301000123501', nama:'Cirrus Digital Printing', warna:'#00529c' },
+  { bank:'DANA',    nomor:'081200000000',  nama:'Cirrus Digital Printing', warna:'#118ee9' }
 ];
 /* ================================================================= */
 
@@ -320,7 +368,7 @@ function rp(n){return 'Rp'+Math.round(Number(n)||0).toLocaleString('id-ID')}
 function waNum(n){n=String(n).replace(/\D/g,'');return n.indexOf('0')===0?'62'+n.slice(1):n}
 function waLink(t){return 'https://wa.me/'+waNum(INFO.wa)+'?text='+encodeURIComponent(t)}
 function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
-function copy(t){try{navigator.clipboard.writeText(t).then(function(){toast('Nomor disalin')},function(){toast('Salin manual: '+t)})}catch(e){toast('Salin manual: '+t)}}
+function copy(t){try{navigator.clipboard.writeText(t).then(function(){toast('Disalin: '+t)},function(){toast('Salin manual: '+t)})}catch(e){toast('Salin manual: '+t)}}
 
 /* ---------- info toko ---------- */
 $('fTag').textContent=INFO.tagline;
@@ -331,10 +379,12 @@ $('fCopy').textContent='© '+new Date().getFullYear()+' '+INFO.nama;
 $('hdrWa').href=waLink(INFO.pesanWa);
 $('noteWa').href=waLink(INFO.pesanWa);
 $('bWa').href=waLink(INFO.pesanWa);
+$('cWa').href=waLink('Hallo Admin Cirrus, saya mau konfirmasi pembayaran.');
 
 /* ---------- tab ---------- */
 var TABS=['produk','lacak','bayar'];
 function show(t){
+  if(t==='cek'||t==='proses'){subBayar(t);t='bayar'}
   if(TABS.indexOf(t)<0)t='produk';
   TABS.forEach(function(x){$(x).classList.toggle('hide',x!==t)});
   Array.prototype.forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.dataset.t===t)});
@@ -378,9 +428,9 @@ $('prodList').addEventListener('click',function(e){
   if(b&&!ORDER_URL){e.preventDefault();toast('Halaman Order Pesanan segera hadir')}
 });
 
-/* ---------- lacak & bayar (tersambung ke Sheet) ---------- */
+/* ---------- lacak & pembayaran (tersambung ke Sheet) ---------- */
 function digits(el){el.addEventListener('input',function(){this.value=this.value.replace(/\D/g,'')})}
-['lKode','lHp','bKode','bHp'].forEach(function(i){digits($(i))});
+['lKode','lHp','cKode','cHp','bKode','bHp'].forEach(function(i){digits($(i))});
 
 var BULAN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 function tglId(s){if(!s)return '-';var p=String(s).split('-');return p.length<3?s:(+p[2])+' '+BULAN[+p[1]-1]+' '+p[0]}
@@ -434,25 +484,70 @@ function htmlLacak(o){
     '<div class="line"><span class="muted">Pembayaran</span><b>'+esc(o.statusBayar)+'</b></div>'+riw+'</div>';
 }
 
-function htmlBayar(o){
-  var pct=o.total?Math.min(100,Math.round(o.dibayar/o.total*100)):0;
-  var info={
-    'LUNAS':['p-ok','Lunas','Terima kasih, pembayaran Anda sudah lunas.'],
-    'DP':['p-warn','Belum lunas','Silakan bayar sisa tagihan lewat metode di samping.'],
-    'BELUM BAYAR':['p-bad','Belum bayar','Silakan lakukan pembayaran lewat metode di samping.'],
-    'BATAL':['p-mute','Dibatalkan','Pesanan ini dibatalkan.']
-  }[o.statusBayar]||['p-mute',o.statusBayar,''];
-  $('bWa').href=waLink('Hallo Cirrus, saya mau kirim bukti bayar untuk kode order '+o.kode+' a.n. '+o.nama+'.');
-  return '<div class="card pad"><h3 style="margin:0">Tagihan <span class="code">#'+esc(o.kode)+'</span></h3>'+
-    '<p class="muted" style="margin:4px 0 0;font-size:13.5px">a.n. '+esc(o.nama)+' · '+o.items.length+' item</p>'+
-    '<div class="line" style="margin-top:8px"><span>Total</span><b>'+rp(o.total)+'</b></div>'+
-    '<div class="line"><span>Sudah dibayar</span><b style="color:var(--ok)">'+rp(o.dibayar)+'</b></div>'+
-    '<div class="line"><span>Sisa tagihan</span><b style="color:'+(o.sisa?'var(--bad)':'var(--ok)')+'">'+rp(o.sisa)+'</b></div>'+
-    '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-    '<p style="margin:14px 0 0"><span class="pill '+info[0]+'">'+info[1]+'</span> <span class="muted" style="font-size:13.5px">'+info[2]+'</span></p></div>';
+/* ---------- PEMBAYARAN: sub-tab ---------- */
+function subBayar(p){
+  $('payCek').classList.toggle('hide',p!=='cek');
+  $('payProses').classList.toggle('hide',p!=='proses');
+  Array.prototype.forEach.call($('payTabs').children,function(b){b.classList.toggle('on',b.dataset.p===p)});
+}
+$('payTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)subBayar(b.dataset.p)});
+
+/* ---------- popup ---------- */
+var IKON_OK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var IKON_WAIT='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+function popup(html){
+  tutupPopup();
+  var d=document.createElement('div');d.className='pop-ov';d.id='popOv';
+  d.innerHTML='<div class="pop">'+html+'</div>';
+  d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-tutup]'))tutupPopup()});
+  document.body.appendChild(d);
+}
+function tutupPopup(){var d=$('popOv');if(d)d.remove()}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupPopup()});
+
+/* ---------- CEK PEMBAYARAN → popup ---------- */
+function cekPembayaran(o){
+  if(o.konfirmasi){
+    popup('<div class="big ok">'+IKON_OK+'</div><h3 style="color:var(--ok)">PEMBAYARAN DITERIMA</h3>'+
+      '<p>Terima kasih '+esc(o.nama)+', pembayaran untuk order <span class="code">#'+esc(o.kode)+'</span> sudah kami terima.</p>'+
+      '<div class="acts"><button class="btn pri block" data-tutup>Tutup</button></div>');
+  }else{
+    var wa=waLink('Hallo Admin Cirrus, saya mau konfirmasi pembayaran untuk kode order '+o.kode+' a.n. '+o.nama+'.');
+    popup('<div class="big wait">'+IKON_WAIT+'</div><h3>Belum Terkonfirmasi</h3>'+
+      '<p>Hubungi WhatsApp admin untuk konfirmasi pembayaran order <span class="code">#'+esc(o.kode)+'</span>.</p>'+
+      '<div class="acts"><a class="btn wa block" target="_blank" rel="noopener" href="'+wa+'">Hubungi WhatsApp Admin</a>'+
+      '<button class="btn block" data-tutup>Tutup</button></div>');
+  }
+  return '';
 }
 
+/* ---------- PROSES PEMBAYARAN → nominal yang harus dibayar ---------- */
+function htmlBayar(o){
+  $('bWa').href=waLink('Hallo Cirrus, saya mau kirim bukti bayar untuk kode order '+o.kode+' a.n. '+o.nama+' sebesar '+rp(o.sisa)+'.');
+  var items=o.items.map(function(x){
+    return '<div class="line"><span>'+esc(x.produk)+'<br><span class="muted" style="font-size:13px">'+esc(x.ukuran)+' × '+esc(x.qty)+'</span></span><b>'+rp(x.total)+'</b></div>';
+  }).join('');
+  var atas;
+  if(o.statusBayar==='BATAL'){
+    atas='<p style="margin:14px 0 0"><span class="pill p-mute">Dibatalkan</span> <span class="muted" style="font-size:13.5px">Pesanan ini dibatalkan, tidak ada tagihan.</span></p>';
+  }else if(!o.sisa){
+    atas='<p style="margin:14px 0 0"><span class="pill p-ok">Lunas</span> <span class="muted" style="font-size:13.5px">Tidak ada tagihan yang perlu dibayar. Terima kasih!</span></p>';
+  }else{
+    atas='<div class="nominal"><div style="flex:1"><small>'+(o.dibayar?'Sisa yang perlu dibayar':'Total yang perlu dibayar')+'</small><b>'+rp(o.sisa)+'</b></div>'+
+      '<button class="btn sm" type="button" data-n="'+o.sisa+'">Salin nominal</button></div>'+
+      '<p class="muted" style="margin:0;font-size:13px">Transfer sesuai nominal di atas ke rekening atau QRIS di samping.</p>';
+  }
+  return '<div class="card pad"><h3 style="margin:0">Tagihan <span class="code">#'+esc(o.kode)+'</span></h3>'+
+    '<p class="muted" style="margin:4px 0 0;font-size:13.5px">a.n. '+esc(o.nama)+' · '+o.items.length+' item</p>'+atas+
+    '<div style="margin-top:12px">'+items+'</div>'+
+    '<div class="line"><span><b>Total pesanan</b></span><b>'+rp(o.total)+'</b></div>'+
+    (o.dibayar?'<div class="line"><span>Sudah dibayar</span><b style="color:var(--ok)">'+rp(o.dibayar)+'</b></div>':'')+
+    '</div>';
+}
+$('bHasil').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(b)copy(b.dataset.n)});
+
 $('fLacak').addEventListener('submit',function(e){e.preventDefault();jalankan('fLacak','lKode','lHp','lHasil',htmlLacak)});
+$('fCek').addEventListener('submit',function(e){e.preventDefault();jalankan('fCek','cKode','cHp','cHasil',cekPembayaran)});
 $('fBayar').addEventListener('submit',function(e){e.preventDefault();jalankan('fBayar','bKode','bHp','bHasil',htmlBayar)});
 
 /* ---------- rekening ---------- */

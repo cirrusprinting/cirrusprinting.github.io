@@ -382,24 +382,35 @@ $('fBahan').addEventListener('change', function () {
 });
 
 /* ---------- perhitungan harga ---------- */
+// Pembulatan luas: x,0 tetap · x,01–x,50 → x,5 · x,51–x,99 → naik ke (x+1)
+function bulatLuas(t) {
+  var bawah = Math.floor(t + 1e-9), sisa = t - bawah;
+  if (sisa < 1e-9) return bawah;
+  return sisa <= 0.5 + 1e-9 ? bawah + 0.5 : bawah + 1;
+}
+function fmtM2(x) { return (Math.round(x * 100) / 100).toLocaleString('id-ID') + ' m²'; }
 function hitung() {
   var j = jenis(), b = j.bahan[+$('fBahan').value] || j.bahan[0], w = WAKTU[+$('fWaktu').value] || WAKTU[0];
   var P = num($('fP').value), L = num($('fL').value), q = Math.max(1, Math.floor(num($('fQty').value)) || 1);
   var fi = $('fFinish').value === '' ? null : j.finishing[+$('fFinish').value];
   if (j.kunci || b.kunci) { $('fHarga').value = '-'; $('calcInfo').innerHTML = 'Untuk produk ini silahkan hubungi WhatsApp.'; return null; }
   if (!P || !L) { $('fHarga').value = 'Rp 0'; $('calcInfo').innerHTML = 'Isi panjang & lebar untuk melihat perhitungan harga.'; return null; }
-  var luas = P * L / 10000, luasHit = Math.max(luas, j.minLuas || 0), kel = 2 * (P + L) / 100;
+  var luasPcs = P * L / 10000, luasTotal = luasPcs * q;
+  var luasBulat = bulatLuas(luasTotal), luasHit = Math.max(luasBulat, j.minLuas || 0);
+  var kel = 2 * (P + L) / 100;
   var hBahan = luasHit * b.harga;
-  var hFin = !fi ? 0 : fi.per === 'm2' ? fi.harga * luasHit : fi.per === 'keliling' ? fi.harga * kel : fi.harga;
-  var satuan = Math.ceil((hBahan + hFin) * w.x / 500) * 500;
+  var hFin = !fi ? 0 : fi.per === 'm2' ? fi.harga * luasHit : fi.per === 'keliling' ? fi.harga * kel * q : fi.harga * q;
+  var total = Math.ceil((hBahan + hFin) * w.x / 500) * 500;
+  var satuan = Math.round(total / q);
   $('fHarga').value = rp(satuan);
   $('calcInfo').innerHTML =
-    'Luas <b>' + luas.toFixed(2).replace('.', ',') + ' m²</b>' + (luasHit > luas ? ' (dihitung minimal ' + String(luasHit).replace('.', ',') + ' m²)' : '') +
-    ' × ' + rp(b.harga) + '/m² = <b>' + rp(hBahan) + '</b>' +
+    'Luas ' + (q > 1 ? fmtM2(luasPcs) + ' × ' + q + ' pcs = ' : '') + '<b>' + fmtM2(luasTotal) + '</b>' +
+    (luasHit !== luasTotal ? ' → dihitung <b>' + fmtM2(luasHit) + '</b>' + (luasHit > luasBulat ? ' (minimal order)' : ' (pembulatan)') : '') +
+    '<br>' + fmtM2(luasHit) + ' × ' + rp(b.harga) + '/m² = <b>' + rp(hBahan) + '</b>' +
     (fi && hFin ? ' · Finishing <b>' + rp(hFin) + '</b>' : '') +
     (w.x !== 1 ? ' · ' + esc(w.nama) + ' ×' + String(w.x).replace('.', ',') : '') +
-    '<br>Subtotal item ini: <b>' + rp(satuan * q) + '</b> (' + q + ' pcs)';
-  return { jenis: j.nama, bahan: b.nama, waktu: w.nama, p: P, l: L, qty: q, finishing: fi ? fi.nama : '', harga: satuan, total: satuan * q, catatan: $('fCatatan').value.trim() };
+    '<br>Total item ini: <b>' + rp(total) + '</b>';
+  return { jenis: j.nama, bahan: b.nama, waktu: w.nama, p: P, l: L, qty: q, luas: luasHit, finishing: fi ? fi.nama : '', harga: satuan, total: total, catatan: $('fCatatan').value.trim() };
 }
 ['fBahan', 'fWaktu', 'fP', 'fL', 'fQty', 'fFinish'].forEach(function (id) {
   $(id).addEventListener('input', function () { this.classList.remove('err'); hitung(); });

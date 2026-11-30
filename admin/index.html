@@ -684,7 +684,7 @@ function cetakInvoice(x) {
    ================================================================= */
 function opsiKatalog() {
   var grup = {}, urut = [];
-  KATALOG.forEach(function (p, i) { if (!grup[p.grup]) { grup[p.grup] = []; urut.push(p.grup); } grup[p.grup].push('<option value="' + i + '">' + esc(p.nama) + (p.harga ? ' — ' + rp(p.harga) + (p.m2 ? '/m²' : '/' + p.satuan) : '') + '</option>'); });
+  KATALOG.forEach(function (p, i) { if (!grup[p.grup]) { grup[p.grup] = []; urut.push(p.grup); } grup[p.grup].push('<option value="' + i + '">' + esc(p.nama) + '</option>'); });
   return '<option value="">— Pilih produk —</option>' + urut.map(function (g) { return '<optgroup label="' + esc(g) + '">' + grup[g].join('') + '</optgroup>'; }).join('');
 }
 function tambahItemManual() {

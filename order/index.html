@@ -73,6 +73,7 @@ label.f>span em{color:var(--m);font-style:normal}
 .in{width:100%;border:1px solid #d9dce6;background:#fff;border-radius:10px;padding:11px 13px;outline:none;transition:border-color .15s,box-shadow .15s}
 .in:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(4,210,230,.22)}
 .in[readonly]{background:#f1f3f8;color:var(--ink2);font-weight:700}
+.in.total-in{color:var(--m);font-size:18px;font-weight:800;background:#fff0f7;border-color:#ffc2df}
 textarea.in{min-height:80px;resize:vertical}
 select.in{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23151827' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 13px center;padding-right:36px}
 .help{margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--y);color:var(--ink);font-weight:800;font-size:13px;display:grid;place-items:center;cursor:help;position:relative}
@@ -200,6 +201,7 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:0 0 26px}
         <label class="f"><span><svg><use href="#i-ruler"/></svg>Lebar (cm) <em>*</em></span><input class="in" id="fL" type="number" min="1" inputmode="decimal" placeholder="Masukkan lebar"></label>
         <label class="f"><span><svg><use href="#i-hash"/></svg>Jumlah <em>*</em></span><input class="in" id="fQty" type="number" min="1" value="1" inputmode="numeric"></label>
         <label class="f"><span><svg><use href="#i-tag"/></svg>Harga Satuan</span><input class="in" id="fHarga" readonly value="Rp 0"></label>
+        <label class="f full"><span><svg><use href="#i-tag"/></svg>Total Harga (harga satuan × jumlah)</span><input class="in total-in" id="fTotal" readonly value="Rp 0"></label>
         <div class="divider full">TAMBAHAN</div>
         <label class="f full"><span><svg><use href="#i-pen"/></svg>Finishing <em>*</em></span><select class="in" id="fFinish"></select></label>
         <label class="f full"><span><svg><use href="#i-note"/></svg>Catatan</span><textarea class="in" id="fCatatan" placeholder="Masukkan catatan khusus untuk pesanan ini..."></textarea></label>
@@ -258,7 +260,7 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:0 0 26px}
           <div>
             <div class="muted" style="font-size:13px;font-weight:600">Total Pesanan</div>
             <div class="big" id="grandTotal">Rp 0</div>
-            <div class="muted" style="font-size:12.5px">Belum termasuk biaya pengiriman</div>
+            <div class="muted" style="font-size:12.5px" id="grandNote">Belum termasuk biaya pengiriman</div>
           </div>
           <div class="acts">
             <button class="btn" id="btnAdd"><svg class="i"><use href="#i-cart"/></svg>Tambah ke Keranjang</button>
@@ -289,29 +291,28 @@ var API_URL = '';
 
 var MAX_MB = 25;   // batas ukuran file upload
 
-// Waktu produksi: x = pengali harga
+// Waktu produksi — kunci: true → belum bisa dipesan online, diarahkan ke WhatsApp
 var WAKTU = [
-  { nama: 'Standart', ket: '2–3 hari kerja', x: 1 },
-  { nama: 'Express',  ket: '1 hari kerja (+50%)', x: 1.5 }
+  { nama: 'Standart', ket: '2–3 hari kerja' },
+  { nama: 'Express',  ket: '1 hari kerja — hubungi WhatsApp', kunci: true }
 ];
 
-// per: 'm2' = per meter persegi · 'keliling' = per meter keliling · 'pcs' = per lembar/pcs
-// kunci: true  → tidak bisa dipesan online, pelanggan diarahkan ke WhatsApp
+// kunci: true → tidak bisa dipesan online, pelanggan diarahkan ke WhatsApp
 var JENIS = [
   { id: 'outdoor', nama: 'Print Outdoor', ikon: 'i-sun', produk: ['Banner Outdoor'], minLuas: 1,
-    bahan: [
+    bahan: [   // harga per m²
       { nama: 'Flexy China 280 gsm', harga: 25000 },
       { nama: 'Flexy China 340 gsm', harga: 35000 },
       { nama: 'Flexy Korea 380 gsm', harga: 55000 },
       { nama: 'Flexy Korea 440 gsm', harga: 60000 },
       { nama: 'Flexy Jerman',        harga: 0, kunci: true }
     ],
-    finishing: [   // harga finishing MASIH CONTOH
-      { nama: 'Tanpa finishing (potong pas)', harga: 0,    per: 'pcs' },
-      { nama: 'Mata ayam 4 sudut',            harga: 2000, per: 'pcs' },
-      { nama: 'Mata ayam keliling',           harga: 1500, per: 'keliling' },
-      { nama: 'Lipat & lem keliling',         harga: 2000, per: 'keliling' },
-      { nama: 'Selongsong atas-bawah',        harga: 3000, per: 'keliling' }
+    finishing: [   // finishing GRATIS (tanpa biaya tambahan)
+      { nama: 'Tanpa finishing (potong pas)' },
+      { nama: 'Mata ayam 4 sudut' },
+      { nama: 'Mata ayam keliling' },
+      { nama: 'Lipat & lem keliling' },
+      { nama: 'Selongsong atas-bawah' }
     ] },
   { id: 'indoor', nama: 'Print Indoor', ikon: 'i-home', produk: ['Banner Indoor'], minLuas: 1,
     kunci: true,   // pricelist indoor belum ada → hubungi WhatsApp
@@ -322,12 +323,12 @@ var JENIS = [
       { nama: 'Flexy Jerman',        harga: 0, kunci: true }
     ],
     finishing: [
-      { nama: 'Tanpa finishing (potong pas)', harga: 0, per: 'pcs' }
+      { nama: 'Tanpa finishing (potong pas)' }
     ] }
 ];
 /* ================================================================= */
 
-var S = { jenis: JENIS[0].id, up: 'file', file: null, cart: [] };
+var S = { jenis: JENIS[0].id, up: 'file', file: null, cart: [], formItem: null };
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function rp(n) { return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID'); }
@@ -343,6 +344,11 @@ $('hdrWa').href = waLink(INFO.pesanWa);
 $('maxMb').textContent = MAX_MB;
 $('foot').textContent = '© ' + new Date().getFullYear() + ' ' + INFO.nama;
 
+/* ---------- keranjang (dimuat lebih dulu) ---------- */
+var CART_KEY = 'cirrus_cart_v2';
+try { S.cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch (e) { S.cart = []; }
+function simpanCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(S.cart.map(function (c) { var x = Object.assign({}, c); delete x.fileObj; return x; }))); } catch (e) {} }
+
 /* ---------- tab jenis cetak ---------- */
 $('jenisTabs').innerHTML = JENIS.map(function (j) {
   return '<button data-j="' + j.id + '">' + ikon(j.ikon) + esc(j.nama) + '</button>';
@@ -352,7 +358,11 @@ $('jenisTabs').addEventListener('click', function (e) {
   pilihJenis(b.dataset.j);
   if (jenis().kunci) notifWa(jenis().nama);
 });
-$('fWaktu').innerHTML = WAKTU.map(function (w, i) { return '<option value="' + i + '">' + esc(w.nama) + '</option>'; }).join('');
+$('fWaktu').innerHTML = WAKTU.map(function (w, i) { return '<option value="' + i + '">' + (w.kunci ? '🔒 ' + esc(w.nama) + ' — hubungi WA' : esc(w.nama)) + '</option>'; }).join('');
+$('fWaktu').addEventListener('change', function () {
+  var w = WAKTU[+this.value];
+  if (w && w.kunci) { this.value = 0; hitung(); notifWa(jenis().nama + ' — ' + w.nama); }
+});
 $('waktuTip').innerHTML = WAKTU.map(function (w) { return '<b>' + esc(w.nama) + '</b>: ' + esc(w.ket); }).join('<br>');
 
 function pilihJenis(id) {
@@ -382,7 +392,7 @@ $('fBahan').addEventListener('change', function () {
 });
 
 /* ---------- perhitungan harga ---------- */
-// Pembulatan luas: x,0 tetap · x,01–x,50 → x,5 · x,51–x,99 → naik ke (x+1)
+// Pembulatan luas per lembar: x,0 tetap · x,01–x,50 → x,5 · x,51–x,99 → naik ke (x+1)
 function bulatLuas(t) {
   var bawah = Math.floor(t + 1e-9), sisa = t - bawah;
   if (sisa < 1e-9) return bawah;
@@ -390,30 +400,36 @@ function bulatLuas(t) {
 }
 function fmtM2(x) { return (Math.round(x * 100) / 100).toLocaleString('id-ID') + ' m²'; }
 function hitung() {
-  var j = jenis(), b = j.bahan[+$('fBahan').value] || j.bahan[0], w = WAKTU[+$('fWaktu').value] || WAKTU[0];
+  var j = jenis(), b = j.bahan[+$('fBahan').value] || j.bahan[0];
   var P = num($('fP').value), L = num($('fL').value), q = Math.max(1, Math.floor(num($('fQty').value)) || 1);
   var fi = $('fFinish').value === '' ? null : j.finishing[+$('fFinish').value];
-  if (j.kunci || b.kunci) { $('fHarga').value = '-'; $('calcInfo').innerHTML = 'Untuk produk ini silahkan hubungi WhatsApp.'; return null; }
-  if (!P || !L) { $('fHarga').value = 'Rp 0'; $('calcInfo').innerHTML = 'Isi panjang & lebar untuk melihat perhitungan harga.'; return null; }
-  // luas dihitung & dibulatkan PER LEMBAR, lalu dikali jumlah
+  var w = WAKTU[+$('fWaktu').value] || WAKTU[0];
+  S.formItem = null;
+  if (j.kunci || b.kunci) { $('fHarga').value = '-'; $('fTotal').value = '-'; $('calcInfo').innerHTML = 'Untuk produk ini silahkan hubungi WhatsApp.'; updateGrand(); return null; }
+  if (!P || !L) { $('fHarga').value = 'Rp 0'; $('fTotal').value = 'Rp 0'; $('calcInfo').innerHTML = 'Isi panjang & lebar untuk melihat perhitungan harga.'; updateGrand(); return null; }
   var luasPcs = P * L / 10000;
   var luasBulat = bulatLuas(luasPcs), luasHit = Math.max(luasBulat, j.minLuas || 0);
-  var kel = 2 * (P + L) / 100;
-  var hBahan = luasHit * b.harga;
-  var hFin = !fi ? 0 : fi.per === 'm2' ? fi.harga * luasHit : fi.per === 'keliling' ? fi.harga * kel : fi.harga;
-  var satuan = Math.ceil((hBahan + hFin) * w.x / 500) * 500;
+  var satuan = Math.ceil(luasHit * b.harga / 500) * 500;
   var total = satuan * q;
   $('fHarga').value = rp(satuan);
+  $('fTotal').value = rp(total);
   $('calcInfo').innerHTML =
     'Luas per lembar <b>' + fmtM2(luasPcs) + '</b>' +
     (luasHit !== luasPcs ? ' → dihitung <b>' + fmtM2(luasHit) + '</b>' + (luasHit > luasBulat ? ' (minimal order)' : ' (pembulatan)') : '') +
-    '<br>' + fmtM2(luasHit) + ' × ' + rp(b.harga) + '/m² = <b>' + rp(hBahan) + '</b>' +
-    (fi && hFin ? ' · Finishing <b>' + rp(hFin) + '</b>' : '') +
-    (w.x !== 1 ? ' · ' + esc(w.nama) + ' ×' + String(w.x).replace('.', ',') : '') +
-    '<br>Harga satuan <b>' + rp(satuan) + '</b> × ' + q + ' pcs = <b>' + rp(total) + '</b>';
-  return { jenis: j.nama, bahan: b.nama, waktu: w.nama, p: P, l: L, qty: q, luas: luasHit, finishing: fi ? fi.nama : '', harga: satuan, total: total, catatan: $('fCatatan').value.trim() };
+    '<br>' + fmtM2(luasHit) + ' × ' + rp(b.harga) + '/m² = <b>' + rp(satuan) + '</b> per lembar' +
+    '<br>' + rp(satuan) + ' × ' + q + ' pcs = <b>' + rp(total) + '</b>' + (fi ? ' · Finishing gratis' : '');
+  S.formItem = { jenis: j.nama, bahan: b.nama, waktu: w.nama, p: P, l: L, qty: q, luas: luasHit, finishing: fi ? fi.nama : '', harga: satuan, total: total, catatan: $('fCatatan').value.trim() };
+  updateGrand();
+  return S.formItem;
 }
-['fBahan', 'fWaktu', 'fP', 'fL', 'fQty', 'fFinish'].forEach(function (id) {
+/* Total Pesanan = isi keranjang + item yang sedang diisi di form */
+function updateGrand() {
+  var cart = S.cart.reduce(function (a, c) { return a + c.total; }, 0);
+  var form = S.formItem ? S.formItem.total : 0;
+  $('grandTotal').textContent = rp(cart + form);
+  $('grandNote').textContent = (S.cart.length ? S.cart.length + ' item di keranjang' : 'Keranjang kosong') + (form ? ' + item di form' : '') + ' · belum termasuk ongkir';
+}
+['fBahan', 'fWaktu', 'fP', 'fL', 'fQty', 'fFinish', 'fCatatan'].forEach(function (id) {
   $(id).addEventListener('input', function () { this.classList.remove('err'); hitung(); });
   $(id).addEventListener('change', hitung);
 });
@@ -444,10 +460,6 @@ function drawFile() {
 }
 
 /* ---------- keranjang ---------- */
-var CART_KEY = 'cirrus_cart_v1';
-try { S.cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch (e) { S.cart = []; }
-function simpanCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(S.cart.map(function (c) { var x = Object.assign({}, c); delete x.fileObj; return x; }))); } catch (e) {} }
-
 function validasi() {
   if (jenis().kunci) { notifWa(jenis().nama); return false; }
   var bad = [];
@@ -463,21 +475,20 @@ function formTerisi() { return num($('fP').value) || num($('fL').value); }
 
 function tambahItem(diam) {
   if (!validasi()) return false;
-  var it = hitung();
+  var it = Object.assign({}, hitung());
   if (S.up === 'link' && $('fLink').value.trim()) it.desain = { tipe: 'link', isi: $('fLink').value.trim() };
   else if (S.up === 'file' && S.file) { it.desain = { tipe: 'file', isi: S.file.name, ukuran: S.file.size }; it.fileObj = S.file; }
   else it.desain = { tipe: 'menyusul', isi: 'Desain menyusul' };
   it.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   S.cart.push(it); simpanCart();
-  // reset bagian ukuran & desain, pilihan bahan dibiarkan
+  // kosongkan form ukuran & desain (pilihan bahan dibiarkan)
   $('fP').value = ''; $('fL').value = ''; $('fQty').value = 1; $('fCatatan').value = ''; $('fFinish').value = '';
   S.file = null; $('fileIn').value = ''; $('fLink').value = ''; drawFile(); hitung(); drawCart();
   if (!diam) toast('Ditambahkan ke keranjang (' + S.cart.length + ' item)');
   return true;
 }
 function drawCart() {
-  var tot = S.cart.reduce(function (a, c) { return a + c.total; }, 0);
-  $('grandTotal').textContent = rp(tot);
+  updateGrand();
   $('cartCount').textContent = S.cart.length;
   $('cartList').innerHTML = S.cart.length ? S.cart.map(function (c, i) {
     var d = c.desain.tipe === 'file' ? '📎 ' + esc(c.desain.isi) + (c.fileObj || !API_URL ? '' : ' <span style="color:var(--bad)">(file perlu dipilih ulang)</span>') : c.desain.tipe === 'link' ? '🔗 Link desain' : '⏳ Desain menyusul';

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cirrus Digital Printing</title>
-<meta name="description" content="Cirrus Digital Printing: Ide Jadi Nyata, Solusi Percetakan Kuallitas Terbaik">
+<meta name="description" content="Cirrus Digital Printing: Ide Jadi Nyata, Solusi Percetakan Kualitas Terbaik">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -79,9 +79,12 @@ main{padding:34px 0 60px}
 .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .products{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .prod{display:flex;flex-direction:column;overflow:hidden}
-.prod .thumb{height:118px;display:grid;place-items:center;position:relative}
-.prod .thumb svg{width:58px;height:58px}
-.prod .thumb .tag{position:absolute;left:12px;top:12px;background:#fff;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;color:var(--ink2)}
+.prod .thumb{aspect-ratio:4/3;display:grid;place-items:center;position:relative;overflow:hidden}
+.prod .thumb.foto{background:#eef0f5}
+.prod .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.prod:hover .thumb img{transform:scale(1.04)}
+.prod .thumb svg{width:64px;height:64px}
+.prod .thumb .tag{z-index:1;box-shadow:0 1px 4px rgba(0,0,0,.15);position:absolute;left:12px;top:12px;background:#fff;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;color:var(--ink2)}
 .prod .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .prod h3{margin:0;font-size:16.5px}
 .prod .desc{color:var(--mute);font-size:13.5px;flex:1}
@@ -240,26 +243,28 @@ footer p{margin:0 0 4px;color:var(--ink2)}
 var INFO = {
   nama:    'Cirrus Digital Printing',
   tagline: 'Proses Cepat, Harga Bersaing, Kualitas Terbaik',
-  judul:   'Cirrus Digital Printing: Ide Jadi Nyata, Solusi Percetakan Kuallitas Terbaik',
+  judul:   'Cirrus Digital Printing: Ide Jadi Nyata, Solusi Percetakan Kualitas Terbaik',
   subjudul:'Pesan Mudah, Pantau Progress, Barang Siap Diambil/kirim.',
   keunggulan: ['Proses Cepat', 'Bahan Terbaik', 'Pembayaran Transfer/QRIS'],
   wa:      '0881080007701',              // nomor WhatsApp toko
-  alamat:  'Kabupateng Tangerang - Banten',
+  alamat:  'Kabupaten Tangerang - Banten',
   jam:     'Senin–Sabtu, 08.00–20.00'
 };
 
 var KATEGORI = ['Semua', 'Banner', 'Stiker', 'Cetak Kertas', 'Display'];
 
 var PRODUK = [
-  // kategori, nama, keterangan, harga, satuan, label (opsional)
-  { kat:'Banner',       nama:'Banner Flexi 280gr',   ket:'Untuk spanduk & promo outdoor, tahan cuaca.', harga:25000, satuan:'m²', label:'Terlaris' },
-  { kat:'Banner',       nama:'Banner Flexi 340gr',   ket:'Bahan lebih tebal, warna lebih pekat.',        harga:35000, satuan:'m²' },
-  { kat:'Stiker',       nama:'Stiker Vinyl',         ket:'Stiker tahan air untuk label & branding.',      harga:85000, satuan:'m²' },
-  { kat:'Stiker',       nama:'Stiker Cromo A3+',     ket:'Stiker kertas glossy, bisa cutting.',           harga:8000,  satuan:'lembar' },
-  { kat:'Cetak Kertas', nama:'Print A3+ Art Carton', ket:'Cocok untuk poster, menu, dan brosur.',         harga:6000,  satuan:'lembar' },
-  { kat:'Cetak Kertas', nama:'Kartu Nama',           ket:'Art carton 260gr, 1 box isi 100 lembar.',       harga:35000, satuan:'box', label:'Promo' },
-  { kat:'Display',      nama:'X-Banner + Rangka',    ket:'Ukuran 60×160 cm, siap pajang.',                harga:95000, satuan:'pcs' },
-  { kat:'Display',      nama:'Roll Up Banner',       ket:'Ukuran 80×200 cm, praktis dibawa.',             harga:250000,satuan:'pcs' }
+  // kategori, nama, keterangan, harga, satuan, label (opsional),
+  // foto: nama file gambar di folder "foto" pada repository GitHub.
+  //       Jika file tidak ada / dikosongkan (''), otomatis tampil ikon berwarna.
+  { kat:'Banner',       nama:'Banner Flexi 280gr',   ket:'Untuk spanduk & promo outdoor, tahan cuaca.', harga:25000, satuan:'m²', label:'Terlaris', foto:'foto/banner-280.jpg' },
+  { kat:'Banner',       nama:'Banner Flexi 340gr',   ket:'Bahan lebih tebal, warna lebih pekat.',        harga:35000, satuan:'m²',                   foto:'foto/banner-340.jpg' },
+  { kat:'Stiker',       nama:'Stiker Vinyl',         ket:'Stiker tahan air untuk label & branding.',      harga:85000, satuan:'m²',                   foto:'foto/stiker-vinyl.jpg' },
+  { kat:'Stiker',       nama:'Stiker Cromo A3+',     ket:'Stiker kertas glossy, bisa cutting.',           harga:8000,  satuan:'lembar',               foto:'foto/stiker-cromo.jpg' },
+  { kat:'Cetak Kertas', nama:'Print A3+ Art Carton', ket:'Cocok untuk poster, menu, dan brosur.',         harga:6000,  satuan:'lembar',               foto:'foto/a3-artcarton.jpg' },
+  { kat:'Cetak Kertas', nama:'Kartu Nama',           ket:'Art carton 260gr, 1 box isi 100 lembar.',       harga:35000, satuan:'box', label:'Promo',   foto:'foto/kartu-nama.jpg' },
+  { kat:'Display',      nama:'X-Banner + Rangka',    ket:'Ukuran 60×160 cm, siap pajang.',                harga:95000, satuan:'pcs',                  foto:'foto/x-banner.jpg' },
+  { kat:'Display',      nama:'Roll Up Banner',       ket:'Ukuran 80×200 cm, praktis dibawa.',             harga:250000,satuan:'pcs',                  foto:'foto/roll-up.jpg' }
 ];
 
 var REKENING = [
@@ -312,11 +317,21 @@ $('chips').addEventListener('click',function(e){var b=e.target.closest('button')
 function drawProduk(){
   $('prodList').innerHTML=PRODUK.filter(function(p){return FILTER==='Semua'||p.kat===FILTER}).map(function(p){
     var ci=Math.max(0,KATEGORI.indexOf(p.kat)-1)%4, bg=THEME[ci];
-    return '<article class="card prod"><div class="thumb" style="background:'+bg+'">'+(p.label?'<span class="tag">'+esc(p.label)+'</span>':'')+(ICONS[p.kat]||ICONS['Cetak Kertas']).replace(/#fff/g,(ci===0||ci===2)?'#151827':'#fff')+'</div>'+
+    var icon=(ICONS[p.kat]||ICONS['Cetak Kertas']).replace(/#fff/g,(ci===0||ci===2)?'#151827':'#fff');
+    var media=p.foto?'<img src="'+esc(p.foto)+'" alt="'+esc(p.nama)+'" loading="lazy" data-bg="'+bg+'">':icon;
+    return '<article class="card prod"><div class="thumb'+(p.foto?' foto':'')+'" style="background:'+(p.foto?'#eef0f5':bg)+'">'+(p.label?'<span class="tag">'+esc(p.label)+'</span>':'')+media+'</div>'+
       '<div class="body"><span class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">'+esc(p.kat)+'</span><h3>'+esc(p.nama)+'</h3><div class="desc">'+esc(p.ket)+'</div>'+
       '<div class="price">'+rp(p.harga)+' <small>/ '+esc(p.satuan)+'</small></div>'+
       '<a class="btn wa sm" style="margin-top:6px" target="_blank" rel="noopener" href="'+waLink('Halo, saya ingin pesan '+p.nama+'. Ukuran/jumlah: ')+'">Pesan via WhatsApp</a></div></article>';
   }).join('');
+  // foto belum diunggah / salah nama → kembali ke ikon berwarna
+  Array.prototype.forEach.call($('prodList').querySelectorAll('.thumb img'),function(img){
+    img.addEventListener('error',function(){
+      var p=PRODUK.filter(function(x){return x.foto===img.getAttribute('src')})[0],t=img.parentNode,ci=Math.max(0,KATEGORI.indexOf(p.kat)-1)%4;
+      t.classList.remove('foto');t.style.background=img.dataset.bg;
+      img.outerHTML=(ICONS[p.kat]||ICONS['Cetak Kertas']).replace(/#fff/g,(ci===0||ci===2)?'#151827':'#fff');
+    });
+  });
 }
 drawProduk();
 

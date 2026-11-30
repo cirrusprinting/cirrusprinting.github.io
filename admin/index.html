@@ -114,6 +114,7 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}
 .itemrow{display:grid;grid-template-columns:2fr 1.2fr .6fr 1fr auto;gap:6px;margin-bottom:6px}
 @media(max-width:520px){.itemrow{grid-template-columns:1fr 1fr}}
 .riw{font-size:13px;border-left:3px solid var(--c);padding-left:10px}
+.riw div{padding:2px 0}
 
 /* proses orderan */
 .seg{display:inline-flex;background:#eceef4;border-radius:10px;padding:3px;gap:2px}
@@ -125,9 +126,9 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}
 .seg button.on.s-terima{background:var(--ink)}
 .seg button.on.s-proses{background:var(--m)}
 .seg button.on.s-siap{background:var(--ok)}
+.seg button.on.s-selesai{background:var(--ink)}
 #tblProses td{vertical-align:middle}
 #tblProses .kode{font-size:14px;padding:2px 8px}
-.riw div{padding:2px 0}
 </style>
 </head>
 <body>
@@ -509,15 +510,17 @@ function renderRingkasan() {
 }
 
 /* ---------- PROSES ORDERAN ---------- */
-// 3 tahap progress → status di Sheet
+// 4 tahap progress → status di Sheet
 var PROGRESS = [
-  { id: 'terima', label: 'Diterima',           status: 'Diterima' },
-  { id: 'proses', label: 'Diproses',           status: 'Produksi' },
-  { id: 'siap',   label: 'Siap Diambil/Kirim', status: 'Siap Diambil' }
+  { id: 'terima',  label: 'Diterima',           status: 'Diterima' },
+  { id: 'proses',  label: 'Diproses',           status: 'Produksi' },
+  { id: 'siap',    label: 'Siap Diambil/Kirim', status: 'Siap Diambil' },
+  { id: 'selesai', label: 'Selesai',            status: 'Selesai' }
 ];
 function tahap(status) {
   if (status === 'Diterima' || !status) return 'terima';
-  if (status === 'Siap Diambil' || status === 'Selesai') return 'siap';
+  if (status === 'Siap Diambil') return 'siap';
+  if (status === 'Selesai') return 'selesai';
   return 'proses';   // Desain, Menunggu Approval, Produksi, Finishing
 }
 
@@ -527,7 +530,7 @@ function renderProses() {
     if (f !== 'semua' && x.batal) return false;
     if (f === 'aktif' && x.konfirmasi && x.status === 'Selesai') return false;
     if (f === 'belumbayar' && x.konfirmasi) return false;
-    if (f === 'belumsiap' && tahap(x.status) === 'siap') return false;
+    if (f === 'belumsiap' && (tahap(x.status) === 'siap' || tahap(x.status) === 'selesai')) return false;
     return !q || (x.kode + ' ' + x.nama + ' ' + x.hp).toLowerCase().indexOf(q) > -1;
   });
   $('prosesBody').innerHTML = list.length ? list.slice(0, 150).map(function (x) {

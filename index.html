@@ -1,103 +1,33 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Under Maintenance</title>
+.animals {
+  position: absolute;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 5px;
+  right: -180px;
+  animation: chase 7s linear infinite;
+}
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+.tiger {
+  font-size: clamp(55px, 9vw, 90px);
+  display: inline-block;
+  transform: scaleX(-1);
+  animation: bounce .35s infinite alternate;
+}
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #111827;
-      color: #ffffff;
-      font-family: Arial, Helvetica, sans-serif;
-      text-align: center;
-      padding: 25px;
-    }
+.rabbit {
+  font-size: clamp(45px, 8vw, 75px);
+  display: inline-block;
+  transform: scaleX(-1);
+  animation: hop .35s infinite alternate;
+}
 
-    .container {
-      max-width: 1000px;
-      width: 100%;
-    }
-
-    .icon {
-      font-size: 85px;
-      margin-bottom: 35px;
-    }
-
-    h1 {
-      font-size: clamp(32px, 6vw, 65px);
-      font-weight: 900;
-      line-height: 1.2;
-      letter-spacing: 1px;
-      margin-bottom: 25px;
-    }
-
-    h1 span {
-      color: #f59e0b;
-    }
-
-    p {
-      font-size: clamp(18px, 3vw, 28px);
-      font-weight: 600;
-      color: #d1d5db;
-    }
-
-    .loader {
-      width: 48px;
-      height: 48px;
-      border: 5px solid #374151;
-      border-top: 5px solid #f59e0b;
-      border-radius: 50%;
-      margin: 40px auto 0;
-      animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .icon {
-        font-size: 65px;
-      }
-
-      h1 {
-        letter-spacing: 0;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <div class="container">
-
-    <div class="icon">🛠️</div>
-
-    <h1>
-      MAAF SEDANG<br>
-      <span>DALAM PERBAIKAN</span>
-    </h1>
-
-    <p>Mohon Tunggu Beberapa Saat</p>
-
-    <div class="loader"></div>
-
-  </div>
-
-</body>
-</html>
-
+@keyframes chase {
+  0% {
+    right: -180px;
+  }
+  100% {
+    right: 110%;
+  }
+}

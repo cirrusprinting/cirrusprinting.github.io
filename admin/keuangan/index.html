@@ -238,6 +238,14 @@ table.rekap tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-weight
         <div id="oItems"></div>
         <button class="btn sm ghost" id="oAdd" type="button">+ Tambah item</button>
         <label class="f" style="margin-top:14px"><span>Catatan (finishing, desain, pengambilan, dll)</span><textarea class="in" id="oCat" placeholder="mis. Mata ayam 4 sudut, desain dari pelanggan via WA, diambil Sabtu"></textarea></label>
+        <h3 style="margin:22px 0 4px;font-size:15px">Pembayaran ke Vendor <small class="muted" style="font-weight:600">— opsional</small></h3>
+        <p class="muted" style="margin:0 0 10px;font-size:12.5px">Isi kalau order ini dikerjakan / dibayar ke vendor. Tercatat otomatis sebagai <b>Pengeluaran</b> (kategori Order ke Vendor) di Keuangan. Kosongkan jumlah kalau tidak ada.</p>
+        <div class="fgrid">
+          <label class="f"><span>Tanggal</span><input class="in" type="date" id="oVTgl"></label>
+          <label class="f"><span>Jumlah dibayar (Rp)</span><input class="in rp-in" inputmode="numeric" id="oVJml" placeholder="0"></label>
+          <label class="f"><span>Dibayarkan menggunakan</span><select class="in" id="oVKas"><option>Kas Cirrus</option><option>Kas Nicky</option><option>Kas Jerri</option></select></label>
+          <label class="f"><span>Keterangan</span><input class="in" id="oVKet" placeholder="mis. Cetak banner di vendor X"></label>
+        </div>
         <div class="total-bar"><span class="muted" style="font-weight:700">Total</span><b id="oTot">Rp 0</b>
           <span style="margin-left:auto;display:flex;gap:8px"><button class="btn" id="oReset" type="button">Kosongkan</button><button class="btn pink" id="oOk" type="button">Simpan Order</button></span></div>
       </div>
@@ -461,6 +469,9 @@ function siapkanPilihan() {
     $('fKat').innerHTML = p.kategori.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('');
     $('fKas').innerHTML = p.kas.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('');
     $('fKas').value = p.kas[p.kas.length - 1];
+    var vk = $('oVKas').value;
+    $('oVKas').innerHTML = p.kas.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('');
+    $('oVKas').value = p.kas.indexOf(vk) >= 0 ? vk : p.kas[p.kas.length - 1];
   }
   // pilihan periode: Semua waktu + bulan-bulan yang ada datanya
   var bln = {}, now = hariIni().slice(0, 7), pilih = $('kPeriode').value || now;
@@ -586,25 +597,26 @@ $('prosesBody').addEventListener('click', function (e) {
   }
   // ----- pembayaran: Belum -----
   if (d.bayar === '0') {
-    if (!confirm('Batalkan konfirmasi pembayaran order ' + kode + '?\nPelanggan akan melihat status "Belum Terkonfirmasi".')) return;
+    if (!confirm('Batalkan konfirmasi pembayaran order ' + kode + '?\nPelanggan akan melihat status "Belum Terkonfirmasi".\nPemasukan order ini di Kas Cirrus juga akan dihapus.')) return;
     aksi('konfirmasiBayar', { kode: kode, ok: false }, kode + ' → pembayaran Belum');
     return;
   }
   // ----- pembayaran: OK -----
   if (d.bayar === '1') {
-    if (!x.sisa) { aksi('konfirmasiBayar', { kode: kode, ok: true }, kode + ' → pembayaran OK'); return; }
+    if (!x.sisa) { aksi('konfirmasiBayar', { kode: kode, ok: true }, kode + ' → pembayaran OK · masuk Kas Cirrus'); return; }
     modal('Konfirmasi Pembayaran — ' + kode,
       '<p style="margin:0 0 12px">' + esc(x.nama) + ' · Total ' + rp(x.total) + ' · Sisa <b class="minus">' + rp(x.sisa) + '</b></p>' +
       '<p style="margin:0 0 12px">Order ini masih ada sisa tagihan di Sheet. Catat juga uang yang masuk?</p>' +
+      '<p class="muted" style="margin:0 0 12px;font-size:12.5px">Setelah OK, total uang yang sudah dibayar pelanggan otomatis masuk <b>Kas Cirrus</b> (Pemasukan · Pembayaran Order).</p>' +
       '<label class="f"><span>Nominal diterima (Rp)</span><input class="in rp-in" inputmode="numeric" id="kfNom" value="' + ribu(x.sisa) + '"></label>',
       '<button class="btn" onclick="tutup()">Batal</button><button class="btn" id="kfSaja">OK saja</button><button class="btn pink" id="kfCatat">OK + catat pembayaran</button>');
-    $('kfSaja').onclick = function () { this.disabled = true; aksi('konfirmasiBayar', { kode: kode, ok: true }, kode + ' → pembayaran OK').catch(function () {}); };
+    $('kfSaja').onclick = function () { this.disabled = true; aksi('konfirmasiBayar', { kode: kode, ok: true }, kode + ' → pembayaran OK · masuk Kas Cirrus').catch(function () {}); };
     $('kfCatat').onclick = function () {
       var nom = num($('kfNom').value);
       if (!nom) return toast('Isi nominal yang diterima', true);
       this.disabled = true;
       api('bayar', { kode: kode, nominal: nom })
-        .then(function () { return aksi('konfirmasiBayar', { kode: kode, ok: true }, kode + ' → pembayaran OK & tercatat'); })
+        .then(function () { return aksi('konfirmasiBayar', { kode: kode, ok: true }, kode + ' → pembayaran OK & masuk Kas Cirrus'); })
         .catch(function (e) { toast(e.message, true); $('kfCatat').disabled = false; });
     };
   }
@@ -614,7 +626,7 @@ $('prosesBody').addEventListener('click', function (e) {
 function mHapusOrder(x) {
   modal('Hapus Order ' + x.kode,
     '<p style="margin:0 0 8px">Order <b>#' + esc(x.kode) + '</b> a.n. <b>' + esc(x.nama) + '</b> (' + x.items.length + ' item, ' + rp(x.total) + ') akan <b style="color:var(--bad)">dihapus permanen dari Sheet</b>.</p>' +
-    '<p class="muted" style="margin:0;font-size:13px">Tindakan ini tidak bisa dibatalkan. Pelanggan tidak bisa lagi melacak kode ini. File desain di Google Drive tidak ikut terhapus.</p>',
+    '<p class="muted" style="margin:0;font-size:13px">Tindakan ini tidak bisa dibatalkan. Pelanggan tidak bisa lagi melacak kode ini. File desain di Google Drive tidak ikut terhapus. Catatan Keuangan yang terhubung (pemasukan Kas Cirrus &amp; pembayaran vendor order ini) ikut terhapus.</p>',
     '<button class="btn" onclick="tutup()">Batal</button><button class="btn redfill" id="hpOk">🗑 Hapus Order</button>');
   $('hpOk').onclick = function () {
     this.disabled = true;
@@ -825,6 +837,7 @@ $('oNama').addEventListener('input', function () {
 function resetManual() {
   HP_OTOMATIS = '';
   $('oNama').value = ''; $('oHp').value = ''; $('oTgl').value = hariIni(); $('oDl').value = ''; $('oCat').value = '';
+  $('oVTgl').value = hariIni(); $('oVJml').value = ''; $('oVKet').value = ''; $('oVKas').value = 'Kas Cirrus';
   $('oItems').innerHTML = ''; tambahItemManual(); totalManual();
 }
 $('oReset').addEventListener('click', resetManual);
@@ -857,10 +870,15 @@ $('oOk').addEventListener('click', function () {
   if (!$('oTgl').value) return toast('Isi tanggal order', true);
   var r = ambilItemManual();
   if (r.salah) return toast(r.salah, true);
+  var vJml = num($('oVJml').value), vendor = null;
+  if (vJml) {
+    if (!$('oVTgl').value) return toast('Isi tanggal pembayaran ke vendor', true);
+    vendor = { tanggal: $('oVTgl').value, jumlah: vJml, kas: $('oVKas').value, keterangan: $('oVKet').value.trim() };
+  }
   var btn = this; btn.disabled = true;
-  api('orderAdmin', { nama: nama, hp: $('oHp').value.trim(), tanggal: $('oTgl').value, deadline: $('oDl').value, catatan: $('oCat').value.trim(), items: r.items })
+  api('orderAdmin', { nama: nama, hp: $('oHp').value.trim(), tanggal: $('oTgl').value, deadline: $('oDl').value, catatan: $('oCat').value.trim(), items: r.items, vendor: vendor })
     .then(function (res) {
-      toast('Order dibuat — kode ' + res.kode);
+      toast('Order dibuat — kode ' + res.kode + (res.vendor ? ' · pembayaran vendor ' + rp(res.vendor) + ' tercatat' : ''));
       resetManual();
       return muat().then(function () {
         $('omSukses').innerHTML = '<div class="sukses"><b style="color:var(--ok);font-size:16px">✓ Order manual tersimpan — kode <span class="kode">' + esc(res.kode) + '</span></b>' +

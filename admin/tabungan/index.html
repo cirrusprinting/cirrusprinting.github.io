@@ -543,7 +543,7 @@ function renderTotal() {
   $('tJpyRp').innerHTML = rpJpy !== null ? '≈ ' + rp(rpJpy) : ld ? tunggu : '<span style="color:var(--bad)">kurs belum tersedia</span>';
   $('tJpyFn').innerHTML = k.jpy ? '³ Kurs 1 JPY = <b>Rp' + fmt(k.jpy.nilai, 2) + '</b>' + sumberFn(k.jpy) : '';
   var n = new Date();
-  $('tTanggal').textContent = 'per-tanggal ' + HARI[n.getDay()] + ', ' + ('0' + n.getDate()).slice(-2) + '/' + ('0' + (n.getMonth() + 1)).slice(-2) + '/' + n.getFullYear();
+  $('tTanggal').textContent = 'per- ' + HARI[n.getDay()] + ', ' + ('0' + n.getDate()).slice(-2) + '/' + ('0' + (n.getMonth() + 1)).slice(-2) + '/' + n.getFullYear();
   var kurang = [];
   if (rpEmas === null && gram) kurang.push('emas'); if (rpUsd === null && d.usd) kurang.push('USD'); if (rpJpy === null && d.jpy) kurang.push('JPY');
   var total = uang + (rpEmas || 0) + (rpUsd || 0) + (rpJpy || 0);

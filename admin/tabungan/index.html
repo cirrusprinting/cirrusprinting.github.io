@@ -91,6 +91,7 @@ header img{height:32px}
 .sp b{display:block;font-size:30px;letter-spacing:-.01em;margin:2px 0}
 .sp span{display:inline-block;background:rgba(0,0,0,.18);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
 .sp .lock{position:absolute;right:16px;top:14px;opacity:.7;font-size:12px;font-weight:700}
+.sp.d{background:linear-gradient(135deg,#0d6b47,#14915f);grid-column:1/-1}
 
 /* ringkasan */
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
@@ -217,7 +218,10 @@ td.n{text-align:right;font-weight:800;white-space:nowrap}
         <form class="card box" id="fDonasi" style="--a:var(--ok)">
           <h3><span class="no">5</span>Donasi Bersama sudah sampai bulan</h3>
           <p class="now">Tercatat sekarang: <b id="nowDonasi">-</b></p>
-          <label class="f"><span>Pilih bulan</span><select class="in big" id="dBulan"></select></label>
+          <div class="row2" style="margin-bottom:0">
+            <label class="f"><span>Bulan</span><select class="in big" id="dBulan"></select></label>
+            <label class="f"><span>Tahun</span><select class="in big" id="dTahun"></select></label>
+          </div>
           <button class="btn pri block" type="submit" style="margin-top:12px">Simpan Bulan Donasi</button>
         </form>
       </div>
@@ -234,9 +238,9 @@ td.n{text-align:right;font-weight:800;white-space:nowrap}
       <div class="stats" id="rTab"></div>
       <h2 class="sec">Emas, Valas &amp; Donasi</h2>
       <div class="stats" id="rLain"></div>
-      <h2 class="sec">Setoran terakhir (BOX &amp; BLU)</h2>
+      <h2 class="sec">10 setoran terakhir (BOX &amp; BLU)</h2>
       <div class="card" style="padding:6px 14px"><div class="tbl-wrap"><table><thead><tr><th>Tanggal</th><th>Ke</th><th>Nama</th><th style="text-align:right">Jumlah</th><th style="text-align:right">Hari</th></tr></thead><tbody id="rTrans"></tbody></table></div></div>
-      <h2 class="sec">Riwayat input</h2>
+      <h2 class="sec">10 riwayat input terakhir</h2>
       <div class="card" style="padding:6px 14px"><div class="tbl-wrap"><table><thead><tr><th>Waktu</th><th>Jenis</th><th>Nama</th><th style="text-align:right">Jumlah</th><th>Keterangan</th></tr></thead><tbody id="rRiw"></tbody></table></div></div>
     </section>
   </main>
@@ -246,7 +250,7 @@ td.n{text-align:right;font-weight:800;white-space:nowrap}
 /* =================================================================
    ✏️ PENGATURAN — tempel link /exec dari Apps Script "Tabungan Bersama"
    ================================================================= */
-var API_URL = 'https://script.google.com/macros/s/AKfycbxIUSkhk94XdHD6KAnf54tD3bwDXRAE0T9etsKhzM1n0Sys4FLffxp-ghQraQfzRfuY/exec';   // contoh: 'https://script.google.com/macros/s/AKfy.../exec'
+var API_URL = 'TEMPEL_LINK_EXEC_TABUNGAN_DI_SINI';   // contoh: 'https://script.google.com/macros/s/AKfy.../exec'
 /* ================================================================= */
 
 var BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -382,28 +386,36 @@ $('fEmas').addEventListener('submit', function (e) {
 
 /* ---------- 5: donasi ---------- */
 $('dBulan').innerHTML = '<option value="">— Pilih bulan —</option>' + BULAN.map(function (b) { return '<option>' + b + '</option>'; }).join('');
+(function () { var y = new Date().getFullYear(), o = ''; for (var t = y - 2; t <= y + 4; t++) o += '<option' + (t === y ? ' selected' : '') + '>' + t + '</option>'; $('dTahun').innerHTML = o; })();
 $('fDonasi').addEventListener('submit', function (e) {
   e.preventDefault();
   if (!$('dBulan').value) return toast('Pilih bulan', true);
-  simpan('donasi', { bulan: $('dBulan').value }, 'Donasi Bersama sampai bulan ' + $('dBulan').value + ' ✓', this.querySelector('[type=submit]')).catch(function () {});
+  var bt = $('dBulan').value + ' ' + $('dTahun').value;
+  simpan('donasi', { bulan: $('dBulan').value, tahun: Number($('dTahun').value) }, 'Donasi Bersama sampai bulan ' + bt + ' ✓', this.querySelector('[type=submit]'))
+    .then(function () { delete $('dBulan').dataset.diubah; }, function () {});
 });
 
 /* ---------- tampilkan data ---------- */
 function kartuSampai(nama, cls) {
   var d = S.data, s = d.sampai[nama], h = selisihHari(s);
-  var ket = h === null ? 'Belum ada data' : h > 0 ? '✓ Lebih awal ' + h + ' hari dari hari ini' : h === 0 ? 'Pas sampai hari ini' : '⚠ Tertinggal ' + (-h) + ' hari — yuk nabung!';
+  var ket = h === null ? 'Belum ada data' : h > 0 ? '✓ Tabungan anda sudah sampai ' + h + ' hari lagi' : h === 0 ? 'Tabungan anda pas sampai hari ini' : '⚠ Anda sudah terlambat ' + (-h) + ' hari menabung';
   return '<div class="sp ' + cls + '"><span class="lock">🔒 otomatis</span><small>Tabungan ' + nama + ' sudah sampai tanggal</small><b>' + tglDMY(s) + '</b><span>' + ket + '</span></div>';
 }
 function st(label, val, ket, warna, big) {
   return '<div class="st' + (big ? ' big' : '') + '" style="--a:' + (warna || 'var(--c)') + '"><small>' + label + '</small><b>' + val + '</b>' + (ket ? '<em>' + ket + '</em>' : '') + '</div>';
 }
+function donasiTeks(d) { return d.donasi ? d.donasi + (d.donasiTahun ? ' ' + d.donasiTahun : '') : '-'; }
 function render() {
   var d = S.data;
-  $('sampai').innerHTML = kartuSampai('Nicky', 'n') + kartuSampai('Jerri', 'j');
+  $('sampai').innerHTML = kartuSampai('Nicky', 'n') + kartuSampai('Jerri', 'j') +
+    '<div class="sp d"><span class="lock">🔒 otomatis</span><small>Donasi Bersama sudah sampai bulan</small><b>' + esc(donasiTeks(d)) + '</b></div>';
   $('nowValas').textContent = '$' + fmt(d.usd, 2) + ' · ¥' + fmt(d.jpy, 0);
   $('nowEmas').textContent = fmt(d.emas.Nicky + d.emas.Jerri, 3) + ' gr (Nicky ' + fmt(d.emas.Nicky, 3) + ' · Jerri ' + fmt(d.emas.Jerri, 3) + ')';
-  $('nowDonasi').textContent = d.donasi || '-';
-  if (d.donasi && !$('dBulan').dataset.diubah) $('dBulan').value = d.donasi;
+  $('nowDonasi').textContent = donasiTeks(d);
+  if (d.donasi && !$('dBulan').dataset.diubah) {
+    $('dBulan').value = d.donasi;
+    if (d.donasiTahun) { if (![].some.call($('dTahun').options, function (o) { return o.value == d.donasiTahun; })) $('dTahun').insertAdjacentHTML('beforeend', '<option>' + d.donasiTahun + '</option>'); $('dTahun').value = d.donasiTahun; }
+  }
   document.querySelectorAll('form.setor').forEach(infoSetor);
 
   $('rUang').innerHTML =
@@ -419,17 +431,18 @@ function render() {
     st('Total Emas Fisik', fmt(d.emas.Nicky + d.emas.Jerri, 3) + ' gr', '', 'var(--gold)') +
     st('Valas USD', '$' + fmt(d.usd, 2), '', 'var(--m)') +
     st('Valas JPY', '¥' + fmt(d.jpy, 0), '', 'var(--m)') +
-    st('Donasi Bersama sudah sampai bulan', d.donasi || '-', '', 'var(--ok)');
-  $('rTrans').innerHTML = d.transaksi.length ? d.transaksi.map(function (t) {
+    st('Donasi Bersama sudah sampai bulan', esc(donasiTeks(d)), '', 'var(--ok)');
+  $('rTrans').innerHTML = d.transaksi.length ? d.transaksi.slice(0, 10).map(function (t) {
     return '<tr><td>' + tglDMY(t.tanggal) + '</td><td><span class="pill ' + t.ke + '">' + t.ke + '</span></td><td><span class="pill ' + esc(t.nama) + '">' + esc(t.nama) + '</span></td>' +
       '<td class="n">' + rp(t.jumlah) + '</td><td class="n muted">' + (t.jumlah / d.perHari).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '</td></tr>';
   }).join('') : '<tr><td colspan="5" class="empty">Belum ada setoran.</td></tr>';
-  $('rRiw').innerHTML = d.riwayat.length ? d.riwayat.map(function (r) {
+  $('rRiw').innerHTML = d.riwayat.length ? d.riwayat.slice(0, 10).map(function (r) {
     var jml = r.satuan === 'Rp' ? rp(r.jumlah) : r.jumlah === '' ? '' : fmt(r.jumlah, 3) + ' ' + esc(r.satuan);
     return '<tr><td style="white-space:nowrap">' + esc(r.waktu) + '</td><td>' + esc(r.jenis) + '</td><td>' + esc(r.nama || '-') + '</td><td class="n">' + jml + '</td><td class="muted">' + esc(r.ket) + '</td></tr>';
   }).join('') : '<tr><td colspan="5" class="empty">Belum ada riwayat.</td></tr>';
 }
 $('dBulan').addEventListener('change', function () { this.dataset.diubah = '1'; });
+$('dTahun').addEventListener('change', function () { $('dBulan').dataset.diubah = '1'; });
 
 /* ---------- mulai ---------- */
 if (S.token && apiSiap()) { tampil(false); muat(); } else tampil(true);

@@ -63,7 +63,8 @@ header img{height:32px}
 .hapus:disabled{opacity:.5}
 
 /* total sementara */
-.aksi-total{display:flex;gap:10px;margin:-4px 0 16px}
+.aksi-total{display:flex;gap:10px;margin:-4px 0 16px;flex-wrap:wrap}
+@media(max-width:620px){.aksi-total .btn{flex:1 1 100%}}
 .aksi-total .btn{flex:1;padding:12px}
 .btn.wa{background:#1fa855;border-color:#1fa855;color:#fff}
 .tot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -166,6 +167,15 @@ td.n{text-align:right;font-weight:800;white-space:nowrap}
 @keyframes fd{from{opacity:0}}
 @keyframes up{from{transform:translateY(18px) scale(.97);opacity:0}}
 .sampai{margin-top:22px}
+.cek{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink2);background:#fff8db;border:1px solid #f3dc7a;border-radius:10px;padding:9px 11px;margin-bottom:12px;cursor:pointer;line-height:1.4}
+.cek input{margin-top:2px;accent-color:var(--ink)}
+.bj .row2 .rp-in{font-size:16px}
+.pl{display:block;font-size:13px;font-weight:800;margin-top:6px}
+.pl.naik{color:var(--ok)}.pl.turun{color:var(--bad)}
+.pl small{display:block;font-weight:600;color:var(--mute);font-size:11.5px;margin-top:1px}
+.st .pl{font-size:12px}
+.tc .pl small{text-transform:none;letter-spacing:0;font-size:11.5px;font-weight:600}
+.aksi-total.wa2 .btn{flex:1}
 .alert{background:#fff4c2;border:1px solid #f3d65a;border-radius:14px;padding:14px 16px;font-weight:600;margin-top:16px}
 </style>
 </head>
@@ -302,6 +312,44 @@ td.n{text-align:right;font-weight:800;white-space:nowrap}
           <div class="info" id="sInfo">Ketik saldo sesuai aplikasi blu. Selisihnya (bunga / potongan admin) dicatat otomatis.</div>
           <button class="btn pri block" type="submit">Samakan dengan Saldo Bank</button>
         </form>
+        <!-- 8. PEMBELIAN -->
+        <form class="card box bj" id="fBeli" data-jenis="Pembelian" style="--a:#14915f">
+          <h3><span class="no">8</span>Pembelian Emas / Valas</h3>
+          <div class="row2">
+            <label class="f"><span>Tanggal</span><input class="in bj-tgl" type="date" required></label>
+            <label class="f"><span>Instrumen</span><select class="in bj-inst"><option value="Emas">Emas</option><option value="USD">Valas USD</option><option value="JPY">Valas JPY</option></select></label>
+          </div>
+          <div class="row2">
+            <label class="f bj-pem-w"><span>Emas milik</span><div class="nama bj-pem"><button type="button" data-n="Nicky" class="on">Nicky</button><button type="button" data-n="Jerri">Jerri</button></div></label>
+            <label class="f"><span>Jumlah</span><div class="unit"><input class="in big bj-jml" inputmode="decimal" placeholder="0"><i class="bj-unit">gr</i></div></label>
+          </div>
+          <div class="row2 bj-dana-w">
+            <label class="f"><span>Sumber dana</span><div class="nama ke bj-dana"><button type="button" data-n="BOX" class="on">BOX</button><button type="button" data-n="BLU">BLU</button></div></label>
+            <label class="f"><span>Jumlah dibayarkan (Rp)</span><input class="in big rp-in bj-rp" inputmode="numeric" placeholder="0"></label>
+          </div>
+          <div class="info bj-info"></div>
+          <label class="cek"><input type="checkbox" class="bj-lama"><span><b>Pembelian lama</b> — hanya dicatat harga belinya untuk hitung untung/rugi. Saldo &amp; jumlah tidak berubah.</span></label>
+          <button class="btn pri block" type="submit">Simpan Pembelian</button>
+        </form>
+        <!-- 9. PENJUALAN -->
+        <form class="card box bj" id="fJual" data-jenis="Penjualan" style="--a:#d03050">
+          <h3><span class="no">9</span>Penjualan Emas / Valas</h3>
+          <div class="row2">
+            <label class="f"><span>Tanggal</span><input class="in bj-tgl" type="date" required></label>
+            <label class="f"><span>Instrumen</span><select class="in bj-inst"><option value="Emas">Emas</option><option value="USD">Valas USD</option><option value="JPY">Valas JPY</option></select></label>
+          </div>
+          <div class="row2">
+            <label class="f bj-pem-w"><span>Emas milik</span><div class="nama bj-pem"><button type="button" data-n="Nicky" class="on">Nicky</button><button type="button" data-n="Jerri">Jerri</button></div></label>
+            <label class="f"><span>Jumlah</span><div class="unit"><input class="in big bj-jml" inputmode="decimal" placeholder="0"><i class="bj-unit">gr</i></div></label>
+          </div>
+          <div class="row2 bj-dana-w">
+            <label class="f"><span>Tujuan dana</span><div class="nama ke bj-dana"><button type="button" data-n="BOX" class="on">BOX</button><button type="button" data-n="BLU">BLU</button></div></label>
+            <label class="f"><span>Jumlah diterima (Rp)</span><input class="in big rp-in bj-rp" inputmode="numeric" placeholder="0"></label>
+          </div>
+          <div class="info bj-info"></div>
+          <label class="cek"><input type="checkbox" class="bj-lama"><span><b>Penjualan lama</b> — hanya dicatat. Saldo &amp; jumlah tidak berubah.</span></label>
+          <button class="btn pri block" type="submit">Simpan Penjualan</button>
+        </form>
       </div>
 
       <!-- tampilan saja (tidak bisa diedit) -->
@@ -316,6 +364,8 @@ td.n{text-align:right;font-weight:800;white-space:nowrap}
       <div class="stats" id="rTab"></div>
       <h2 class="sec">Emas, Valas &amp; Donasi</h2>
       <div class="stats" id="rLain"></div>
+      <h2 class="sec">Pembelian &amp; penjualan (10 terakhir)</h2>
+      <div class="card" style="padding:6px 14px"><div class="tbl-wrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Instrumen</th><th style="text-align:right">Jumlah</th><th style="text-align:right">Nilai</th><th style="text-align:right">Harga/satuan</th><th>Dana</th><th></th></tr></thead><tbody id="rInst"></tbody></table></div></div>
       <h2 class="sec">10 setoran terakhir (BOX &amp; BLU)</h2>
       <div class="card" style="padding:6px 14px"><div class="tbl-wrap"><table><thead><tr><th>Tanggal</th><th>Ke</th><th>Nama</th><th style="text-align:right">Jumlah</th><th style="text-align:right">Hari</th><th></th></tr></thead><tbody id="rTrans"></tbody></table></div></div>
       <h2 class="sec">10 riwayat input terakhir</h2>
@@ -327,16 +377,17 @@ td.n{text-align:right;font-weight:800;white-space:nowrap}
     <section data-p="total" class="hide">
       <div class="aksi-total">
         <button class="btn pri" id="btnPdf" type="button">📄 Cetak PDF</button>
-        <button class="btn wa" id="btnWa" type="button">💬 Kirim WA</button>
+        <button class="btn wa" data-wa="Nicky" type="button">💬 Kirim WA ke Nicky</button>
+        <button class="btn wa" data-wa="Jerri" type="button">💬 Kirim WA ke Jerri</button>
       </div>
       <div class="tot-grid">
         <div class="card tc" style="--a:var(--c)"><small>Total Uang BOX + BLU</small><span class="v" id="tUang">-</span>
           <span class="fn" id="tUangFn"></span></div>
-        <div class="card tc" style="--a:var(--y)"><small>Total Emas Fisik</small><span class="v" id="tEmas">-</span><span class="rp" id="tEmasRp"></span>
+        <div class="card tc" style="--a:var(--y)"><small>Total Emas Fisik</small><span class="v" id="tEmas">-</span><span class="rp" id="tEmasRp"></span><span id="tEmasPL"></span>
           <span class="fn" id="tEmasFn"></span></div>
-        <div class="card tc" style="--a:var(--m)"><small>Total Valas USD</small><span class="v" id="tUsd">-</span><span class="rp" id="tUsdRp"></span>
+        <div class="card tc" style="--a:var(--m)"><small>Total Valas USD</small><span class="v" id="tUsd">-</span><span class="rp" id="tUsdRp"></span><span id="tUsdPL"></span>
           <span class="fn" id="tUsdFn"></span></div>
-        <div class="card tc" style="--a:#e60012"><small>Total Valas JPY</small><span class="v" id="tJpy">-</span><span class="rp" id="tJpyRp"></span>
+        <div class="card tc" style="--a:#e60012"><small>Total Valas JPY</small><span class="v" id="tJpy">-</span><span class="rp" id="tJpyRp"></span><span id="tJpyPL"></span>
           <span class="fn" id="tJpyFn"></span></div>
       </div>
       <div class="besar">
@@ -425,7 +476,7 @@ if (!apiSiap()) $('apiBelum').innerHTML = '<div class="alert">⚠️ Link API Ta
 function bukaTab(t) {
   t = t === 'ringkasan' || t === 'total' ? t : 'input';
   S.tab = t;
-  if (t === 'total' && S.data) muatKurs();
+  if ((t === 'total' || (t === 'ringkasan' && !S.kurs)) && S.data) muatKurs();
   Array.prototype.forEach.call($('tabs').children, function (b) { b.classList.toggle('on', b.dataset.t === t); });
   document.querySelectorAll('[data-p]').forEach(function (p) { p.classList.toggle('hide', p.dataset.p !== t); });
 }
@@ -521,6 +572,61 @@ $('fSinkron').addEventListener('submit', function (e) {
     .then(function () { $('sSaldo').value = ''; infoSinkron(); }, function () {});
 });
 
+/* ---------- 8 & 9: pembelian / penjualan ---------- */
+var SATUAN = { Emas: 'gr', USD: 'USD', JPY: 'JPY' };
+function stokBJ(inst, pem) { var d = S.data; if (!d) return 0; return inst === 'Emas' ? d.emas[pem] || 0 : inst === 'USD' ? d.usd : d.jpy; }
+function fmtQty(inst, q) { return inst === 'Emas' ? fmt(q, 3) + ' gr' : inst === 'USD' ? '$' + fmt(q, 2) : '¥' + fmt(q, 0); }
+function infoBJ(f) {
+  var inst = f.querySelector('.bj-inst').value, beli = f.dataset.jenis === 'Pembelian', lama = f.querySelector('.bj-lama').checked;
+  var pem = namaDipilih(f.querySelector('.bj-pem')), dana = namaDipilih(f.querySelector('.bj-dana'));
+  f.querySelector('.bj-unit').textContent = SATUAN[inst];
+  f.querySelector('.bj-pem-w').style.visibility = inst === 'Emas' ? 'visible' : 'hidden';
+  f.querySelector('.bj-dana-w .bj-dana').closest('label').style.opacity = lama ? '.35' : '1';
+  var q = desimal(f.querySelector('.bj-jml').value), n = num(f.querySelector('.bj-rp').value), out = [];
+  if (q && n) out.push('Harga: <b>' + rp(n / q) + '/' + SATUAN[inst] + '</b>');
+  if (S.data && !lama) {
+    if (beli) { var sal = dana === 'BOX' ? S.data.box : S.data.blu; out.push('Saldo ' + dana + ': ' + rp(sal) + (n > sal ? ' <b class="minus">— tidak cukup</b>' : '')); }
+    else { var ada = stokBJ(inst, pem); out.push('Tersedia: ' + fmtQty(inst, ada) + (inst === 'Emas' ? ' (' + pem + ')' : '') + (q > ada ? ' <b class="minus">— tidak cukup</b>' : '')); }
+  }
+  if (lama) out.push('Hanya dicatat, saldo &amp; jumlah tidak berubah.');
+  f.querySelector('.bj-info').innerHTML = out.join(' · ') || (beli ? 'Isi jumlah &amp; nominal yang dibayarkan.' : 'Isi jumlah &amp; nominal yang diterima.');
+}
+document.querySelectorAll('form.bj').forEach(function (f) {
+  f.querySelector('.bj-tgl').value = hariIni();
+  f.addEventListener('input', function () { infoBJ(f); });
+  f.addEventListener('change', function () { infoBJ(f); });
+  f.addEventListener('click', function (e) { if (e.target.closest('.nama button')) setTimeout(function () { infoBJ(f); }, 0); });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var jenis = f.dataset.jenis, inst = f.querySelector('.bj-inst').value, lama = f.querySelector('.bj-lama').checked;
+    var q = desimal(f.querySelector('.bj-jml').value), n = num(f.querySelector('.bj-rp').value);
+    var pem = namaDipilih(f.querySelector('.bj-pem')), dana = namaDipilih(f.querySelector('.bj-dana'));
+    if (!(q > 0)) return toast('Isi jumlah ' + SATUAN[inst], true);
+    if (!n) return toast('Isi nominal Rupiah', true);
+    var teks = jenis + ' ' + fmtQty(inst, q) + (inst === 'Emas' ? ' (' + pem + ')' : '') + ' senilai ' + rp(n) +
+      (lama ? '\n(catatan saja, saldo & jumlah tidak berubah)' : jenis === 'Pembelian' ? '\nSaldo ' + dana + ' dipotong ' + rp(n) + '.' : '\nSaldo ' + dana + ' bertambah ' + rp(n) + '.');
+    if (!confirm('Simpan ' + teks)) return;
+    simpan('beliJual', { jenis: jenis, tanggal: f.querySelector('.bj-tgl').value, instrumen: inst, pemilik: pem, jumlah: q, nilai: n, dana: dana, catatSaja: lama },
+      jenis + ' ' + inst + ' tersimpan ✓', f.querySelector('[type=submit]'))
+      .then(function () { f.querySelector('.bj-jml').value = ''; f.querySelector('.bj-rp').value = ''; f.querySelector('.bj-lama').checked = false; infoBJ(f); }, function () {});
+  });
+  infoBJ(f);
+});
+
+/* ---------- untung / rugi jika dijual hari ini ---------- */
+function hargaKini(inst) { var k = S.kurs || {}; var x = inst === 'Emas' ? k.emas : inst === 'USD' ? k.usd : k.jpy; return x ? x.nilai : 0; }
+function plHtml(inst) {
+  var d = S.data; if (!d || !d.posisi) return '';
+  var p = d.posisi[inst], h = hargaKini(inst);
+  if (!p || !(p.qty > 0)) return '<span class="pl" style="color:var(--mute);font-weight:600">Belum ada data harga beli</span>';
+  if (!h) return S.kursLoading ? '<span class="pl" style="color:var(--mute)"><span class="spin"></span> menghitung untung/rugi…</span>' : '';
+  var kini = p.qty * h, sel = kini - p.modal, pct = p.modal ? sel / p.modal * 100 : 0, naik = sel >= 0;
+  var punya = inst === 'Emas' ? d.emas.Nicky + d.emas.Jerri : inst === 'USD' ? d.usd : d.jpy;
+  return '<span class="pl ' + (naik ? 'naik' : 'turun') + '">' + (naik ? '▲ +' : '▼ −') + rp(Math.abs(sel)).replace('−', '') + ' (' + (naik ? '+' : '−') + fmt(Math.abs(pct), 2) + '%) jika dijual hari ini' +
+    '<small>Modal ' + rp(p.modal) + ' untuk ' + fmtQty(inst, p.qty) + ' · rata-rata ' + rp(p.modal / p.qty) + '/' + SATUAN[inst] +
+    (Math.abs(punya - p.qty) > 0.0005 ? ' · dihitung dari ' + fmtQty(inst, p.qty) + ' yang tercatat harga belinya' : '') + '</small></span>';
+}
+
 /* ---------- 5: donasi ---------- */
 $('dBulan').innerHTML = '<option value="">— Pilih bulan —</option>' + BULAN.map(function (b) { return '<option>' + b + '</option>'; }).join('');
 (function () { var y = new Date().getFullYear(), o = ''; for (var t = y - 2; t <= y + 4; t++) o += '<option' + (t === y ? ' selected' : '') + '>' + t + '</option>'; $('dTahun').innerHTML = o; })();
@@ -540,7 +646,9 @@ var BUBBLE = [
   { f: 'fEmas', ikon: '🪙', judul: 'Emas', warna: 'var(--y)', ket: function (d) { return fmt(d.emas.Nicky + d.emas.Jerri, 3) + ' gr'; } },
   { f: 'fDonasi', ikon: '🤝', judul: 'Donasi Bersama', warna: 'var(--ok)', ket: function (d) { return donasiTeks(d); } },
   { f: 'fAwal', ikon: '🏁', judul: 'Saldo Awal', warna: '#e0b100', ket: function () { return 'input sekali di awal'; } },
-  { f: 'fSinkron', ikon: '🔄', judul: 'Sinkron Saldo BLU', warna: '#6c8cff', ket: function (d) { return 'tercatat ' + rp(d.blu); } }
+  { f: 'fSinkron', ikon: '🔄', judul: 'Sinkron Saldo BLU', warna: '#6c8cff', ket: function (d) { return 'tercatat ' + rp(d.blu); } },
+  { f: 'fBeli', ikon: '🛒', judul: 'Pembelian', warna: '#14915f', ket: function () { return 'emas / USD / JPY'; } },
+  { f: 'fJual', ikon: '💸', judul: 'Penjualan', warna: '#d03050', ket: function () { return 'emas / USD / JPY'; } }
 ];
 function renderBubble() {
   $('bubbles').innerHTML = BUBBLE.map(function (b, i) {
@@ -567,7 +675,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutu
 renderBubble();
 
 /* ---------- CETAK PDF & KIRIM WA (TOTAL SEMENTARA) ---------- */
-var WA_LAPORAN = '081382376568';   // ✏️ nomor tujuan laporan WhatsApp
+var WA_LAPORAN = { Nicky: '081288320531', Jerri: '081382376568' };   // ✏️ nomor tujuan laporan WhatsApp
 function laporan() {
   var d = S.data, k = S.kurs || {};
   var hg = k.emas ? k.emas.nilai : 0, ku = k.usd ? k.usd.nilai : 0, kj = k.jpy ? k.jpy.nilai : 0;
@@ -589,34 +697,42 @@ function cekSiapLaporan() {
   if (S.kursLoading) { toast('Tunggu sebentar, harga emas & kurs sedang diambil…', true); return false; }
   return true;
 }
-$('btnWa').addEventListener('click', function () {
+document.querySelectorAll('[data-wa]').forEach(function (btn) { btn.addEventListener('click', function () { kirimWaLaporan(btn.dataset.wa); }); });
+function kirimWaLaporan(ke) {
   if (!cekSiapLaporan()) return;
-  var r = laporan(), d = r.d, gr = function (g) { return fmt(g, 3) + ' gr'; };
-  var t = '💰 *TABUNGAN BERSAMA 50K/DAY*\n' +
-    '_Nicky & Jerri · ' + r.tglPanjang + '_\n\n' +
-    '🏦 *UANG*\n' +
-    '• BOX  : ' + rp(r.box) + '\n' +
-    '• BLU  : ' + rp(r.blu) + '\n' +
-    '• *BOX + BLU = ' + rp(r.uang) + '*\n\n' +
-    '🪙 *EMAS FISIK*\n' +
-    '• Emas di Nicky = ' + gr(r.gN) + '\n' +
-    '• Emas di Jerri = ' + gr(r.gJ) + '\n' +
-    '• *Total Emas = ' + gr(r.gT) + '*' + (r.hg ? ' (± ' + rp(r.rpEmas) + ')' : '') + '\n\n' +
-    '💱 *VALAS*\n' +
-    '• USD = $' + fmt(r.usd, 2) + (r.ku ? ' (± ' + rp(r.rpUsd) + ')' : '') + '\n' +
-    '• JPY = ¥' + fmt(r.jpy, 0) + (r.kj ? ' (± ' + rp(r.rpJpy) + ')' : '') + '\n\n' +
-    '📅 *PROGRES*\n' +
-    '• Tabungan Nicky sampai tgl *' + tglDMY(d.sampai.Nicky) + '*\n' +
-    '• Tabungan Jerri sampai tgl *' + tglDMY(d.sampai.Jerri) + '*\n' +
-    '• Donasi 100k/bulan sampai *' + (d.donasi ? 'bulan ' + d.donasi + (d.donasiTahun ? ' tahun ' + d.donasiTahun : '') : '-') + '*\n\n' +
-    '━━━━━━━━━━━━━━━\n' +
-    '✨ *PEROLEHAN SEMENTARA*\n' +
-    '*± ' + rp(r.total) + '*\n' +
-    '━━━━━━━━━━━━━━━\n' +
-    '_Harga emas ' + (r.hg ? rp(r.hg) + '/gr' : '-') + ' · 1 USD = ' + (r.ku ? 'Rp' + fmt(r.ku, 2) : '-') + ' · 1 JPY = ' + (r.kj ? 'Rp' + fmt(r.kj, 2) : '-') + '_' +
-    (r.lengkap ? '' : '\n_⚠️ Sebagian harga belum tersedia, total belum lengkap._');
-  window.open('https://wa.me/' + waNo(WA_LAPORAN) + '?text=' + encodeURIComponent(t), '_blank');
-});
+  // tanpa emoji: sebagian aplikasi WhatsApp menampilkannya sebagai "??"
+  var r = laporan(), d = r.d, gr = function (g) { return fmt(g, 3) + ' gr'; }, garis = '------------------------------';
+  var plTeks = function (inst) {
+    var p = d.posisi && d.posisi[inst], h = hargaKini(inst);
+    if (!p || !(p.qty > 0) || !h) return '';
+    var sel = p.qty * h - p.modal;
+    return '\n   ' + (sel >= 0 ? 'Untung +' : 'Rugi -') + rp(Math.abs(sel)) + ' jika dijual hari ini';
+  };
+  var t = '*TABUNGAN BERSAMA 50K/DAY*\n' +
+    '_Nicky & Jerri - ' + r.tglPanjang + '_\n' + garis + '\n\n' +
+    '*UANG*\n' +
+    '- BOX : ' + rp(r.box) + '\n' +
+    '- BLU : ' + rp(r.blu) + '\n' +
+    '- *BOX + BLU = ' + rp(r.uang) + '*\n\n' +
+    '*EMAS FISIK*\n' +
+    '- Emas di Nicky = ' + gr(r.gN) + '\n' +
+    '- Emas di Jerri = ' + gr(r.gJ) + '\n' +
+    '- *Total Emas = ' + gr(r.gT) + '*' + (r.hg ? '\n   (+/- ' + rp(r.rpEmas) + ')' : '') + plTeks('Emas') + '\n\n' +
+    '*VALAS*\n' +
+    '- USD = $' + fmt(r.usd, 2) + (r.ku ? ' (+/- ' + rp(r.rpUsd) + ')' : '') + plTeks('USD') + '\n' +
+    '- JPY = ' + fmt(r.jpy, 0) + ' yen' + (r.kj ? ' (+/- ' + rp(r.rpJpy) + ')' : '') + plTeks('JPY') + '\n\n' +
+    '*PROGRES*\n' +
+    '- Tabungan Nicky sampai tgl *' + tglDMY(d.sampai.Nicky) + '*\n' +
+    '- Tabungan Jerri sampai tgl *' + tglDMY(d.sampai.Jerri) + '*\n' +
+    '- Donasi 100k/bulan sampai *' + (d.donasi ? 'bulan ' + d.donasi + (d.donasiTahun ? ' tahun ' + d.donasiTahun : '') : '-') + '*\n\n' +
+    garis + '\n' +
+    '*PEROLEHAN SEMENTARA TABUNGAN*\n' +
+    '*+/- ' + rp(r.total) + '*\n' +
+    garis + '\n' +
+    '_Harga emas ' + (r.hg ? rp(r.hg) + '/gr' : '-') + ' | 1 USD = ' + (r.ku ? 'Rp' + fmt(r.ku, 2) : '-') + ' | 1 JPY = ' + (r.kj ? 'Rp' + fmt(r.kj, 2) : '-') + '_' +
+    (r.lengkap ? '' : '\n_Catatan: sebagian harga belum tersedia, total belum lengkap._');
+  window.open('https://wa.me/' + waNo(WA_LAPORAN[ke]) + '?text=' + encodeURIComponent(t), '_blank');
+}
 function waNo(n) { n = String(n).replace(/\D/g, ''); return n.indexOf('0') === 0 ? '62' + n.slice(1) : n; }
 
 function pieSvg(bagian) {
@@ -703,7 +819,7 @@ function kartuSampai(nama, cls) {
   return '<div class="sp ' + cls + '"><span class="lock">🔒 otomatis</span><small>Tabungan ' + nama + ' sudah sampai tanggal</small><b>' + tglDMY(s) + '</b><span>' + ket + '</span></div>';
 }
 function st(label, val, ket, warna, big) {
-  return '<div class="st' + (big ? ' big' : '') + '" style="--a:' + (warna || 'var(--c)') + '"><small>' + label + '</small><b>' + val + '</b>' + (ket ? '<em>' + ket + '</em>' : '') + '</div>';
+  return '<div class="st' + (big ? ' big' : '') + '" style="--a:' + (warna || 'var(--c)') + '"><small>' + label + '</small><b>' + val + '</b>' + (ket ? (/^<span class="pl/.test(ket) ? ket : '<em>' + ket + '</em>') : '') + '</div>';
 }
 function donasiTeks(d) { return d.donasi ? d.donasi + (d.donasiTahun ? ' ' + d.donasiTahun : '') : '-'; }
 function render() {
@@ -731,9 +847,9 @@ function render() {
   $('rLain').innerHTML =
     st('Emas di Nicky', fmt(d.emas.Nicky, 3) + ' gr', '', 'var(--y)') +
     st('Emas di Jerri', fmt(d.emas.Jerri, 3) + ' gr', '', 'var(--y)') +
-    st('Total Emas Fisik', fmt(d.emas.Nicky + d.emas.Jerri, 3) + ' gr', '', 'var(--gold)') +
-    st('Valas USD', '$' + fmt(d.usd, 2), '', 'var(--m)') +
-    st('Valas JPY', '¥' + fmt(d.jpy, 0), '', 'var(--m)') +
+    st('Total Emas Fisik', fmt(d.emas.Nicky + d.emas.Jerri, 3) + ' gr', plHtml('Emas'), 'var(--gold)') +
+    st('Valas USD', '$' + fmt(d.usd, 2), plHtml('USD'), 'var(--m)') +
+    st('Valas JPY', '¥' + fmt(d.jpy, 0), plHtml('JPY'), 'var(--m)') +
     st('Donasi Bersama sudah sampai bulan', esc(donasiTeks(d)), '', 'var(--ok)');
   $('rTrans').innerHTML = d.transaksi.length ? d.transaksi.slice(0, 10).map(function (t, i) {
     return '<tr><td>' + tglDMY(t.tanggal) + '</td><td><span class="pill ' + t.ke + '">' + t.ke + '</span></td><td><span class="pill ' + esc(String(t.nama).replace(/\s+/g, '-')) + '">' + esc(t.nama) + '</span></td>' +
@@ -745,6 +861,13 @@ function render() {
     return '<tr><td style="white-space:nowrap">' + esc(r.waktu) + '</td><td>' + esc(r.jenis) + '</td><td>' + esc(r.nama || '-') + '</td><td class="n">' + jml + '</td><td class="muted">' + esc(r.ket) + '</td>' +
       '<td style="text-align:right"><button class="hapus" data-hr="' + i + '">🗑 Hapus</button></td></tr>';
   }).join('') : '<tr><td colspan="6" class="empty">Belum ada riwayat.</td></tr>';
+  $('rInst').innerHTML = d.instrumen && d.instrumen.length ? d.instrumen.slice(0, 10).map(function (t, i) {
+    return '<tr><td>' + tglDMY(t.tanggal) + '</td><td><span class="pill" style="background:' + (t.jenis === 'Pembelian' ? 'var(--okbg);color:var(--ok)' : 'var(--badbg);color:var(--bad)') + '">' + esc(t.jenis) + '</span></td>' +
+      '<td>' + esc(t.instrumen) + (t.pemilik && t.pemilik !== '-' ? ' <span class="muted">(' + esc(t.pemilik) + ')</span>' : '') + '</td>' +
+      '<td class="n">' + fmtQty(t.instrumen, t.jumlah) + '</td><td class="n">' + rp(t.nilai) + '</td><td class="n muted">' + rp(t.nilai / t.jumlah) + '</td>' +
+      '<td>' + (t.dana === '-' ? '<span class="muted">catatan</span>' : esc(t.dana)) + '</td>' +
+      '<td style="text-align:right"><button class="hapus" data-hi="' + i + '">🗑 Hapus</button></td></tr>';
+  }).join('') : '<tr><td colspan="8" class="empty">Belum ada pembelian / penjualan.</td></tr>';
   if (S.tab === 'total') renderTotal();
 }
 $('dBulan').addEventListener('change', function () { this.dataset.diubah = '1'; });
@@ -764,11 +887,22 @@ $('rTrans').addEventListener('click', function (e) {
 $('rRiw').addEventListener('click', function (e) {
   var b = e.target.closest('[data-hr]'); if (!b) return;
   var r = S.data.riwayat[+b.dataset.hr];
-  var efek = /^(Setor|Saldo Awal|Penyesuaian)/.test(r.jenis) ? 'Barisnya di tab ' + (/BOX$/.test(r.jenis) ? 'UANG DI BOX' : 'UANG TF KE BLU') + ' juga ikut terhapus.' : /Emas|Valas/.test(r.jenis) ? 'Total ' + (/Emas/.test(r.jenis) ? 'emas' : r.satuan) + ' akan dikurangi kembali.' : 'Bulan donasi tidak berubah.';
+  var efek = /^(Pembelian|Penjualan) /.test(r.jenis) ? 'Transaksinya dibatalkan: jumlah instrumen & saldo dana dikembalikan.' : /^(Setor|Saldo Awal|Penyesuaian)/.test(r.jenis) ? 'Barisnya di tab ' + (/BOX$/.test(r.jenis) ? 'UANG DI BOX' : 'UANG TF KE BLU') + ' juga ikut terhapus.' : /Emas|Valas/.test(r.jenis) ? 'Total ' + (/Emas/.test(r.jenis) ? 'emas' : r.satuan) + ' akan dikurangi kembali.' : 'Bulan donasi tidak berubah.';
   if (!confirm('Hapus riwayat "' + r.jenis + '" (' + r.waktu + ')?\n' + efek)) return;
   b.disabled = true;
   api('hapusRiwayat', { baris: r.baris, waktu: r.waktu, jenis: r.jenis, id: r.id })
     .then(function (x) { toast(x.ket || 'Riwayat dihapus ✓'); return muat(); })
+    .catch(function (e) { toast(e.message, true); b.disabled = false; });
+});
+
+$('rInst').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-hi]'); if (!b) return;
+  var t = S.data.instrumen[+b.dataset.hi];
+  if (!confirm('Hapus ' + t.jenis + ' ' + fmtQty(t.instrumen, t.jumlah) + ' (' + tglDMY(t.tanggal) + ')?' +
+    (t.dana !== '-' && t.id ? '\nJumlah ' + t.instrumen + ' & saldo ' + t.dana + ' akan dikembalikan seperti sebelum transaksi.' : '\nHanya catatannya yang dihapus.'))) return;
+  b.disabled = true;
+  api('hapusInstrumen', { id: t.id, baris: t.baris, tanggal: t.tanggal, jenis: t.jenis, instrumen: t.instrumen, jumlah: t.jumlah })
+    .then(function (x) { toast(x.ket || 'Dihapus ✓'); return muat(); })
     .catch(function (e) { toast(e.message, true); b.disabled = false; });
 });
 
@@ -777,9 +911,9 @@ var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 S.kurs = null; S.kursLoading = false;
 function muatKurs() {
   if (S.kursLoading) return;
-  S.kursLoading = true; renderTotal();
+  S.kursLoading = true; renderTotal(); if (S.data) render();
   api('kurs').then(function (k) { S.kurs = k; }).catch(function (e) { toast('Harga emas/kurs: ' + e.message, true); })
-    .then(function () { S.kursLoading = false; renderTotal(); });
+    .then(function () { S.kursLoading = false; renderTotal(); if (S.data) render(); });
 }
 function renderTotal() {
   var d = S.data; if (!d) return;
@@ -788,6 +922,7 @@ function renderTotal() {
   var rpEmas = k.emas ? gram * k.emas.nilai : null, rpUsd = k.usd ? d.usd * k.usd.nilai : null, rpJpy = k.jpy ? d.jpy * k.jpy.nilai : null;
   var sumberFn = function (x) { return x ? ' · sumber <b>' + esc(x.sumber) + '</b>' + (x.waktu ? ' · ' + esc(x.waktu) : '') : ''; };
   $('tUang').textContent = rp(uang);
+  $('tEmasPL').innerHTML = plHtml('Emas'); $('tUsdPL').innerHTML = plHtml('USD'); $('tJpyPL').innerHTML = plHtml('JPY');
   $('tUangFn').innerHTML = 'BOX ' + rp(d.box) + ' + BLU ' + rp(d.blu);
   $('tEmas').textContent = fmt(gram, 3) + ' gr';
   $('tEmasRp').innerHTML = rpEmas !== null ? '≈ ' + rp(rpEmas) : ld ? tunggu : '<span style="color:var(--bad)">harga emas belum tersedia</span>';

@@ -57,6 +57,30 @@ header img{height:32px}
 .tabs{display:flex;gap:4px;background:#e8eaf1;padding:5px;border-radius:14px;margin-bottom:18px}
 .tabs button{flex:1;border:0;background:none;padding:11px 10px;border-radius:10px;font-weight:800;color:var(--ink2);cursor:pointer}
 .tabs button.on{background:var(--ink);color:#fff}
+@media(max-width:620px){.tabs{flex-wrap:wrap}.tabs button{flex:1 1 45%;font-size:13px;padding:10px 6px}.tabs button[data-t=total]{flex-basis:100%}}
+.hapus{border:0;background:#fde9ee;color:var(--bad);border-radius:8px;padding:5px 9px;font-weight:800;font-size:12px;cursor:pointer}
+.hapus:hover{background:var(--bad);color:#fff}
+.hapus:disabled{opacity:.5}
+
+/* total sementara */
+.tot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.tot-grid{grid-template-columns:1fr}}
+.tc{padding:20px 22px;border-top:5px solid var(--a)}
+.tc small{display:block;color:var(--mute);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.tc .v{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.tc .rp{display:block;font-size:17px;font-weight:800;color:var(--ok);margin-top:2px}
+.tc .fn{display:block;font-size:11.5px;color:var(--mute);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;line-height:1.45}
+.tc .fn b{color:var(--ink2)}
+.besar{margin-top:20px;border-radius:24px;padding:30px 24px;text-align:center;color:#fff;background:radial-gradient(600px 220px at 50% 0%,#2b3150,var(--ink));position:relative;overflow:hidden}
+.besar::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--c) 0 25%,var(--m) 25% 50%,var(--y) 50% 75%,#fff 75%)}
+.besar h2{margin:6px 0 4px;font-size:24px;letter-spacing:-.01em}
+.besar p{margin:0;color:#c3c7d6;font-weight:600;font-size:15px}
+.besar .angka{font-size:44px;font-weight:800;color:var(--y);letter-spacing:-.02em;margin:16px 0 6px;line-height:1.1;word-break:break-word}
+.besar .rinci{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.besar .rinci span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700}
+@media(max-width:560px){.besar h2{font-size:19px}.besar .angka{font-size:32px}}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #e4e7ef;border-top-color:var(--m);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
 
 /* kartu input */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -161,6 +185,7 @@ td.n{text-align:right;font-weight:800;white-space:nowrap}
     <nav class="tabs" id="tabs">
       <button data-t="input" class="on">Input Tabungan</button>
       <button data-t="ringkasan">Ringkasan Tabungan Bersama</button>
+      <button data-t="total">TOTAL SEMENTARA</button>
     </nav>
 
     <!-- ===================== INPUT ===================== -->
@@ -239,9 +264,31 @@ td.n{text-align:right;font-weight:800;white-space:nowrap}
       <h2 class="sec">Emas, Valas &amp; Donasi</h2>
       <div class="stats" id="rLain"></div>
       <h2 class="sec">10 setoran terakhir (BOX &amp; BLU)</h2>
-      <div class="card" style="padding:6px 14px"><div class="tbl-wrap"><table><thead><tr><th>Tanggal</th><th>Ke</th><th>Nama</th><th style="text-align:right">Jumlah</th><th style="text-align:right">Hari</th></tr></thead><tbody id="rTrans"></tbody></table></div></div>
+      <div class="card" style="padding:6px 14px"><div class="tbl-wrap"><table><thead><tr><th>Tanggal</th><th>Ke</th><th>Nama</th><th style="text-align:right">Jumlah</th><th style="text-align:right">Hari</th><th></th></tr></thead><tbody id="rTrans"></tbody></table></div></div>
       <h2 class="sec">10 riwayat input terakhir</h2>
-      <div class="card" style="padding:6px 14px"><div class="tbl-wrap"><table><thead><tr><th>Waktu</th><th>Jenis</th><th>Nama</th><th style="text-align:right">Jumlah</th><th>Keterangan</th></tr></thead><tbody id="rRiw"></tbody></table></div></div>
+      <div class="card" style="padding:6px 14px"><div class="tbl-wrap"><table><thead><tr><th>Waktu</th><th>Jenis</th><th>Nama</th><th style="text-align:right">Jumlah</th><th>Keterangan</th><th></th></tr></thead><tbody id="rRiw"></tbody></table></div></div>
+      <p class="muted" style="font-size:12.5px;margin:10px 2px 0">🗑 Hapus di riwayat ikut membatalkan isinya: <b>Setor</b> → setorannya ikut terhapus · <b>Tambah Emas/Valas</b> → total dikurangi kembali · <b>Donasi</b> → hanya catatannya yang terhapus.</p>
+    </section>
+
+    <!-- ===================== TOTAL SEMENTARA ===================== -->
+    <section data-p="total" class="hide">
+      <div class="tot-grid">
+        <div class="card tc" style="--a:var(--c)"><small>Total Uang BOX + BLU</small><span class="v" id="tUang">-</span>
+          <span class="fn" id="tUangFn"></span></div>
+        <div class="card tc" style="--a:var(--y)"><small>Total Emas Fisik</small><span class="v" id="tEmas">-</span><span class="rp" id="tEmasRp"></span>
+          <span class="fn" id="tEmasFn"></span></div>
+        <div class="card tc" style="--a:var(--m)"><small>Total Valas USD</small><span class="v" id="tUsd">-</span><span class="rp" id="tUsdRp"></span>
+          <span class="fn" id="tUsdFn"></span></div>
+        <div class="card tc" style="--a:#e60012"><small>Total Valas JPY</small><span class="v" id="tJpy">-</span><span class="rp" id="tJpyRp"></span>
+          <span class="fn" id="tJpyFn"></span></div>
+      </div>
+      <div class="besar">
+        <h2>Perolehan Sementara Tabungan Nicky dan Jerri</h2>
+        <p id="tTanggal"></p>
+        <div class="angka" id="tTotal">-</div>
+        <div class="rinci" id="tRinci"></div>
+      </div>
+      <p class="muted" style="font-size:12px;margin:12px 2px 0">Harga emas &amp; kurs diambil ulang setiap halaman ini dibuka atau <b>Muat ulang</b> ditekan. Nilai emas memakai <b>harga emas dunia per gram dari Google Finance</b> (XAU → Rupiah). Harga jual kembali (buyback) di butik ANTAM bisa sedikit berbeda.</p>
     </section>
   </main>
 </div>
@@ -292,7 +339,7 @@ function api(name, args) {
     }, function () { loading(false); throw new Error('Tidak bisa terhubung ke server. Cek internet.'); });
 }
 function muat() {
-  return api('data').then(function (d) { S.data = d; render(); $('lastSync').textContent = 'Data: ' + d.waktu; })
+  return api('data').then(function (d) { S.data = d; render(); $('lastSync').textContent = 'Data: ' + d.waktu; if (S.tab === 'total' && !S.kurs) muatKurs(); })
     .catch(function (e) { toast(e.message, true); });
 }
 function simpan(name, args, pesan, btn) {
@@ -314,12 +361,14 @@ $('fLogin').addEventListener('submit', function (e) {
     .then(function () { b.disabled = false; b.textContent = 'Masuk'; });
 });
 $('btnLogout').addEventListener('click', function () { api('logout').catch(function () {}); keluarLokal(); });
-$('btnReload').addEventListener('click', muat);
+$('btnReload').addEventListener('click', function () { muat().then(function () { if (S.tab === 'total') muatKurs(); }); });
 if (!apiSiap()) $('apiBelum').innerHTML = '<div class="alert">⚠️ Link API Tabungan belum diisi. Buka kode halaman ini, cari <b>API_URL</b>, lalu tempel link /exec dari Apps Script Tabungan Bersama.</div>';
 
 /* ---------- tab ---------- */
 function bukaTab(t) {
-  t = t === 'ringkasan' ? 'ringkasan' : 'input';
+  t = t === 'ringkasan' || t === 'total' ? t : 'input';
+  S.tab = t;
+  if (t === 'total' && S.data) muatKurs();
   Array.prototype.forEach.call($('tabs').children, function (b) { b.classList.toggle('on', b.dataset.t === t); });
   document.querySelectorAll('[data-p]').forEach(function (p) { p.classList.toggle('hide', p.dataset.p !== t); });
 }
@@ -432,16 +481,77 @@ function render() {
     st('Valas USD', '$' + fmt(d.usd, 2), '', 'var(--m)') +
     st('Valas JPY', '¥' + fmt(d.jpy, 0), '', 'var(--m)') +
     st('Donasi Bersama sudah sampai bulan', esc(donasiTeks(d)), '', 'var(--ok)');
-  $('rTrans').innerHTML = d.transaksi.length ? d.transaksi.slice(0, 10).map(function (t) {
+  $('rTrans').innerHTML = d.transaksi.length ? d.transaksi.slice(0, 10).map(function (t, i) {
     return '<tr><td>' + tglDMY(t.tanggal) + '</td><td><span class="pill ' + t.ke + '">' + t.ke + '</span></td><td><span class="pill ' + esc(t.nama) + '">' + esc(t.nama) + '</span></td>' +
-      '<td class="n">' + rp(t.jumlah) + '</td><td class="n muted">' + (t.jumlah / d.perHari).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '</td></tr>';
-  }).join('') : '<tr><td colspan="5" class="empty">Belum ada setoran.</td></tr>';
-  $('rRiw').innerHTML = d.riwayat.length ? d.riwayat.slice(0, 10).map(function (r) {
+      '<td class="n">' + rp(t.jumlah) + '</td><td class="n muted">' + (t.jumlah / d.perHari).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '</td>' +
+      '<td style="text-align:right"><button class="hapus" data-hs="' + i + '">🗑 Hapus</button></td></tr>';
+  }).join('') : '<tr><td colspan="6" class="empty">Belum ada setoran.</td></tr>';
+  $('rRiw').innerHTML = d.riwayat.length ? d.riwayat.slice(0, 10).map(function (r, i) {
     var jml = r.satuan === 'Rp' ? rp(r.jumlah) : r.jumlah === '' ? '' : fmt(r.jumlah, 3) + ' ' + esc(r.satuan);
-    return '<tr><td style="white-space:nowrap">' + esc(r.waktu) + '</td><td>' + esc(r.jenis) + '</td><td>' + esc(r.nama || '-') + '</td><td class="n">' + jml + '</td><td class="muted">' + esc(r.ket) + '</td></tr>';
-  }).join('') : '<tr><td colspan="5" class="empty">Belum ada riwayat.</td></tr>';
+    return '<tr><td style="white-space:nowrap">' + esc(r.waktu) + '</td><td>' + esc(r.jenis) + '</td><td>' + esc(r.nama || '-') + '</td><td class="n">' + jml + '</td><td class="muted">' + esc(r.ket) + '</td>' +
+      '<td style="text-align:right"><button class="hapus" data-hr="' + i + '">🗑 Hapus</button></td></tr>';
+  }).join('') : '<tr><td colspan="6" class="empty">Belum ada riwayat.</td></tr>';
+  if (S.tab === 'total') renderTotal();
 }
 $('dBulan').addEventListener('change', function () { this.dataset.diubah = '1'; });
+
+/* ---------- hapus setoran / riwayat ---------- */
+$('rTrans').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-hs]'); if (!b) return;
+  var t = S.data.transaksi[+b.dataset.hs];
+  if (!confirm('Hapus setoran ' + t.nama + ' ' + rp(t.jumlah) + ' di ' + t.ke + ' (' + tglDMY(t.tanggal) + ')?\nData juga terhapus dari Google Sheet dan tanggal tabungan ' + t.nama + ' ikut mundur.')) return;
+  b.disabled = true;
+  api('hapusSetor', { ke: t.ke, baris: t.baris, id: t.id, tanggal: t.tanggal, nama: t.nama, jumlah: t.jumlah })
+    .then(function () { toast('Setoran dihapus ✓'); return muat(); })
+    .catch(function (e) { toast(e.message, true); b.disabled = false; });
+});
+$('rRiw').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-hr]'); if (!b) return;
+  var r = S.data.riwayat[+b.dataset.hr];
+  var efek = /^Setor/.test(r.jenis) ? 'Setorannya juga ikut terhapus dari sheet.' : /Emas|Valas/.test(r.jenis) ? 'Total ' + (/Emas/.test(r.jenis) ? 'emas' : r.satuan) + ' akan dikurangi kembali.' : 'Bulan donasi tidak berubah.';
+  if (!confirm('Hapus riwayat "' + r.jenis + '" (' + r.waktu + ')?\n' + efek)) return;
+  b.disabled = true;
+  api('hapusRiwayat', { baris: r.baris, waktu: r.waktu, jenis: r.jenis, id: r.id })
+    .then(function (x) { toast(x.ket || 'Riwayat dihapus ✓'); return muat(); })
+    .catch(function (e) { toast(e.message, true); b.disabled = false; });
+});
+
+/* ---------- TOTAL SEMENTARA ---------- */
+var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+S.kurs = null; S.kursLoading = false;
+function muatKurs() {
+  if (S.kursLoading) return;
+  S.kursLoading = true; renderTotal();
+  api('kurs').then(function (k) { S.kurs = k; }).catch(function (e) { toast('Harga emas/kurs: ' + e.message, true); })
+    .then(function () { S.kursLoading = false; renderTotal(); });
+}
+function renderTotal() {
+  var d = S.data; if (!d) return;
+  var k = S.kurs || {}, ld = S.kursLoading, tunggu = '<span class="spin"></span> mengambil data terbaru…';
+  var gram = d.emas.Nicky + d.emas.Jerri, uang = d.box + d.blu;
+  var rpEmas = k.emas ? gram * k.emas.nilai : null, rpUsd = k.usd ? d.usd * k.usd.nilai : null, rpJpy = k.jpy ? d.jpy * k.jpy.nilai : null;
+  var sumberFn = function (x) { return x ? ' · sumber <b>' + esc(x.sumber) + '</b>' + (x.waktu ? ' · ' + esc(x.waktu) : '') : ''; };
+  $('tUang').textContent = rp(uang);
+  $('tUangFn').innerHTML = 'BOX ' + rp(d.box) + ' + BLU ' + rp(d.blu);
+  $('tEmas').textContent = fmt(gram, 3) + ' gr';
+  $('tEmasRp').innerHTML = rpEmas !== null ? '≈ ' + rp(rpEmas) : ld ? tunggu : '<span style="color:var(--bad)">harga emas belum tersedia</span>';
+  $('tEmasFn').innerHTML = k.emas ? '¹ Harga emas <b>' + rp(k.emas.nilai) + '/gram</b>' + sumberFn(k.emas) : ld ? '' : '¹ Harga emas belum tersedia dari Google Finance. Coba Muat ulang beberapa saat lagi, atau isi "Harga emas MANUAL" di tab RINGKASAN TABUNGAN.';
+  $('tUsd').textContent = '$' + fmt(d.usd, 2);
+  $('tUsdRp').innerHTML = rpUsd !== null ? '≈ ' + rp(rpUsd) : ld ? tunggu : '<span style="color:var(--bad)">kurs belum tersedia</span>';
+  $('tUsdFn').innerHTML = k.usd ? '² Kurs 1 USD = <b>Rp' + fmt(k.usd.nilai, 2) + '</b>' + sumberFn(k.usd) : '';
+  $('tJpy').textContent = '¥' + fmt(d.jpy, 0);
+  $('tJpyRp').innerHTML = rpJpy !== null ? '≈ ' + rp(rpJpy) : ld ? tunggu : '<span style="color:var(--bad)">kurs belum tersedia</span>';
+  $('tJpyFn').innerHTML = k.jpy ? '³ Kurs 1 JPY = <b>Rp' + fmt(k.jpy.nilai, 2) + '</b>' + sumberFn(k.jpy) : '';
+  var n = new Date();
+  $('tTanggal').textContent = 'per-tanggal ' + HARI[n.getDay()] + ', ' + ('0' + n.getDate()).slice(-2) + '/' + ('0' + (n.getMonth() + 1)).slice(-2) + '/' + n.getFullYear();
+  var kurang = [];
+  if (rpEmas === null && gram) kurang.push('emas'); if (rpUsd === null && d.usd) kurang.push('USD'); if (rpJpy === null && d.jpy) kurang.push('JPY');
+  var total = uang + (rpEmas || 0) + (rpUsd || 0) + (rpJpy || 0);
+  $('tTotal').innerHTML = ld && !S.kurs ? '<span class="spin" style="width:30px;height:30px;border-width:4px"></span>' : 'Rp. ' + Math.round(total).toLocaleString('id-ID');
+  $('tRinci').innerHTML = '<span>Uang ' + rp(uang) + '</span>' + (rpEmas !== null ? '<span>Emas ' + rp(rpEmas) + '</span>' : '') +
+    (rpUsd !== null ? '<span>USD ' + rp(rpUsd) + '</span>' : '') + (rpJpy !== null ? '<span>JPY ' + rp(rpJpy) + '</span>' : '') +
+    (kurang.length && !ld ? '<span style="background:#d03050">Belum termasuk: ' + kurang.join(', ') + '</span>' : '');
+}
 $('dTahun').addEventListener('change', function () { $('dBulan').dataset.diubah = '1'; });
 
 /* ---------- mulai ---------- */

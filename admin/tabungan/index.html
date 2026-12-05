@@ -63,6 +63,9 @@ header img{height:32px}
 .hapus:disabled{opacity:.5}
 
 /* total sementara */
+.aksi-total{display:flex;gap:10px;margin:-4px 0 16px}
+.aksi-total .btn{flex:1;padding:12px}
+.btn.wa{background:#1fa855;border-color:#1fa855;color:#fff}
 .tot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:700px){.tot-grid{grid-template-columns:1fr}}
 .tc{padding:20px 22px;border-top:5px solid var(--a)}
@@ -322,6 +325,10 @@ td.n{text-align:right;font-weight:800;white-space:nowrap}
 
     <!-- ===================== TOTAL SEMENTARA ===================== -->
     <section data-p="total" class="hide">
+      <div class="aksi-total">
+        <button class="btn pri" id="btnPdf" type="button">📄 Cetak PDF</button>
+        <button class="btn wa" id="btnWa" type="button">💬 Kirim WA</button>
+      </div>
       <div class="tot-grid">
         <div class="card tc" style="--a:var(--c)"><small>Total Uang BOX + BLU</small><span class="v" id="tUang">-</span>
           <span class="fn" id="tUangFn"></span></div>
@@ -558,6 +565,136 @@ $('popX').addEventListener('click', tutupPop);
 $('popOv').addEventListener('mousedown', function (e) { if (e.target === this) tutupPop(); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutupPop(); });
 renderBubble();
+
+/* ---------- CETAK PDF & KIRIM WA (TOTAL SEMENTARA) ---------- */
+var WA_LAPORAN = '081382376568';   // ✏️ nomor tujuan laporan WhatsApp
+function laporan() {
+  var d = S.data, k = S.kurs || {};
+  var hg = k.emas ? k.emas.nilai : 0, ku = k.usd ? k.usd.nilai : 0, kj = k.jpy ? k.jpy.nilai : 0;
+  var r = {
+    d: d, k: k, box: d.box, blu: d.blu, uang: d.box + d.blu,
+    gN: d.emas.Nicky, gJ: d.emas.Jerri, gT: d.emas.Nicky + d.emas.Jerri,
+    rpN: d.emas.Nicky * hg, rpJ: d.emas.Jerri * hg, rpEmas: (d.emas.Nicky + d.emas.Jerri) * hg,
+    usd: d.usd, jpy: d.jpy, rpUsd: d.usd * ku, rpJpy: d.jpy * kj, hg: hg, ku: ku, kj: kj
+  };
+  r.total = r.uang + r.rpEmas + r.rpUsd + r.rpJpy;
+  var n = new Date();
+  r.tglPanjang = HARI[n.getDay()] + ', ' + n.getDate() + ' ' + BULAN[n.getMonth()] + ' ' + n.getFullYear();
+  r.jam = ('0' + n.getHours()).slice(-2) + '.' + ('0' + n.getMinutes()).slice(-2) + ' WIB';
+  r.lengkap = !!(k.emas || !r.gT) && !!(k.usd || !r.usd) && !!(k.jpy || !r.jpy);
+  return r;
+}
+function cekSiapLaporan() {
+  if (!S.data) { toast('Data belum dimuat', true); return false; }
+  if (S.kursLoading) { toast('Tunggu sebentar, harga emas & kurs sedang diambil…', true); return false; }
+  return true;
+}
+$('btnWa').addEventListener('click', function () {
+  if (!cekSiapLaporan()) return;
+  var r = laporan(), d = r.d, gr = function (g) { return fmt(g, 3) + ' gr'; };
+  var t = '💰 *TABUNGAN BERSAMA 50K/DAY*\n' +
+    '_Nicky & Jerri · ' + r.tglPanjang + '_\n\n' +
+    '🏦 *UANG*\n' +
+    '• BOX  : ' + rp(r.box) + '\n' +
+    '• BLU  : ' + rp(r.blu) + '\n' +
+    '• *BOX + BLU = ' + rp(r.uang) + '*\n\n' +
+    '🪙 *EMAS FISIK*\n' +
+    '• Emas di Nicky = ' + gr(r.gN) + '\n' +
+    '• Emas di Jerri = ' + gr(r.gJ) + '\n' +
+    '• *Total Emas = ' + gr(r.gT) + '*' + (r.hg ? ' (± ' + rp(r.rpEmas) + ')' : '') + '\n\n' +
+    '💱 *VALAS*\n' +
+    '• USD = $' + fmt(r.usd, 2) + (r.ku ? ' (± ' + rp(r.rpUsd) + ')' : '') + '\n' +
+    '• JPY = ¥' + fmt(r.jpy, 0) + (r.kj ? ' (± ' + rp(r.rpJpy) + ')' : '') + '\n\n' +
+    '📅 *PROGRES*\n' +
+    '• Tabungan Nicky sampai tgl *' + tglDMY(d.sampai.Nicky) + '*\n' +
+    '• Tabungan Jerri sampai tgl *' + tglDMY(d.sampai.Jerri) + '*\n' +
+    '• Donasi 100k/bulan sampai *' + (d.donasi ? 'bulan ' + d.donasi + (d.donasiTahun ? ' tahun ' + d.donasiTahun : '') : '-') + '*\n\n' +
+    '━━━━━━━━━━━━━━━\n' +
+    '✨ *PEROLEHAN SEMENTARA*\n' +
+    '*± ' + rp(r.total) + '*\n' +
+    '━━━━━━━━━━━━━━━\n' +
+    '_Harga emas ' + (r.hg ? rp(r.hg) + '/gr' : '-') + ' · 1 USD = ' + (r.ku ? 'Rp' + fmt(r.ku, 2) : '-') + ' · 1 JPY = ' + (r.kj ? 'Rp' + fmt(r.kj, 2) : '-') + '_' +
+    (r.lengkap ? '' : '\n_⚠️ Sebagian harga belum tersedia, total belum lengkap._');
+  window.open('https://wa.me/' + waNo(WA_LAPORAN) + '?text=' + encodeURIComponent(t), '_blank');
+});
+function waNo(n) { n = String(n).replace(/\D/g, ''); return n.indexOf('0') === 0 ? '62' + n.slice(1) : n; }
+
+function pieSvg(bagian) {
+  var tot = bagian.reduce(function (a, b) { return a + b.v; }, 0);
+  if (!tot) return '';
+  var cx = 110, cy = 110, R = 100, r0 = 58, a0 = -Math.PI / 2, out = '';
+  var titik = function (a, rr) { return (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); };
+  bagian.forEach(function (b) {
+    var frac = b.v / tot;
+    if (frac >= 0.9999) { out += '<circle cx="110" cy="110" r="' + ((R + r0) / 2) + '" fill="none" stroke="' + b.c + '" stroke-width="' + (R - r0) + '"/>'; return; }
+    var a1 = a0 + frac * 2 * Math.PI, big = frac > 0.5 ? 1 : 0;
+    out += '<path d="M ' + titik(a0, R) + ' A ' + R + ' ' + R + ' 0 ' + big + ' 1 ' + titik(a1, R) + ' L ' + titik(a1, r0) + ' A ' + r0 + ' ' + r0 + ' 0 ' + big + ' 0 ' + titik(a0, r0) + ' Z" fill="' + b.c + '" stroke="#fff" stroke-width="2"/>';
+    a0 = a1;
+  });
+  return '<svg viewBox="0 0 220 220" width="220" height="220">' + out +
+    '<text x="110" y="104" text-anchor="middle" font-size="11" fill="#8a90a6" font-weight="700">TOTAL</text>' +
+    '<text x="110" y="124" text-anchor="middle" font-size="13" fill="#151827" font-weight="800">' + rpPendek(tot) + '</text></svg>';
+}
+function rpPendek(n) { return n >= 1e9 ? 'Rp' + fmt(n / 1e9, 2) + ' M' : n >= 1e6 ? 'Rp' + fmt(n / 1e6, 2) + ' jt' : rp(n); }
+
+$('btnPdf').addEventListener('click', function () {
+  if (!cekSiapLaporan()) return;
+  var r = laporan(), d = r.d, k = r.k;
+  var logo = new URL('../../logo.png', location.href).href;
+  var bagian = [
+    { n: 'Uang di BOX', v: r.box, c: '#04d2e6' }, { n: 'Uang di BLU', v: r.blu, c: '#1b4fd6' },
+    { n: 'Emas Fisik', v: r.rpEmas, c: '#e0b100' }, { n: 'Valas USD', v: r.rpUsd, c: '#ff0e82' }, { n: 'Valas JPY', v: r.rpJpy, c: '#e60012' }
+  ].filter(function (b) { return b.v > 0; });
+  var legenda = bagian.map(function (b) {
+    return '<tr><td><i style="background:' + b.c + '"></i>' + b.n + '</td><td class="r">' + rp(b.v) + '</td><td class="r b">' + fmt(b.v / r.total * 100, 1) + '%</td></tr>';
+  }).join('');
+  var baris = function (a, b, c, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + a + '</td><td class="r">' + b + '</td><td class="r">' + c + '</td></tr>'; };
+  var html = '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laporan Tabungan Bersama - ' + r.tglPanjang + '</title><style>' +
+    '*{box-sizing:border-box}body{margin:0;background:#eef0f5;font:13px/1.5 Arial,Helvetica,sans-serif;color:#151827}' +
+    '.page{max-width:800px;margin:20px auto;background:#fff;padding:34px 40px 30px;position:relative}' +
+    '.cmyk{height:6px;background:linear-gradient(90deg,#04d2e6 0 25%,#ff0e82 25% 50%,#ffcc00 50% 75%,#151827 75%);margin:-34px -40px 26px}' +
+    '.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.top img{height:46px}' +
+    '.judul{text-align:right}.judul h1{margin:0;font-size:21px;letter-spacing:.02em}.judul p{margin:3px 0 0;color:#4a5068}' +
+    '.per{margin:22px 0 18px;padding:14px 18px;background:#151827;color:#fff;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}' +
+    '.per small{display:block;color:#aeb3c5;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.per b{font-size:26px;color:#ffcc00}' +
+    'h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#4a5068;margin:22px 0 8px;border-bottom:2px solid #151827;padding-bottom:5px}' +
+    'table{width:100%;border-collapse:collapse}td,th{padding:8px 8px;border-bottom:1px solid #e4e7ef;vertical-align:middle}th{text-align:left;font-size:11px;color:#8a90a6;text-transform:uppercase;letter-spacing:.05em}' +
+    '.r{text-align:right;white-space:nowrap}.b{font-weight:700}tr.sub td{font-weight:800;background:#f4f5f9}tr.ind td:first-child{padding-left:22px;color:#4a5068}' +
+    '.grafik{display:flex;align-items:center;gap:26px;flex-wrap:wrap}.grafik table{flex:1;min-width:260px}.grafik i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:-1px}' +
+    '.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.prog div{background:#f4f5f9;border-radius:10px;padding:10px 12px}.prog small{display:block;color:#8a90a6;font-size:11px;font-weight:700}.prog b{font-size:15px}' +
+    '.foot{margin-top:22px;padding-top:12px;border-top:1px dashed #c9cdd8;color:#8a90a6;font-size:11px;line-height:1.6}' +
+    '.bar{max-width:800px;margin:16px auto 0;text-align:center}.bar button{background:#ff0e82;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer}' +
+    '@media print{body{background:#fff}.page{margin:0;max-width:none;padding:22px 26px}.cmyk{margin:-22px -26px 20px}.bar{display:none}.per,.prog div,tr.sub td,.cmyk,.grafik i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}' +
+    '@media(max-width:600px){.page{padding:24px 18px}.cmyk{margin:-24px -18px 20px}.top{flex-direction:column}.judul{text-align:left}.prog{grid-template-columns:1fr}}' +
+    '</style></head><body>' +
+    '<div class="bar"><button onclick="print()">📄 Simpan sebagai PDF / Cetak</button></div>' +
+    '<div class="page"><div class="cmyk"></div>' +
+    '<div class="top"><img src="' + logo + '" alt="Cirrus"><div class="judul"><h1>LAPORAN TABUNGAN BERSAMA</h1><p><b>50k/day · Nicky &amp; Jerri</b><br>Per ' + r.tglPanjang + ' · ' + r.jam + '</p></div></div>' +
+    '<div class="per"><div><small>Perolehan sementara tabungan</small><b>± ' + rp(r.total) + '</b></div><div style="text-align:right;font-size:12px;color:#c3c7d6">Uang + emas + valas<br>dikonversi ke Rupiah</div></div>' +
+    '<h2>Rincian per instrumen</h2><table><thead><tr><th>Instrumen</th><th class="r">Jumlah</th><th class="r">Nilai (Rp)</th></tr></thead><tbody>' +
+      baris('Uang tunai &amp; rekening', '', rp(r.uang), 'sub') +
+      baris('Uang di BOX', '', rp(r.box), 'ind') + baris('Uang di BLU', '', rp(r.blu), 'ind') +
+      baris('Emas fisik', fmt(r.gT, 3) + ' gr', r.hg ? rp(r.rpEmas) : '-', 'sub') +
+      baris('Emas di Nicky', fmt(r.gN, 3) + ' gr', r.hg ? rp(r.rpN) : '-', 'ind') + baris('Emas di Jerri', fmt(r.gJ, 3) + ' gr', r.hg ? rp(r.rpJ) : '-', 'ind') +
+      baris('Valas', '', rp(r.rpUsd + r.rpJpy), 'sub') +
+      baris('USD', '$' + fmt(r.usd, 2), r.ku ? rp(r.rpUsd) : '-', 'ind') + baris('JPY', '¥' + fmt(r.jpy, 0), r.kj ? rp(r.rpJpy) : '-', 'ind') +
+      '<tr><td style="font-weight:800;font-size:15px;border-top:2px solid #151827">TOTAL PEROLEHAN SEMENTARA</td><td style="border-top:2px solid #151827"></td><td class="r" style="font-weight:800;font-size:15px;border-top:2px solid #151827">' + rp(r.total) + '</td></tr>' +
+    '</tbody></table>' +
+    '<h2>Pembagian per instrumen</h2><div class="grafik">' + pieSvg(bagian) + '<table><tbody>' + legenda + '</tbody></table></div>' +
+    '<h2>Progres</h2><div class="prog">' +
+      '<div><small>Tabungan Nicky sampai</small><b>' + tglDMY(d.sampai.Nicky) + '</b></div>' +
+      '<div><small>Tabungan Jerri sampai</small><b>' + tglDMY(d.sampai.Jerri) + '</b></div>' +
+      '<div><small>Donasi 100k/bulan sampai</small><b>' + esc(donasiTeks(d)) + '</b></div></div>' +
+    '<div class="foot">Harga emas: ' + (k.emas ? rp(k.emas.nilai) + '/gram (' + esc(k.emas.sumber) + (k.emas.waktu ? ', ' + esc(k.emas.waktu) : '') + ')' : 'belum tersedia') +
+      ' · Kurs: 1 USD = ' + (k.usd ? 'Rp' + fmt(k.usd.nilai, 2) : '-') + ', 1 JPY = ' + (k.jpy ? 'Rp' + fmt(k.jpy.nilai, 2) : '-') + ' (Google Finance).<br>' +
+      'Nilai emas &amp; valas adalah perkiraan berdasarkan harga pasar saat laporan dibuat.' + (r.lengkap ? '' : ' <b>Sebagian harga belum tersedia sehingga total belum lengkap.</b>') +
+      '<br>Dokumen dibuat otomatis dari sistem Tabungan Bersama · Cirrus Digital Printing.</div>' +
+    '</div><scr' + 'ipt>window.onload=function(){setTimeout(function(){print()},500)}</scr' + 'ipt></body></html>';
+  var url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  var w = window.open(url, '_blank');
+  if (!w) { location.href = url; return; }
+  setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+});
 
 /* ---------- tampilkan data ---------- */
 function kartuSampai(nama, cls) {

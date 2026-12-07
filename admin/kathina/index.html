@@ -60,7 +60,7 @@ header .ttl small{display:block;font-size:11.5px;color:var(--mute);font-weight:6
 header .r{margin-left:auto;display:flex;align-items:center;gap:8px}
 .badge{background:var(--gelap);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
 main{padding:18px 0 90px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
 .tabs button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px;font-weight:600;cursor:pointer;color:var(--ink)}
 .tabs button.on{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:6px}
@@ -144,6 +144,21 @@ tr.dirty td{background:var(--ungubg)!important}
 .grand span{font-weight:600}
 .grand b{font-size:22px}
 
+/* cetak pdf */
+.form{padding:20px;display:grid;gap:14px}
+.form h3{margin:0;font-size:16px;font-weight:700}
+.form h3 small{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-top:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:14px}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}}
+.form .in{font-size:14.5px}
+.hari{font-size:13px;color:var(--ok);font-weight:600;margin-top:5px;min-height:18px}
+.ringkas-cetak{padding:16px 20px;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.ringkas-cetak div small{display:block;color:var(--mute);font-size:12.5px}
+.ringkas-cetak div b{font-size:16px}
+.aksi-cetak{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.aksi-cetak .btn{flex:1;min-width:180px}
+
 /* popup */
 .ov{position:fixed;inset:0;background:rgba(46,34,18,.5);z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;animation:fd .15s}
 .pop{background:#fff;border-radius:18px;max-width:410px;width:100%;padding:24px 22px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:up .2s}
@@ -200,7 +215,7 @@ tr.dirty td{background:var(--ungubg)!important}
   </div></header>
 
   <main class="wrap">
-    <nav class="tabs" id="tabs"><button data-t="rekap" class="on">Rekap &amp; penjualan</button><button data-t="bagi">Pembagian</button></nav>
+    <nav class="tabs" id="tabs"><button data-t="rekap" class="on">Rekap &amp; penjualan</button><button data-t="bagi">Pembagian</button><button data-t="cetak">Cetak PDF</button></nav>
 
     <!-- REKAP & PENJUALAN -->
     <section data-p="rekap">
@@ -247,6 +262,38 @@ tr.dirty td{background:var(--ungubg)!important}
       </div>
       <div class="grand"><span>Grand total uang Kathina</span><b id="bGrand">-</b></div>
       <p class="muted" style="font-size:13px;margin-top:12px">Harga paket dan persentase pembagian diubah langsung di sheet (tab Penghitungan dan Pembagian Kathina).</p>
+    </section>
+
+    <!-- CETAK PDF -->
+    <section data-p="cetak" class="hide">
+      <form class="card form" id="fKop" autocomplete="off">
+        <h3>Data kop surat<small>Tersimpan di sistem, jadi cukup diisi sekali</small></h3>
+        <label><span class="lbl">Nama vihara/cetiya</span><input class="in" id="kNamaV" placeholder="mis. Cetiya Cagadhamma"></label>
+        <label><span class="lbl">Alamat</span><input class="in" id="kAlamat" placeholder="Alamat lengkap"></label>
+        <div class="g2">
+          <label><span class="lbl">No. HP/telp</span><input class="in" id="kTelp" inputmode="tel" placeholder="mis. 0812 3456 7890"></label>
+          <label><span class="lbl">Email</span><input class="in" id="kEmail" type="email" placeholder="mis. cetiya@email.com"></label>
+        </div>
+        <h3 style="margin-top:6px">Data Kathina</h3>
+        <label><span class="lbl">Judul laporan</span><input class="in" id="kJudul" placeholder="Sanghadana Masa Kathina"></label>
+        <div class="g3">
+          <label><span class="lbl">Tahun Kathina (BE)</span><input class="in" id="kBE" inputmode="numeric" maxlength="4" placeholder="2570"></label>
+          <label><span class="lbl">Tahun masehi</span><input class="in" id="kMasehi" inputmode="numeric" maxlength="4" placeholder="2026"></label>
+          <label><span class="lbl">Tanggal pelaksanaan</span><input class="in" id="kTgl" type="date"><div class="hari" id="kHari"></div></label>
+        </div>
+        <h3 style="margin-top:6px">Tanda tangan <small>Opsional, dikosongkan juga boleh</small></h3>
+        <div class="g3">
+          <label><span class="lbl">Kota</span><input class="in" id="kKota" placeholder="mis. Tangerang"></label>
+          <label><span class="lbl">Ketua panitia</span><input class="in" id="kKetua" placeholder="Nama ketua"></label>
+          <label><span class="lbl">Yang mengetahui</span><input class="in" id="kTahu" placeholder="Nama yang mengetahui"></label>
+        </div>
+      </form>
+      <div class="card ringkas-cetak" id="ringkasCetak"></div>
+      <div class="aksi-cetak">
+        <button class="btn line" type="button" id="btnSimpanKop" style="padding:12px 18px;font-size:14.5px">Simpan data kop</button>
+        <button class="btn" type="button" id="btnCetak">Cetak PDF</button>
+      </div>
+      <p class="muted" style="font-size:13px;margin-top:10px">Halaman 1 berisi laporan sanghadana dan pembagiannya. Halaman 2 (lampiran) berisi daftar donatur Jubah, Voucher 3in1, dan Cattupacaya. Data diambil langsung dari sheet saat tombol Cetak PDF diklik.</p>
     </section>
   </main>
   <div class="barSimpan hide" id="barSimpan"><span id="barTeks"></span><button class="btn line sm" type="button" id="barBatal">Batalkan</button><button class="btn hijau sm" type="button" id="barSimpanBtn">Simpan semua</button></div>
@@ -354,6 +401,7 @@ $('tabs').addEventListener('click', function (e) {
     document.querySelectorAll('[data-p]').forEach(function (p) { p.classList.toggle('hide', p.dataset.p !== S.tab); });
     if (S.rekap) renderJual();
     if (S.tab === 'bagi') muatBagi();
+    if (S.tab === 'cetak') bukaCetak();
   });
 });
 
@@ -547,6 +595,158 @@ function renderBagi() {
   for (var i = 1; i <= n; i++) g += '<div><span>Bhikkhu ' + i + '</span><b>' + rp(b.perBhante) + '</b></div>';
   $('perGrid').innerHTML = g || '<div><span>Isi jumlah bhikkhu hadir di atas</span><b></b></div>';
   $('bGrand').textContent = rp(b.total.grand);
+}
+
+/* ---------- CETAK PDF ---------- */
+var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+var BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+var KOP_ID = { nama: 'kNamaV', alamat: 'kAlamat', telp: 'kTelp', email: 'kEmail', judul: 'kJudul', be: 'kBE', masehi: 'kMasehi', tanggal: 'kTgl', kota: 'kKota', ketua: 'kKetua', mengetahui: 'kTahu' };
+S.kopDimuat = false;
+function tglPanjang(s, hari) {
+  var p = String(s || '').split('-'); if (p.length < 3) return '';
+  var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  return (hari ? HARI[d.getDay()] + ', ' : '') + d.getDate() + ' ' + BLN[d.getMonth()] + ' ' + d.getFullYear();
+}
+function bacaKop() { var o = {}; Object.keys(KOP_ID).forEach(function (k) { o[k] = $(KOP_ID[k]).value.trim(); }); return o; }
+function isiKop(o) {
+  o = o || {};
+  Object.keys(KOP_ID).forEach(function (k) { $(KOP_ID[k]).value = o[k] || ''; });
+  if (!$('kNamaV').value) $('kNamaV').value = 'Cetiya Cagadhamma';
+  if (!$('kJudul').value) $('kJudul').value = 'Sanghadana Masa Kathina';
+  hariKop();
+}
+function hariKop() { $('kHari').textContent = tglPanjang($('kTgl').value, true); }
+$('kTgl').addEventListener('change', function () {
+  hariKop();
+  var y = +String(this.value).slice(0, 4);
+  if (y) { $('kMasehi').value = y; if (!$('kBE').value || +$('kBE').value - 544 !== y) $('kBE').value = y + 544; }   // BE = Masehi + 544
+});
+$('kMasehi').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); var y = +this.value; if (y > 1900) $('kBE').value = y + 544; });
+$('kBE').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); });
+function bukaCetak() {
+  var tugas = [S.rekap ? null : muat(), muatBagi()];
+  if (!S.kopDimuat) tugas.push(api('kop').then(function (k) { S.kopDimuat = true; isiKop(k); }).catch(function (e) { isiKop({}); toast(e.message, 'err'); }));
+  Promise.all(tugas).then(ringkasCetak);
+}
+function ringkasCetak() {
+  if (!S.bagi || !S.rekap) return;
+  var b = S.bagi, q = b.qty || {};
+  $('ringkasCetak').innerHTML =
+    '<div><small>Dana Jubah</small><b>' + rp(b.total.jubah) + '</b> <span class="muted">· ' + (q.jubah || 0) + ' paket</span></div>' +
+    '<div><small>Dana Voucher 3in1</small><b>' + rp(b.total.voucher) + '</b> <span class="muted">· ' + (q.voucher || 0) + ' paket</span></div>' +
+    '<div><small>Cattupacaya</small><b>' + rp(b.total.catt) + '</b></div>' +
+    '<div><small>Total hasil sanghadana</small><b>' + rp(b.total.grand) + '</b></div>';
+}
+function simpanKop(diam) {
+  return api('kop', { simpan: bacaKop() }).then(function () { if (!diam) toast('Data kop tersimpan', 'ok'); });
+}
+$('btnSimpanKop').addEventListener('click', function () { simpanKop().catch(function (e) { toast(e.message, 'err'); }); });
+$('btnCetak').addEventListener('click', function () {
+  var k = bacaKop();
+  if (!k.nama) { $('kNamaV').focus(); return toast('Isi nama vihara/cetiya', 'err'); }
+  if (!k.tanggal) { $('kTgl').focus(); return toast('Isi tanggal pelaksanaan Kathina', 'err'); }
+  var btn = this; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Menyiapkan PDF';
+  // buka jendela dulu (supaya tidak diblokir browser), isi setelah data terbaru diambil
+  var w = window.open('', '_blank');
+  Promise.all([simpanKop(true).catch(function () {}), logoData(), api('rekap').then(function (d) { S.rekap = d; }), api('pembagian').then(function (d) { S.bagi = d; })])
+    .then(function () {
+      ringkasCetak();
+      var html = laporanHtml(k);
+      if (w) { w.document.open(); w.document.write(html); w.document.close(); }
+      else { var url = URL.createObjectURL(new Blob([html], { type: 'text/html' })); location.href = url; }
+    })
+    .catch(function (e) { if (w) w.close(); toast(e.message, 'err'); })
+    .then(function () { btn.disabled = false; btn.textContent = 'Cetak PDF'; });
+});
+/** logo disisipkan langsung ke PDF (data URL) supaya pasti tampil */
+function logoData() {
+  if (S.logoData) return Promise.resolve();
+  return fetch('../../kathina/logo-cetiya.png').then(function (r) { return r.blob(); }).then(function (b) {
+    return new Promise(function (ok) { var f = new FileReader(); f.onload = function () { S.logoData = f.result; ok(); }; f.onerror = function () { ok(); }; f.readAsDataURL(b); });
+  }).catch(function () {});
+}
+/** gabung donatur dengan nama sama (huruf besar/kecil diabaikan) */
+function daftarDonatur(jenis) {
+  var peta = {}, urut = [];
+  S.rekap.baris.forEach(function (r) {
+    if (r.jenis !== jenis) return;
+    var k = norm(r.nama);
+    if (!peta[k]) { peta[k] = { nama: r.nama, jumlah: 0, nominal: 0 }; urut.push(peta[k]); }
+    peta[k].jumlah += jenis === 'Cattupacaya' ? 1 : r.jumlah;
+    peta[k].nominal += r.nominal;
+  });
+  return urut.sort(function (a, b) { return a.nama.localeCompare(b.nama, 'id'); });
+}
+function laporanHtml(k) {
+  var b = S.bagi, q = b.qty || {}, n = b.bhante || 0;
+  var logo = S.logoData || new URL('../../kathina/logo-cetiya.png', location.href).href;
+  var tahun = [k.be ? k.be + ' BE' : '', k.masehi || ''].filter(Boolean).join(' / ');
+  var e = esc;
+  var baris = function (ket, total, bagi, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + ket + '</td><td class="n">' + (total == null ? '' : total) + '</td><td class="n">' + (bagi == null ? '' : bagi) + '</td></tr>'; };
+  var bagian = function (list, label) {
+    return list.map(function (x, i) { return baris(persen(x.persen) + ' ' + label[i], null, rp(x.nilai), 'sub'); }).join('');
+  };
+  var tabel =
+    baris('Dana Jubah (' + (q.jubah || 0) + ' paket)', rp(b.total.jubah), null, 'grup') + bagian(b.jubah, ['STI', 'Cetiya']) +
+    baris('Dana Voucher 3in1 (' + (q.voucher || 0) + ' paket)', rp(b.total.voucher), null, 'grup') + bagian(b.voucher, ['STI', 'Cetiya']) +
+    baris('Cattupacaya' + (b.cattLangsung ? ' <small>(termasuk dana langsung hari-H ' + rp(b.cattLangsung) + ')</small>' : ''), rp(b.total.catt), null, 'grup') +
+    bagian(b.catt.slice(0, 2), ['STI', 'Cetiya']) +
+    baris(persen(b.catt[2].persen) + ' untuk ' + (n || '…') + ' bhikkhu hadir' + (n ? ' <small>(' + rp(b.perBhante) + ' per bhikkhu)</small>' : ''), null, rp(b.catt[2].nilai), 'sub') +
+    baris('<b>Total hasil sanghadana</b>', '<b>' + rp(b.total.grand) + '</b>', '', 'akhir');
+  var rekap = '<tr><td>STI (Sangha Theravada Indonesia)</td><td class="n">' + rp(b.rekap[0].nilai) + '</td></tr>' +
+    '<tr><td>' + e(k.nama) + '</td><td class="n">' + rp(b.rekap[1].nilai) + '</td></tr>' +
+    '<tr><td>Bhikkhu (' + (n || '…') + ' bhikkhu)</td><td class="n">' + rp(b.rekap[2].nilai) + '</td></tr>' +
+    '<tr class="akhir"><td><b>Total dibagikan</b></td><td class="n"><b>' + rp(b.rekap[3].nilai) + '</b></td></tr>';
+  var lampiran = function (judul, jenis, satuan) {
+    var list = daftarDonatur(jenis), tot = 0, totN = 0;
+    var isi = list.map(function (x, i) {
+      tot += x.jumlah; totN += x.nominal;
+      return '<tr><td class="c">' + (i + 1) + '</td><td>' + e(x.nama) + '</td><td class="n">' + (jenis === 'Cattupacaya' ? rp(x.nominal) : x.jumlah + ' paket') + '</td></tr>';
+    }).join('');
+    return '<h3>' + judul + '</h3><table class="lamp"><thead><tr><th class="c" style="width:44px">No</th><th>Nama donatur</th><th class="n" style="width:150px">' + satuan + '</th></tr></thead><tbody>' +
+      (isi || '<tr><td colspan="3" class="c kosong">Belum ada data</td></tr>') + (list.length ? '<tr class="jml"><td></td><td>Total (' + list.length + ' donatur)</td><td class="n">' + (jenis === 'Cattupacaya' ? rp(totN) : tot + ' paket') + '</td></tr>' : '') + '</tbody></table>';
+  };
+  var kop = '<div class="kop"><img src="' + logo + '" alt=""><div><h1>' + e(k.nama) + '</h1>' +
+    (k.alamat ? '<p>' + e(k.alamat) + '</p>' : '') +
+    '<p>' + [k.telp ? 'Telp/HP ' + e(k.telp) : '', k.email ? 'Email ' + e(k.email) : ''].filter(Boolean).join(' &nbsp;·&nbsp; ') + '</p></div></div><div class="garis"></div>';
+  var ttd = '<div class="ttd"><p>' + e(k.kota ? k.kota + ', ' : '') + tglPanjang(k.tanggal) + '</p><div class="ttd2">' +
+    '<div><span>Ketua panitia</span><b>' + (k.ketua ? e(k.ketua) : '(..............................)') + '</b></div>' +
+    '<div><span>Yang mengetahui</span><b>' + (k.mengetahui ? e(k.mengetahui) : '(..............................)') + '</b></div></div></div>';
+  var cetak = new Date();
+  return '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laporan ' + e(k.judul || 'Kathina') + ' ' + e(tahun) + '</title><style>' +
+    '@page{size:A4;margin:14mm 15mm 14mm}*{box-sizing:border-box}body{margin:0;background:#eceef2;font:10.5pt/1.4 Arial,Helvetica,sans-serif;color:#1d1d1d}' +
+    '.hal{width:210mm;min-height:297mm;margin:14px auto;background:#fff;padding:14mm 15mm;box-shadow:0 2px 12px rgba(0,0,0,.12)}' +
+    '.kop{display:flex;align-items:center;gap:16px}.kop img{width:66px;height:auto}.kop h1{margin:0;font-size:17pt;letter-spacing:.02em;color:#7a2e0e}.kop p{margin:1px 0 0;font-size:10pt;color:#444}' +
+    '.garis{border-top:3px solid #7a2e0e;border-bottom:1px solid #7a2e0e;height:5px;margin:8px 0 14px}' +
+    '.judul{text-align:center;margin-bottom:12px}.judul h2{margin:0;font-size:13pt;text-transform:uppercase;letter-spacing:.04em}.judul p{margin:3px 0 0;font-size:11pt;color:#333}' +
+    'table{width:100%;border-collapse:collapse}th,td{border:1px solid #9a9a9a;padding:5px 9px;vertical-align:middle}th{background:#cfe1f3;font-size:10pt;text-align:left}' +
+    '.n{text-align:right;white-space:nowrap}.c{text-align:center}td small{color:#555;font-size:8.5pt}' +
+    'tr.grup td{background:#fdf1d6;font-weight:bold}tr.sub td:first-child{padding-left:26px}tr.akhir td{background:#e3f1df;font-size:11pt}' +
+    'h3{font-size:10.5pt;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.03em}' +
+    '.rekap{margin-top:4px;width:70%}.lamp td,.lamp th{padding:4px 9px;font-size:10pt}.lamp tr.jml td{font-weight:bold;background:#f3f3f3}.lamp thead{display:table-header-group}.lamp tr{page-break-inside:avoid}.kosong{color:#777}' +
+    '.ttd{margin-top:20px;text-align:right;page-break-inside:avoid}.ttd p{margin:0 0 6px}.ttd2{display:flex;justify-content:space-between;gap:30px;margin-top:6px}' +
+    '.ttd2 div{flex:1;text-align:center}.ttd2 span{display:block;margin-bottom:52px}.ttd2 b{display:block}' +
+    '.kaki{margin-top:14px;font-size:8.5pt;color:#888;text-align:center}' +
+    '.bar{text-align:center;margin:14px}.bar button{background:#3d2b13;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-weight:bold;font-size:14px;cursor:pointer}' +
+    '@media print{body{background:#fff}.hal{margin:0;width:auto;min-height:0;padding:0;box-shadow:none}.hal+.hal{page-break-before:always}.bar{display:none}' +
+    'th,tr.grup td,tr.akhir td,.lamp tr.jml td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}' +
+    '</style></head><body><div class="bar"><button onclick="print()">Simpan sebagai PDF / cetak</button></div>' +
+    // HALAMAN 1
+    '<div class="hal">' + kop +
+      '<div class="judul"><h2>Laporan ' + e(k.judul || 'Sanghadana Masa Kathina') + '</h2><p>' + e(k.nama) + (tahun ? ' · Tahun ' + e(tahun) : '') + '</p>' +
+      '<p>Dilaksanakan pada ' + tglPanjang(k.tanggal, true) + '</p></div>' +
+      '<table><thead><tr><th>Keterangan</th><th class="n" style="width:160px">Total</th><th class="n" style="width:160px">Pembagian</th></tr></thead><tbody>' + tabel + '</tbody></table>' +
+      '<h3>Rekap penerimaan</h3><table class="rekap"><tbody>' + rekap + '</tbody></table>' + ttd +
+      '<div class="kaki">Dicetak ' + tglPanjang(cetak.getFullYear() + '-' + (cetak.getMonth() + 1) + '-' + cetak.getDate()) + ' · Lampiran: daftar donatur (halaman 2)</div>' +
+    '</div>' +
+    // HALAMAN 2 — LAMPIRAN
+    '<div class="hal">' + kop +
+      '<div class="judul"><h2>Lampiran · Daftar donatur</h2><p>' + e(k.judul || 'Sanghadana Masa Kathina') + (tahun ? ' · Tahun ' + e(tahun) : '') + '</p></div>' +
+      lampiran('Daftar donatur Jubah', 'Jubah', 'Jumlah') +
+      lampiran('Daftar donatur Voucher 3in1', 'Voucher 3in1', 'Jumlah') +
+      lampiran('Daftar donatur Cattupacaya', 'Cattupacaya', 'Nominal') +
+    '</div>' +
+    '<scr' + 'ipt>window.onload=function(){setTimeout(function(){print()},500)}</scr' + 'ipt></body></html>';
 }
 
 /* ---------- mulai ---------- */

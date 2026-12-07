@@ -48,6 +48,8 @@ textarea.in{resize:vertical;min-height:70px;font-size:15px}
 .step button{border:2px solid var(--edge);background:#fff;border-radius:10px;font-size:24px;font-weight:700;line-height:1;cursor:pointer;color:var(--gelap)}
 .step button:hover{border-color:var(--gelap);background:var(--gelap);color:#fff}
 .step .in{text-align:center;font-size:20px;font-weight:800}
+.total{background:#fdf5dc;border-radius:10px;padding:13px 14px;text-align:center;font-size:24px;font-weight:800;color:var(--gelap);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.total.kosong{font-size:14px;font-weight:700;color:var(--mute)}
 .hint{text-align:center;font-size:12.5px;color:var(--mute);margin-top:6px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:440px){.row2{grid-template-columns:1fr}}
@@ -234,6 +236,7 @@ button.cek:disabled{opacity:.6;cursor:default}
         <!-- khusus paket Jubah / Voucher -->
         <div id="modePaket" style="display:grid;gap:16px">
           <div><span class="lbl">Jumlah paket</span><div class="step"><button type="button" data-d="-1" aria-label="Kurangi">&minus;</button><input class="in" id="bJml" inputmode="numeric" value="1" aria-label="Jumlah paket"><button type="button" data-d="1" aria-label="Tambah">+</button></div></div>
+          <div><span class="lbl">Total</span><div class="total" id="bTotal">Rp0</div><div class="hint" id="bHarga"></div></div>
           <div class="row2">
             <div><span class="lbl">Status pembayaran</span><div class="opsi yn" id="bBayar"><button type="button" data-v="Sudah">Sudah</button><button type="button" data-v="Belum" class="on">Belum</button></div></div>
             <div><span class="lbl">Pengambilan</span><div class="opsi yn" id="bAmbil"><button type="button" data-v="Sudah">Sudah</button><button type="button" data-v="Belum" class="on">Belum</button></div></div>
@@ -368,17 +371,28 @@ function render() {
   $('sync').textContent = 'Data sheet: ' + d.waktu;
   $('dlNama').innerHTML = d.nama.map(function (n) { return '<option value="' + esc(n) + '">'; }).join('');
   if ($('kNama').value.trim() && !$('kHasil').innerHTML) saran();
+  hitungTotal();
 }
 function st(l, v, sat, w) { return '<div class="st card" style="--a:' + w + '"><small>' + l + '</small><b>' + v + '</b><em>' + sat + '</em></div>'; }
 
 /* ---------- 01 PEMBELIAN PAKET ---------- */
 /* jumlah paket: ketik manual atau tombol − / + */
 function jmlPaket() { return Math.max(0, parseInt(String($('bJml').value).replace(/\D/g, ''), 10) || 0); }
-$('bJml').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 4); });
-$('bJml').addEventListener('blur', function () { if (jmlPaket() < 1) this.value = 1; });
+$('bJml').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 4); hitungTotal(); });
+$('bJml').addEventListener('blur', function () { if (jmlPaket() < 1) this.value = 1; hitungTotal(); });
 document.querySelectorAll('.step button').forEach(function (b) {
-  b.addEventListener('click', function () { $('bJml').value = Math.max(1, jmlPaket() + Number(b.dataset.d)); });
+  b.addEventListener('click', function () { $('bJml').value = Math.max(1, jmlPaket() + Number(b.dataset.d)); hitungTotal(); });
 });
+/* preview total = jumlah × harga paket (harga dari sheet) */
+function hitungTotal() {
+  var p = pilih('bPaket'), el = $('bTotal');
+  if (p === 'Cattupacaya') return;
+  var h = S.data && S.data.harga ? Number(S.data.harga[p]) || 0 : 0;
+  if (!S.data) { el.className = 'total kosong'; el.textContent = 'Memuat harga…'; $('bHarga').textContent = ''; return; }
+  if (!h) { el.className = 'total kosong'; el.textContent = 'Harga ' + p + ' belum diisi di sheet'; $('bHarga').textContent = 'Isi di tab PENGHITUNGAN KATHINA (kotak kuning Harga ' + (p === 'Jubah' ? 'Jubah' : 'Voucher') + ')'; return; }
+  el.className = 'total'; el.textContent = rp(jmlPaket() * h);
+  $('bHarga').textContent = jmlPaket() + ' × ' + rp(h) + ' per paket';
+}
 $('bTgl').value = hariIni();
 (function () { var op = ''; try { op = localStorage.getItem(OP_KEY) || ''; } catch (e) {} if (op) setPilih('bOp', op); })();
 $('tChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) $('tJml').value = ribu(b.dataset.v); });
@@ -389,6 +403,7 @@ function modeForm() {
   $('bHint').textContent = catt ? 'Dana sukarela — nominal bebas' : p === 'Jubah' ? 'Paket Jubah — isi jumlah paket' : 'Paket Voucher 3in1 — isi jumlah paket';
   $('bSimpan').textContent = catt ? 'Simpan Cattupacaya' : 'Simpan Pembelian';
   $('bSimpan').classList.toggle('ungu', catt);
+  hitungTotal();
 }
 modeForm();
 $('fBeli').addEventListener('submit', function (e) {
@@ -405,7 +420,7 @@ $('fBeli').addEventListener('submit', function (e) {
   var btn = $('bSimpan'); btn.disabled = true;
   req.then(function (r) {
       toast(catt ? 'Tersimpan: cattupacaya ' + r.nama + ' ' + rp(num($('tJml').value)) : 'Tersimpan: ' + r.nama + ', ' + jmlPaket() + ' paket ' + paket, 'ok');
-      $('bNama').value = ''; $('bCat').value = ''; $('tJml').value = ''; $('bJml').value = '1';
+      $('bNama').value = ''; $('bCat').value = ''; $('tJml').value = ''; $('bJml').value = '1'; hitungTotal();
       setPilih('bBayar', 'Belum'); setPilih('bAmbil', 'Belum'); setPilih('bMetode', ''); setPilih('bHadir', ''); setPilih('tMasuk', '');
       tutupPop(); muat();
     })

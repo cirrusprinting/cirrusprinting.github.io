@@ -44,6 +44,10 @@ textarea.in{resize:vertical;min-height:70px;font-size:15px}
 .opsi.yn button.on[data-v=Sudah]{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
 .opsi.yn button.on[data-v=Belum]{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
 @media(max-width:480px){.opsi button{font-size:13px;padding:10px 6px}.opsi.k3 button{font-size:12.5px}}
+.step{display:grid;grid-template-columns:52px 1fr 52px;gap:8px}
+.step button{border:2px solid var(--edge);background:#fff;border-radius:10px;font-size:24px;font-weight:700;line-height:1;cursor:pointer;color:var(--gelap)}
+.step button:hover{border-color:var(--gelap);background:var(--gelap);color:#fff}
+.step .in{text-align:center;font-size:20px;font-weight:800}
 .hint{text-align:center;font-size:12.5px;color:var(--mute);margin-top:6px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:440px){.row2{grid-template-columns:1fr}}
@@ -229,7 +233,7 @@ button.cek:disabled{opacity:.6;cursor:default}
 
         <!-- khusus paket Jubah / Voucher -->
         <div id="modePaket" style="display:grid;gap:16px">
-          <label><span class="lbl">Jumlah paket</span><select class="in" id="bJml"></select></label>
+          <div><span class="lbl">Jumlah paket</span><div class="step"><button type="button" data-d="-1" aria-label="Kurangi">&minus;</button><input class="in" id="bJml" inputmode="numeric" value="1" aria-label="Jumlah paket"><button type="button" data-d="1" aria-label="Tambah">+</button></div></div>
           <div class="row2">
             <div><span class="lbl">Status pembayaran</span><div class="opsi yn" id="bBayar"><button type="button" data-v="Sudah">Sudah</button><button type="button" data-v="Belum" class="on">Belum</button></div></div>
             <div><span class="lbl">Pengambilan</span><div class="opsi yn" id="bAmbil"><button type="button" data-v="Sudah">Sudah</button><button type="button" data-v="Belum" class="on">Belum</button></div></div>
@@ -247,7 +251,7 @@ button.cek:disabled{opacity:.6;cursor:default}
         </div>
 
         <label><span class="lbl">Nama donatur <b>*</b></span><input class="in" id="bNama" list="dlNama" autocomplete="off" placeholder="mis. Kel. Budi"></label>
-        <div><span class="lbl">Kehadiran <small>(opsional)</small></span><div class="opsi k3 bisa-kosong" id="bHadir"><button type="button" data-v="Hadir Sendiri">Hadir Sendiri</button><button type="button" data-v="Diwakili Orang Lain">Diwakili Orang Lain</button><button type="button" data-v="Diwakili Panitia">Diwakili Panitia</button></div></div>
+        <div><span class="lbl">Kehadiran <small>(opsional)</small></span><div class="opsi bisa-kosong" id="bHadir"><button type="button" data-v="Hadir">Hadir</button><button type="button" data-v="Diwakili">Diwakili</button></div></div>
         <label><span class="lbl">Catatan <small>(opsional)</small></span><textarea class="in" id="bCat" maxlength="300" placeholder="mis. titip doa untuk mendiang ayah"></textarea></label>
         <div><span class="lbl">Operator <b>*</b> <small>(yang menginput data)</small></span><div class="opsi" id="bOp"><button type="button" data-v="Admin 1">Admin 1</button><button type="button" data-v="Admin 2">Admin 2</button></div></div>
         <button class="btn block" type="submit" id="bSimpan">Simpan Pembelian</button>
@@ -368,7 +372,13 @@ function render() {
 function st(l, v, sat, w) { return '<div class="st card" style="--a:' + w + '"><small>' + l + '</small><b>' + v + '</b><em>' + sat + '</em></div>'; }
 
 /* ---------- 01 PEMBELIAN PAKET ---------- */
-$('bJml').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return '<option value="' + n + '">' + n + ' paket</option>'; }).join('');
+/* jumlah paket: ketik manual atau tombol − / + */
+function jmlPaket() { return Math.max(0, parseInt(String($('bJml').value).replace(/\D/g, ''), 10) || 0); }
+$('bJml').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 4); });
+$('bJml').addEventListener('blur', function () { if (jmlPaket() < 1) this.value = 1; });
+document.querySelectorAll('.step button').forEach(function (b) {
+  b.addEventListener('click', function () { $('bJml').value = Math.max(1, jmlPaket() + Number(b.dataset.d)); });
+});
 $('bTgl').value = hariIni();
 (function () { var op = ''; try { op = localStorage.getItem(OP_KEY) || ''; } catch (e) {} if (op) setPilih('bOp', op); })();
 $('tChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) $('tJml').value = ribu(b.dataset.v); });
@@ -376,7 +386,7 @@ function modeForm() {
   var p = pilih('bPaket'), catt = p === 'Cattupacaya';
   $('modePaket').classList.toggle('hide', catt);
   $('modeCatt').classList.toggle('hide', !catt);
-  $('bHint').textContent = catt ? 'Dana sukarela — nominal bebas' : p === 'Jubah' ? 'Paket Jubah — pilih jumlah paket 1 sampai 10' : 'Paket Voucher 3in1 — pilih jumlah paket 1 sampai 10';
+  $('bHint').textContent = catt ? 'Dana sukarela — nominal bebas' : p === 'Jubah' ? 'Paket Jubah — isi jumlah paket' : 'Paket Voucher 3in1 — isi jumlah paket';
   $('bSimpan').textContent = catt ? 'Simpan Cattupacaya' : 'Simpan Pembelian';
   $('bSimpan').classList.toggle('ungu', catt);
 }
@@ -386,14 +396,15 @@ $('fBeli').addEventListener('submit', function (e) {
   var paket = pilih('bPaket'), catt = paket === 'Cattupacaya', nama = $('bNama').value.trim(), op = pilih('bOp');
   if (catt && !num($('tJml').value)) { $('tJml').focus(); return toast('Isi nominal dana', 'err'); }
   if (!nama) { $('bNama').focus(); return toast('Isi nama donatur', 'err'); }
+  if (!catt && jmlPaket() < 1) { $('bJml').focus(); return toast('Isi jumlah paket minimal 1', 'err'); }
   if (!op) return toast('Pilih operator: Admin 1 atau Admin 2', 'err');
   var umum = { tanggal: $('bTgl').value, nama: nama, hadir: pilih('bHadir'), catatan: $('bCat').value.trim(), operator: op };
   var req = catt
     ? api('catt', Object.assign(umum, { jumlah: num($('tJml').value), bayar: pilih('tBayar'), masuk: pilih('tMasuk') }))
-    : api('beli', Object.assign(umum, { paket: paket, jumlah: +$('bJml').value, bayar: pilih('bBayar'), ambil: pilih('bAmbil'), beli: pilih('bBeli'), metode: pilih('bMetode') }));
+    : api('beli', Object.assign(umum, { paket: paket, jumlah: jmlPaket(), bayar: pilih('bBayar'), ambil: pilih('bAmbil'), beli: pilih('bBeli'), metode: pilih('bMetode') }));
   var btn = $('bSimpan'); btn.disabled = true;
   req.then(function (r) {
-      toast(catt ? 'Tersimpan: cattupacaya ' + r.nama + ' ' + rp(num($('tJml').value)) : 'Tersimpan: ' + r.nama + ', ' + $('bJml').value + ' paket ' + paket, 'ok');
+      toast(catt ? 'Tersimpan: cattupacaya ' + r.nama + ' ' + rp(num($('tJml').value)) : 'Tersimpan: ' + r.nama + ', ' + jmlPaket() + ' paket ' + paket, 'ok');
       $('bNama').value = ''; $('bCat').value = ''; $('tJml').value = ''; $('bJml').value = '1';
       setPilih('bBayar', 'Belum'); setPilih('bAmbil', 'Belum'); setPilih('bMetode', ''); setPilih('bHadir', ''); setPilih('tMasuk', '');
       tutupPop(); muat();

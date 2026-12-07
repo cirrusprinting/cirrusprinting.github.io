@@ -677,6 +677,11 @@ function daftarDonatur(jenis) {
   });
   return urut.sort(function (a, b) { return a.nama.localeCompare(b.nama, 'id'); });
 }
+/** judul laporan: pakai persis yang diketik; kata "Laporan" hanya ditambahkan kalau belum ada */
+function judulLap(j) {
+  j = String(j || '').trim() || 'Sanghadana Masa Kathina';
+  return /^laporan\b/i.test(j) ? j : 'Laporan ' + j;
+}
 function laporanHtml(k) {
   var b = S.bagi, q = b.qty || {}, n = b.bhante || 0;
   var logo = S.logoData || new URL('../../kathina/logo-cetiya.png', location.href).href;
@@ -713,7 +718,7 @@ function laporanHtml(k) {
     '<div><span>Ketua Panitia</span><b>' + (k.ketua ? e(k.ketua) : '(..............................)') + '</b></div>' +
     '<div><span>Yang Mengetahui</span><b>' + (k.mengetahui ? e(k.mengetahui) : '(..............................)') + '</b></div></div></div>';
   var cetak = new Date();
-  return '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laporan ' + e(k.judul || 'Kathina') + ' ' + e(tahun) + '</title><style>' +
+  return '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + e(judulLap(k.judul)) + (tahun ? ' ' + e(tahun) : '') + '</title><style>' +
     '@page{size:A4;margin:14mm 15mm 14mm}*{box-sizing:border-box}body{margin:0;background:#eceef2;font:12pt/1.35 "Times New Roman",Times,serif;color:#111}' +
     '.hal{width:210mm;min-height:297mm;margin:14px auto;background:#fff;padding:14mm 15mm;box-shadow:0 2px 12px rgba(0,0,0,.12)}' +
     '.kop{display:flex;align-items:center;gap:16px}.kop img{width:70px;height:auto}.kop h1{margin:0;font-size:20pt;color:#7a2e0e}.kop p{margin:1px 0 0;font-size:11pt;color:#333}' +
@@ -733,7 +738,7 @@ function laporanHtml(k) {
     '</style></head><body><div class="bar"><button onclick="print()">Simpan sebagai PDF / Cetak</button></div>' +
     // HALAMAN 1
     '<div class="hal">' + kop +
-      '<div class="judul"><h2>Laporan ' + e(k.judul || 'Sanghadana Masa Kathina') + '</h2><p>' + e(k.nama) + (tahun ? ' · Tahun ' + e(tahun) : '') + '</p>' +
+      '<div class="judul"><h2>' + e(judulLap(k.judul)) + '</h2><p>' + e(k.nama) + (tahun ? ' · Tahun ' + e(tahun) : '') + '</p>' +
       '<p>Dilaksanakan pada ' + tglPanjang(k.tanggal, true) + '</p></div>' +
       '<table><thead><tr><th>Keterangan</th><th class="n" style="width:160px">Total</th><th class="n" style="width:160px">Pembagian</th></tr></thead><tbody>' + tabel + '</tbody></table>' +
       '<h3>Rekap Penerimaan</h3><table class="rekap"><tbody>' + rekap + '</tbody></table>' + ttd +

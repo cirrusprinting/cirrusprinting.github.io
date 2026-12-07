@@ -210,11 +210,11 @@ button.cek:disabled{opacity:.6;cursor:default}
   <main class="wrap">
     <div class="hero card">
       <img src="logo-cetiya.png" alt="">
-      <div><h1>Kathina · Cetiya Cagadhamma</h1><p id="sapa">Pilih menu di bawah untuk mulai bertugas.</p></div>
+      <div><h1>Kathina · Cetiya Cagadhamma</h1><p id="sapa">Pilih Menu di Bawah untuk Mulai Bertugas.</p></div>
     </div>
     <div class="menu">
-      <button type="button" class="mn" data-pop="pBeli"><span class="no">01</span><span><b>Pembelian Paket</b><small>Catat paket Jubah, Voucher 3in1, dan dana Cattupacaya.</small></span><span class="go">Buka</span></button>
-      <button type="button" class="mn" data-pop="pKonf"><span class="no">02</span><span><b>Konfirmasi dan Pengecekan Paket</b><small>Cek paket donatur, konfirmasi pembayaran dan pengambilan.</small></span><span class="go">Buka</span></button>
+      <button type="button" class="mn" data-pop="pBeli"><span class="no">01</span><span><b>Pembelian Paket</b><small>Catat Paket Jubah, Voucher 3in1, dan Dana Cattupacaya.</small></span><span class="go">Buka</span></button>
+      <button type="button" class="mn" data-pop="pKonf"><span class="no">02</span><span><b>Konfirmasi dan Pengecekan Paket</b><small>Cek Paket Donatur, Konfirmasi Pembayaran dan Pengambilan.</small></span><span class="go">Buka</span></button>
     </div>
     <div class="sec">Ringkasan</div>
     <div class="stats" id="stats"></div>
@@ -224,7 +224,7 @@ button.cek:disabled{opacity:.6;cursor:default}
   <div id="gudang" class="hide">
     <!-- 01 PEMBELIAN PAKET (Jubah / Voucher / Cattupacaya) -->
     <div class="card panel" id="pBeli">
-      <h2>Pembelian Paket<small>Data langsung tersimpan ke Google Sheet</small></h2>
+      <h2>Pembelian Paket<small>Data Langsung Tersimpan ke Google Sheet</small></h2>
       <form id="fBeli">
         <div>
           <span class="lbl">Paket</span>
@@ -248,14 +248,14 @@ button.cek:disabled{opacity:.6;cursor:default}
         <!-- khusus Cattupacaya -->
         <div id="modeCatt" class="hide" style="display:grid;gap:16px">
           <div><span class="lbl">Pembayaran</span><div class="opsi" id="tBayar"><button type="button" data-v="QRIS" class="on">QRIS</button><button type="button" data-v="Cash">Cash</button><button type="button" data-v="Transfer">TF</button></div></div>
-          <label><span class="lbl">Nominal Dana (Rp)</span><input class="in rp-in" id="tJml" inputmode="numeric" placeholder="contoh: 500.000">
+          <label><span class="lbl">Nominal Dana (Rp)</span><input class="in rp-in" id="tJml" inputmode="numeric" placeholder="Contoh: 500.000">
             <div class="chips" id="tChips"><button type="button" data-v="50000">50rb</button><button type="button" data-v="100000">100rb</button><button type="button" data-v="200000">200rb</button><button type="button" data-v="500000">500rb</button><button type="button" data-v="1000000">1jt</button></div></label>
           <div><span class="lbl">Dana Masuk <small>(Opsional)</small></span><div class="opsi yn bisa-kosong" id="tMasuk"><button type="button" data-v="Sudah">Sudah</button><button type="button" data-v="Belum">Belum</button></div></div>
         </div>
 
-        <label><span class="lbl">Nama Donatur <b>*</b></span><input class="in" id="bNama" list="dlNama" autocomplete="off" placeholder="mis. Kel. Budi"></label>
+        <label><span class="lbl">Nama Donatur <b>*</b></span><input class="in" id="bNama" list="dlNama" autocomplete="off" placeholder="Misal: Kel. Budi"></label>
         <div><span class="lbl">Kehadiran <small>(Opsional)</small></span><div class="opsi bisa-kosong" id="bHadir"><button type="button" data-v="Hadir">Hadir</button><button type="button" data-v="Diwakili">Diwakili</button></div></div>
-        <label><span class="lbl">Catatan <small>(Opsional)</small></span><textarea class="in" id="bCat" maxlength="300" placeholder="mis. titip doa untuk mendiang ayah"></textarea></label>
+        <label><span class="lbl">Catatan <small>(Opsional)</small></span><textarea class="in" id="bCat" maxlength="300" placeholder="Misal: Titip Doa untuk Mendiang Ayah"></textarea></label>
         <div><span class="lbl">Operator <b>*</b> <small>(Penginput Data)</small></span><div class="opsi" id="bOp"><button type="button" data-v="Admin 1">Admin 1</button><button type="button" data-v="Admin 2">Admin 2</button></div></div>
         <button class="btn block" type="submit" id="bSimpan">Simpan Pembelian</button>
       </form>
@@ -263,7 +263,7 @@ button.cek:disabled{opacity:.6;cursor:default}
 
     <!-- 02 KONFIRMASI DAN PENGECEKAN PAKET -->
     <div class="card panel" id="pKonf">
-      <h2>Konfirmasi dan Pengecekan Paket<small>Cari nama donatur, lalu pilih dari daftar</small></h2>
+      <h2>Konfirmasi dan Pengecekan Paket<small>Cari Nama Donatur, lalu Pilih dari Daftar</small></h2>
       <div class="cari"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="in" id="kNama" autocomplete="off" placeholder="Ketik Nama Donatur"></div>
       <div id="kSaran"></div>
       <div id="kHasil"></div>
@@ -314,14 +314,14 @@ function muat() { return api('data').then(function (d) { S.data = d; render(); }
 function tampil(login) {
   $('login').classList.toggle('hide', !login);
   $('app').classList.toggle('hide', login);
-  if (!login) { var n = localStorage.getItem(NAMA_KEY) || ''; $('nama').textContent = n; $('sapa').textContent = 'Selamat bertugas' + (n ? ', ' + n : '') + '. Pilih menu di bawah untuk mulai.'; }
+  if (!login) { var n = localStorage.getItem(NAMA_KEY) || ''; $('nama').textContent = kapital(n); $('sapa').textContent = 'Selamat Bertugas' + (n ? ', ' + kapital(n) : '') + '. Pilih Menu di Bawah untuk Mulai.'; }
 }
 function keluarLokal() { S.token = ''; S.data = null; localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(NAMA_KEY); tutupPop(); tampil(true); }
 function salah(m) { $('lErr').textContent = m; $('lErr').classList.toggle('hide', !m); }
 $('lLihat').addEventListener('click', function () { var p = $('lPw'), l = p.type === 'password'; p.type = l ? 'text' : 'password'; this.textContent = l ? 'Tutup' : 'Lihat'; });
 $('fLogin').addEventListener('submit', function (e) {
   e.preventDefault(); salah('');
-  var b = $('lBtn'); b.disabled = true; b.innerHTML = '<span class="spin"></span>Memeriksa';
+  var b = $('lBtn'); b.disabled = true; b.innerHTML = '<span class="spin"></span>Memeriksa…';
   api('login', { id: $('lId').value.trim(), password: $('lPw').value })
     .then(function (r) { S.token = r.token; localStorage.setItem(TOKEN_KEY, r.token); localStorage.setItem(NAMA_KEY, r.nama || ''); $('lPw').value = ''; tampil(false); muat(); })
     .catch(function (e) { salah(e.message); })
@@ -388,8 +388,8 @@ function hitungTotal() {
   var p = pilih('bPaket'), el = $('bTotal');
   if (p === 'Cattupacaya') return;
   var h = S.data && S.data.harga ? Number(S.data.harga[p]) || 0 : 0;
-  if (!S.data) { el.className = 'total kosong'; el.textContent = 'Memuat harga…'; $('bHarga').textContent = ''; return; }
-  if (!h) { el.className = 'total kosong'; el.textContent = 'Harga ' + p + ' belum diisi di sheet'; $('bHarga').textContent = 'Isi di tab PENGHITUNGAN KATHINA (kotak kuning Harga ' + (p === 'Jubah' ? 'Jubah' : 'Voucher') + ')'; return; }
+  if (!S.data) { el.className = 'total kosong'; el.textContent = 'Memuat Harga…'; $('bHarga').textContent = ''; return; }
+  if (!h) { el.className = 'total kosong'; el.textContent = 'Harga ' + p + ' Belum Diisi di Sheet'; $('bHarga').textContent = 'Isi di Tab Penghitungan Kathina (Kotak Kuning Harga ' + (p === 'Jubah' ? 'Jubah' : 'Voucher') + ')'; return; }
   el.className = 'total'; el.textContent = rp(jmlPaket() * h);
   $('bHarga').textContent = jmlPaket() + ' × ' + rp(h) + ' per Paket';
 }
@@ -409,10 +409,10 @@ modeForm();
 $('fBeli').addEventListener('submit', function (e) {
   e.preventDefault();
   var paket = pilih('bPaket'), catt = paket === 'Cattupacaya', nama = $('bNama').value.trim(), op = pilih('bOp');
-  if (catt && !num($('tJml').value)) { $('tJml').focus(); return toast('Isi nominal dana', 'err'); }
-  if (!nama) { $('bNama').focus(); return toast('Isi nama donatur', 'err'); }
-  if (!catt && jmlPaket() < 1) { $('bJml').focus(); return toast('Isi jumlah paket minimal 1', 'err'); }
-  if (!op) return toast('Pilih operator: Admin 1 atau Admin 2', 'err');
+  if (catt && !num($('tJml').value)) { $('tJml').focus(); return toast('Isi Nominal Dana', 'err'); }
+  if (!nama) { $('bNama').focus(); return toast('Isi Nama Donatur', 'err'); }
+  if (!catt && jmlPaket() < 1) { $('bJml').focus(); return toast('Isi Jumlah Paket Minimal 1', 'err'); }
+  if (!op) return toast('Pilih Operator: Admin 1 atau Admin 2', 'err');
   var umum = { tanggal: $('bTgl').value, nama: nama, hadir: pilih('bHadir'), catatan: $('bCat').value.trim(), operator: op };
   var req = catt
     ? api('catt', Object.assign(umum, { jumlah: num($('tJml').value), bayar: pilih('tBayar'), masuk: pilih('tMasuk') }))
@@ -433,12 +433,12 @@ function saran() {
   var q = norm($('kNama').value), box = $('kSaran');
   $('kHasil').innerHTML = '';
   if (!q) { box.innerHTML = ''; return; }
-  if (!S.data) { box.innerHTML = '<div class="kosong"><span class="spin d"></span> Memuat daftar nama</div>'; return; }
+  if (!S.data) { box.innerHTML = '<div class="kosong"><span class="spin d"></span> Memuat Daftar Nama</div>'; return; }
   var list = S.data.nama.map(function (n) { var k = norm(n); return { n: n, k: k, i: k.indexOf(q) }; })
     .filter(function (x) { return x.i > -1; })
     .sort(function (a, b) { return (a.k === q ? -1 : 0) - (b.k === q ? -1 : 0) || (a.i === 0 ? 0 : 1) - (b.i === 0 ? 0 : 1) || a.n.localeCompare(b.n); });
-  if (!list.length) { box.innerHTML = '<div class="kosong">Nama "' + esc($('kNama').value.trim()) + '" tidak ditemukan di data paket.</div>'; return; }
-  box.innerHTML = '<div class="saran"><div class="ket">' + (list.length > 1 ? list.length + ' nama cocok, pilih salah satu:' : '1 nama cocok:') + '</div>' +
+  if (!list.length) { box.innerHTML = '<div class="kosong">Nama "' + esc($('kNama').value.trim()) + '" Tidak Ditemukan di Data Paket.</div>'; return; }
+  box.innerHTML = '<div class="saran"><div class="ket">' + (list.length > 1 ? list.length + ' Nama Cocok, Pilih Salah Satu:' : '1 Nama Cocok:') + '</div>' +
     list.slice(0, 30).map(function (x) {
       var a = x.n.slice(0, x.i), t = x.n.slice(x.i, x.i + q.length), z = x.n.slice(x.i + q.length);
       return '<button type="button" data-nama="' + esc(x.n) + '"><i>' + esc(x.n.charAt(0).toUpperCase()) + '</i><span>' + esc(a) + '<mark>' + esc(t) + '</mark>' + esc(z) + '</span><em>Pilih</em></button>';
@@ -448,7 +448,7 @@ $('kNama').addEventListener('input', saran);
 $('kSaran').addEventListener('click', function (e) { var b = e.target.closest('[data-nama]'); if (b) pilihNama(b.dataset.nama); });
 function pilihNama(nama) {
   $('kNama').value = nama; $('kSaran').innerHTML = '';
-  $('kHasil').innerHTML = '<div class="kosong"><span class="spin d"></span> Mengambil data ' + esc(nama) + '</div>';
+  $('kHasil').innerHTML = '<div class="kosong"><span class="spin d"></span> Mengambil Data ' + esc(kapital(nama)) + '</div>';
   api('info', { nama: nama })
     .then(function (r) { $('kHasil').innerHTML = htmlKonf(r); })
     .catch(function (e) { $('kHasil').innerHTML = '<div class="err" style="margin-top:12px">' + esc(e.message) + '</div>'; });
@@ -479,7 +479,7 @@ $('kHasil').addEventListener('click', function (e) {
     : (x.bayar >= x.jumlah ? '' : 'PERHATIAN: pembayaran ' + isi + ' atas nama ' + r.nama + ' BELUM diterima.\n\n') +
       'Konfirmasi ' + isi + ' SUDAH DIAMBIL oleh ' + r.nama + '?\nStatus Pengambilan di sheet akan diubah menjadi "Sudah".';
   if (!confirm(tanya)) return;
-  b.disabled = true; b.innerHTML = '<span class="spin d"></span> Menyimpan';
+  b.disabled = true; b.innerHTML = '<span class="spin d"></span> Menyimpan…';
   api('konfirmasi', { nama: r.nama, jenis: jenis, paket: paket })
     .then(function (y) { toast((jenis === 'bayar' ? 'Pembayaran Diterima: ' : 'Paket Sudah Diambil: ') + y.nama + ', ' + isi, 'ok'); $('kHasil').innerHTML = htmlKonf(y); muat(); })
     .catch(function (e) { toast(e.message, 'err'); $('kHasil').innerHTML = htmlKonf(r); });

@@ -176,6 +176,7 @@ td.n{text-align:right;font-weight:800;white-space:nowrap}
 .st .pl{font-size:12px}
 .tc .pl small{text-transform:none;letter-spacing:0;font-size:11.5px;font-weight:600}
 .aksi-total.wa2 .btn{flex:1}
+.sp .fn{display:block;margin-top:10px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.35);font-size:11.5px;font-weight:600;opacity:.92;line-height:1.45}
 .alert{background:#fff4c2;border:1px solid #f3d65a;border-radius:14px;padding:14px 16px;font-weight:600;margin-top:16px}
 </style>
 </head>
@@ -286,7 +287,14 @@ td.n{text-align:right;font-weight:800;white-space:nowrap}
             <label class="f"><span>Bulan</span><select class="in big" id="dBulan"></select></label>
             <label class="f"><span>Tahun</span><select class="in big" id="dTahun"></select></label>
           </div>
-          <button class="btn pri block" type="submit" style="margin-top:12px">Simpan Bulan Donasi</button>
+          <div class="row2" style="margin-top:10px">
+            <label class="f"><span>Nominal (Rp)</span><input class="in big rp-in" id="dNom" inputmode="numeric" placeholder="0"></label>
+            <label class="f"><span>Tanggal donasi</span><input class="in" type="date" id="dTgl"></label>
+          </div>
+          <label class="f"><span>Ke <small class="muted" style="font-weight:600">— ketik baru atau klik dari daftar</small></span><input class="in" id="dKe" list="dlDonasiKe" autocomplete="off" placeholder="mis. Panti Asuhan / Vihara / nama penerima"><datalist id="dlDonasiKe"></datalist></label>
+          <div class="chips" id="dKeChips"></div>
+          <label class="f"><span>Keterangan <small class="muted" style="font-weight:600">— opsional</small></span><input class="in" id="dKet" placeholder="mis. Donasi bulanan, transfer via BLU"></label>
+          <button class="btn pri block" type="submit" style="margin-top:12px">Simpan Donasi</button>
         </form>
 
         <!-- 6. SALDO AWAL -->
@@ -370,7 +378,7 @@ td.n{text-align:right;font-weight:800;white-space:nowrap}
       <div class="card" style="padding:6px 14px"><div class="tbl-wrap"><table><thead><tr><th>Tanggal</th><th>Ke</th><th>Nama</th><th style="text-align:right">Jumlah</th><th style="text-align:right">Hari</th><th></th></tr></thead><tbody id="rTrans"></tbody></table></div></div>
       <h2 class="sec">10 riwayat input terakhir</h2>
       <div class="card" style="padding:6px 14px"><div class="tbl-wrap"><table><thead><tr><th>Waktu</th><th>Jenis</th><th>Nama</th><th style="text-align:right">Jumlah</th><th>Keterangan</th><th></th></tr></thead><tbody id="rRiw"></tbody></table></div></div>
-      <p class="muted" style="font-size:12.5px;margin:10px 2px 0">🗑 Hapus di riwayat ikut membatalkan isinya: <b>Setor</b> → setorannya ikut terhapus · <b>Tambah Emas/Valas</b> → total dikurangi kembali · <b>Donasi</b> → hanya catatannya yang terhapus.</p>
+      <p class="muted" style="font-size:12.5px;margin:10px 2px 0">🗑 Hapus di riwayat ikut membatalkan isinya: <b>Setor</b> → setorannya ikut terhapus · <b>Tambah Emas/Valas</b> → total dikurangi kembali · <b>Donasi</b> → catatan donasinya ikut terhapus (bulan donasi tidak berubah).</p>
     </section>
 
     <!-- ===================== TOTAL SEMENTARA ===================== -->
@@ -630,13 +638,34 @@ function plHtml(inst) {
 /* ---------- 5: donasi ---------- */
 $('dBulan').innerHTML = '<option value="">— Pilih bulan —</option>' + BULAN.map(function (b) { return '<option>' + b + '</option>'; }).join('');
 (function () { var y = new Date().getFullYear(), o = ''; for (var t = y - 2; t <= y + 4; t++) o += '<option' + (t === y ? ' selected' : '') + '>' + t + '</option>'; $('dTahun').innerHTML = o; })();
+$('dTgl').value = hariIni();
 $('fDonasi').addEventListener('submit', function (e) {
   e.preventDefault();
   if (!$('dBulan').value) return toast('Pilih bulan', true);
+  var nom = num($('dNom').value), ke = $('dKe').value.trim();
+  if (!nom) { $('dNom').focus(); return toast('Isi nominal donasi', true); }
+  if (!ke) { $('dKe').focus(); return toast('Isi donasi ke siapa / ke mana', true); }
   var bt = $('dBulan').value + ' ' + $('dTahun').value;
-  simpan('donasi', { bulan: $('dBulan').value, tahun: Number($('dTahun').value) }, 'Donasi Bersama sampai bulan ' + bt + ' ✓', this.querySelector('[type=submit]'))
-    .then(function () { delete $('dBulan').dataset.diubah; }, function () {});
+  simpan('donasi', { bulan: $('dBulan').value, tahun: Number($('dTahun').value), nominal: nom, ke: ke, keterangan: $('dKet').value.trim(), tanggal: $('dTgl').value },
+    'Donasi ' + rp(nom) + ' ke ' + ke + ' tersimpan · sampai bulan ' + bt + ' ✓', this.querySelector('[type=submit]'))
+    .then(function () { delete $('dBulan').dataset.diubah; $('dNom').value = ''; $('dKet').value = ''; $('dKe').value = ''; $('dTgl').value = hariIni(); }, function () {});
 });
+$('dKeChips').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  $('dKe').value = b.dataset.ke; $('dKe').focus();
+});
+function renderDonasiKe(d) {
+  var list = d.donasiKe || [];
+  $('dlDonasiKe').innerHTML = list.map(function (k) { return '<option value="' + esc(k) + '">'; }).join('');
+  $('dKeChips').innerHTML = list.slice(0, 8).map(function (k) { return '<button type="button" data-ke="' + esc(k) + '">' + esc(k) + '</button>'; }).join('');
+  $('dKeChips').style.display = list.length ? '' : 'none';
+}
+/** "Donasi terakhir Rp xxx - Ke xxx - Keterangan: xxx" */
+function donasiTerakhirTeks(d) {
+  var t = d.donasiTerakhir;
+  if (!t) return '';
+  return 'Donasi terakhir ' + rp(t.nominal) + ' - Ke ' + (t.ke || '-') + ' - Keterangan: ' + (t.ket || '-');
+}
 
 /* ---------- bubble → popup ---------- */
 var BUBBLE = [
@@ -826,10 +855,12 @@ function render() {
   var d = S.data;
   renderBubble();
   $('sampai').innerHTML = kartuSampai('Nicky', 'n') + kartuSampai('Jerri', 'j') +
-    '<div class="sp d"><span class="lock">🔒 otomatis</span><small>Donasi Bersama sudah sampai bulan</small><b>' + esc(donasiTeks(d)) + '</b></div>';
+    '<div class="sp d"><span class="lock">🔒 otomatis</span><small>Donasi Bersama sudah sampai bulan</small><b>' + esc(donasiTeks(d)) + '</b>' +
+    (d.donasiTerakhir ? '<span class="fn">' + esc(donasiTerakhirTeks(d)) + (d.donasiTerakhir.tanggal ? ' · ' + tglDMY(d.donasiTerakhir.tanggal) : '') + '</span>' : '') + '</div>';
+  renderDonasiKe(d);
   $('nowValas').textContent = '$' + fmt(d.usd, 2) + ' · ¥' + fmt(d.jpy, 0);
   $('nowEmas').textContent = fmt(d.emas.Nicky + d.emas.Jerri, 3) + ' gr (Nicky ' + fmt(d.emas.Nicky, 3) + ' · Jerri ' + fmt(d.emas.Jerri, 3) + ')';
-  $('nowDonasi').textContent = donasiTeks(d);
+  $('nowDonasi').textContent = donasiTeks(d) + (d.donasiTerakhir ? ' · terakhir ' + rp(d.donasiTerakhir.nominal) + ' ke ' + d.donasiTerakhir.ke : '');
   $('nowBlu').textContent = rp(d.blu); infoSinkron();
   if (d.donasi && !$('dBulan').dataset.diubah) {
     $('dBulan').value = d.donasi;
@@ -850,7 +881,7 @@ function render() {
     st('Total Emas Fisik', fmt(d.emas.Nicky + d.emas.Jerri, 3) + ' gr', plHtml('Emas'), 'var(--gold)') +
     st('Valas USD', '$' + fmt(d.usd, 2), plHtml('USD'), 'var(--m)') +
     st('Valas JPY', '¥' + fmt(d.jpy, 0), plHtml('JPY'), 'var(--m)') +
-    st('Donasi Bersama sudah sampai bulan', esc(donasiTeks(d)), '', 'var(--ok)');
+    st('Donasi Bersama sudah sampai bulan', esc(donasiTeks(d)), esc(donasiTerakhirTeks(d)), 'var(--ok)');
   $('rTrans').innerHTML = d.transaksi.length ? d.transaksi.slice(0, 10).map(function (t, i) {
     return '<tr><td>' + tglDMY(t.tanggal) + '</td><td><span class="pill ' + t.ke + '">' + t.ke + '</span></td><td><span class="pill ' + esc(String(t.nama).replace(/\s+/g, '-')) + '">' + esc(t.nama) + '</span></td>' +
       '<td class="n' + (t.jumlah < 0 ? ' minus' : '') + '">' + (t.jumlah < 0 ? '−' + rp(-t.jumlah) : rp(t.jumlah)) + '</td><td class="n muted">' + (d.sampai[t.nama] !== undefined ? (t.jumlah / d.perHari).toLocaleString('id-ID', { maximumFractionDigits: 1 }) : '-') + '</td>' +

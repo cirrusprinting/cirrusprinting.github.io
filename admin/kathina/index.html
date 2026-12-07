@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fbf6ee">
-<title>Super admin Kathina — Cirrus</title>
+<title>Super Admin Kathina — Cirrus</title>
 <link rel="icon" href="../../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -189,7 +189,7 @@ tr.dirty td{background:var(--ungubg)!important}
   <div class="card">
     <img class="logo" src="../../kathina/logo-cetiya.png" alt="Cetiya Cagadhamma">
     <h1>Super admin Kathina</h1>
-    <p class="sub">Login memakai ID dan password dari sheet Kathina</p>
+    <p class="sub">Login Khusus Admin Cirrus</p>
     <form id="fLogin" autocomplete="on">
       <label><span class="lbl">ID</span><input class="in" id="lId" autocomplete="username" required></label>
       <label><span class="lbl">Password</span><div class="pw"><input class="in" id="lPw" type="password" autocomplete="current-password" required><button type="button" id="lLihat">Lihat</button></div></label>
@@ -198,7 +198,7 @@ tr.dirty td{background:var(--ungubg)!important}
     </form>
     <div id="apiBelum"></div>
   </div>
-  <a class="back" href="../">Kembali ke menu admin</a>
+  <a class="back" href="../">Kembali ke Menu Admin</a>
 </section>
 
 <!-- APP -->
@@ -220,12 +220,12 @@ tr.dirty td{background:var(--ungubg)!important}
     <!-- REKAP & PENJUALAN -->
     <section data-p="rekap">
       <div class="stats">
-        <div class="card st"><small>Jumlah transaksi</small><b id="sTrx">-</b></div>
-        <div class="card st"><small>Total dana</small><b id="sDana">-</b></div>
+        <div class="card st"><small>Jumlah Transaksi</small><b id="sTrx">-</b></div>
+        <div class="card st"><small>Total Dana</small><b id="sDana">-</b></div>
       </div>
-      <h2 class="sec">Rekap per paket <small>· nominal dalam rupiah</small></h2>
+      <h2 class="sec">Rekap Paket <small>· Nominal Dalam Rupiah</small></h2>
       <div class="card tbl"><div class="tbl-wrap"><table class="rekap">
-        <thead><tr><th>Paket</th><th class="c">Qty</th><th class="n">QRIS</th><th class="n">Cash</th><th class="n">TF</th><th class="n" id="thLain">Belum bayar</th><th class="n">Total</th></tr></thead>
+        <thead><tr><th>Paket</th><th class="c">Qty</th><th class="n">QRIS</th><th class="n">Cash</th><th class="n">TF</th><th class="n" id="thLain">Belum Bayar</th><th class="n">Total</th></tr></thead>
         <tbody id="tRekap"><tr><td colspan="7" class="kosong">Memuat data…</td></tr></tbody>
       </table></div></div>
 
@@ -236,8 +236,8 @@ tr.dirty td{background:var(--ungubg)!important}
       </div>
       <div class="card tbl">
         <div class="tbl-wrap"><table>
-          <thead><tr><th>No</th><th>Tanggal</th><th>Nama donatur</th><th>Paket</th><th>Pembayaran</th><th class="c">Jumlah</th><th class="n">Nominal (Rp)</th>
-            <th class="c">Status bayar</th><th class="c">Pengambilan</th><th class="c">Pembelian</th><th class="c">Dana masuk</th><th>Kehadiran</th><th>Catatan</th><th class="c">Operator</th><th></th></tr></thead>
+          <thead><tr><th>No</th><th>Tanggal</th><th>Nama Donatur</th><th>Paket</th><th>Pembayaran</th><th class="c">Jumlah</th><th class="n">Nominal (Rp)</th>
+            <th class="c">Status Bayar</th><th class="c">Pengambilan</th><th class="c">Pembelian</th><th class="c">Dana Masuk</th><th>Kehadiran</th><th>Catatan</th><th class="c">Operator</th><th></th></tr></thead>
           <tbody id="tJual"></tbody>
         </table></div>
         <div class="hal"><span class="info" id="halInfo"></span><div class="nav" id="halNav"></div></div>
@@ -251,16 +251,16 @@ tr.dirty td{background:var(--ungubg)!important}
         <div><h3>Jumlah bhikkhu hadir</h3><p>Ubah sesuai yang hadir tahun ini (1 sampai 15)</p><div class="stat muted" id="bStat"></div></div>
         <div class="step"><button type="button" data-d="-1" aria-label="Kurangi">&minus;</button><input id="bJml" inputmode="numeric" maxlength="2" aria-label="Jumlah bhikkhu"><button type="button" data-d="1" aria-label="Tambah">+</button></div>
       </div>
-      <h2 class="sec" style="margin-top:0">Rincian pembagian <small>· nominal dalam rupiah</small></h2>
+      <h2 class="sec" style="margin-top:0">Rincian pembagian <small>· Nominal Dalam Rupiah</small></h2>
       <div class="card tbl"><div class="tbl-wrap"><table class="bagi rekap">
         <thead><tr><th>Sumber</th><th class="c">Qty</th><th class="n">Total</th><th class="n">STI</th><th class="n">Cetiya</th><th class="n">Bhikkhu</th></tr></thead>
         <tbody id="bTabel"><tr><td colspan="6" class="kosong">Memuat data…</td></tr></tbody>
       </table></div></div>
       <div class="card perb">
-        <div class="atas"><div><h3>Bagian per bhikkhu</h3><p id="perKet"></p></div><span class="besar" id="perBesar">-</span></div>
+        <div class="atas"><div><h3>Bagian per-Bhikkhu</h3><p id="perKet"></p></div><span class="besar" id="perBesar">-</span></div>
         <div class="grid" id="perGrid"></div>
       </div>
-      <div class="grand"><span>Grand total uang Kathina</span><b id="bGrand">-</b></div>
+      <div class="grand"><span>Total Uang Yang Terkumpul </span><b id="bGrand">-</b></div>
       <p class="muted" style="font-size:13px;margin-top:12px">Harga paket dan persentase pembagian diubah langsung di sheet (tab Penghitungan dan Pembagian Kathina).</p>
     </section>
 
@@ -450,7 +450,7 @@ function renderJual() {
   var list = terfilter(), n = list.length, maxHal = Math.max(1, Math.ceil(n / PER_HAL));
   if (S.hal > maxHal) S.hal = maxHal;
   var awal = (S.hal - 1) * PER_HAL, isi = list.slice(awal, awal + PER_HAL);
-  $('judulJual').textContent = 'Penjualan (' + n + ' transaksi)';
+  $('judulJual').textContent = 'Penjualan (' + n + ' Transaksi)';
   $('tJual').innerHTML = isi.length ? isi.map(function (r, i) {
     var catt = r.jenis === 'Cattupacaya', idx = S.rekap.baris.indexOf(r);
     var dirty = S.ubah[idx] && Object.keys(S.ubah[idx]).length, edit = S.edit[idx];
@@ -593,7 +593,7 @@ function renderBagi() {
   $('perKet').textContent = rp(bagian) + ' (' + persen(b.catt[2].persen) + ' Cattupacaya) ÷ ' + (n || '?') + ' bhikkhu' + (b.cattLangsung ? ' · termasuk cattupacaya langsung ' + rp(b.cattLangsung) : '');
   var g = '';
   for (var i = 1; i <= n; i++) g += '<div><span>Bhikkhu ' + i + '</span><b>' + rp(b.perBhante) + '</b></div>';
-  $('perGrid').innerHTML = g || '<div><span>Isi jumlah bhikkhu hadir di atas</span><b></b></div>';
+  $('perGrid').innerHTML = g || '<div><span>Isi jumlah Bhikkhu yang Hadir di atas</span><b></b></div>';
   $('bGrand').textContent = rp(b.total.grand);
 }
 

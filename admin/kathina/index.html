@@ -188,7 +188,7 @@ tr.dirty td{background:var(--ungubg)!important}
 <section id="login" class="hide">
   <div class="card">
     <img class="logo" src="../../kathina/logo-cetiya.png" alt="Cetiya Cagadhamma">
-    <h1>Super admin Kathina</h1>
+    <h1>Super Admin Kathina</h1>
     <p class="sub">Login Khusus Admin Cirrus</p>
     <form id="fLogin" autocomplete="on">
       <label><span class="lbl">ID</span><input class="in" id="lId" autocomplete="username" required></label>
@@ -206,16 +206,16 @@ tr.dirty td{background:var(--ungubg)!important}
   <header><div class="wrap">
     <a href="../" class="btn line" id="btnMenu">Menu</a>
     <img src="../../kathina/logo-cetiya.png" alt="">
-    <div class="ttl">Kathina<small>Cetiya Cagadhamma</small></div><span class="badge">Super admin</span>
+    <div class="ttl">Kathina<small>Cetiya Cagadhamma</small></div><span class="badge">Super Admin</span>
     <div class="r">
       <span class="who muted" style="font-size:13px;font-weight:600" id="nama"></span>
-      <button class="btn line" id="btnReload" type="button">Muat ulang</button>
+      <button class="btn line" id="btnReload" type="button">Muat Ulang</button>
       <button class="btn line" id="btnKeluar" type="button">Keluar</button>
     </div>
   </div></header>
 
   <main class="wrap">
-    <nav class="tabs" id="tabs"><button data-t="rekap" class="on">Rekap &amp; penjualan</button><button data-t="bagi">Pembagian</button><button data-t="cetak">Cetak PDF</button></nav>
+    <nav class="tabs" id="tabs"><button data-t="rekap" class="on">Rekap &amp; Penjualan</button><button data-t="bagi">Pembagian</button><button data-t="cetak">Cetak PDF</button></nav>
 
     <!-- REKAP & PENJUALAN -->
     <section data-p="rekap">
@@ -223,7 +223,7 @@ tr.dirty td{background:var(--ungubg)!important}
         <div class="card st"><small>Jumlah Transaksi</small><b id="sTrx">-</b></div>
         <div class="card st"><small>Total Dana</small><b id="sDana">-</b></div>
       </div>
-      <h2 class="sec">Rekap Paket <small>· Nominal Dalam Rupiah</small></h2>
+      <h2 class="sec">Rekap Paket <small>· Nominal dalam Rupiah</small></h2>
       <div class="card tbl"><div class="tbl-wrap"><table class="rekap">
         <thead><tr><th>Paket</th><th class="c">Qty</th><th class="n">QRIS</th><th class="n">Cash</th><th class="n">TF</th><th class="n" id="thLain">Belum Bayar</th><th class="n">Total</th></tr></thead>
         <tbody id="tRekap"><tr><td colspan="7" class="kosong">Memuat data…</td></tr></tbody>
@@ -231,7 +231,7 @@ tr.dirty td{background:var(--ungubg)!important}
 
       <h2 class="sec" id="judulJual">Penjualan</h2>
       <div class="alat">
-        <input class="in" id="cari" placeholder="Cari nama donatur" autocomplete="off">
+        <input class="in" id="cari" placeholder="Cari Nama Donatur" autocomplete="off">
         <div class="filter" id="filter"><button data-f="" class="on">Semua</button><button data-f="Jubah">Jubah</button><button data-f="Voucher 3in1">Voucher 3in1</button><button data-f="Cattupacaya">Cattupacaya</button></div>
       </div>
       <div class="card tbl">
@@ -248,19 +248,19 @@ tr.dirty td{background:var(--ungubg)!important}
     <!-- PEMBAGIAN -->
     <section data-p="bagi" class="hide">
       <div class="card bhikkhu">
-        <div><h3>Jumlah bhikkhu hadir</h3><p>Ubah sesuai yang hadir tahun ini (1 sampai 15)</p><div class="stat muted" id="bStat"></div></div>
-        <div class="step"><button type="button" data-d="-1" aria-label="Kurangi">&minus;</button><input id="bJml" inputmode="numeric" maxlength="2" aria-label="Jumlah bhikkhu"><button type="button" data-d="1" aria-label="Tambah">+</button></div>
+        <div><h3>Jumlah Bhikkhu Hadir</h3><p>Ubah sesuai jumlah Bhikkhu yang hadir tahun ini (1 sampai 15)</p><div class="stat muted" id="bStat"></div></div>
+        <div class="step"><button type="button" data-d="-1" aria-label="Kurangi">&minus;</button><input id="bJml" inputmode="numeric" maxlength="2" aria-label="Jumlah Bhikkhu"><button type="button" data-d="1" aria-label="Tambah">+</button></div>
       </div>
-      <h2 class="sec" style="margin-top:0">Rincian pembagian <small>· Nominal Dalam Rupiah</small></h2>
+      <h2 class="sec" style="margin-top:0">Rincian Pembagian <small>· Nominal dalam Rupiah</small></h2>
       <div class="card tbl"><div class="tbl-wrap"><table class="bagi rekap">
         <thead><tr><th>Sumber</th><th class="c">Qty</th><th class="n">Total</th><th class="n">STI</th><th class="n">Cetiya</th><th class="n">Bhikkhu</th></tr></thead>
         <tbody id="bTabel"><tr><td colspan="6" class="kosong">Memuat data…</td></tr></tbody>
       </table></div></div>
       <div class="card perb">
-        <div class="atas"><div><h3>Bagian per-Bhikkhu</h3><p id="perKet"></p></div><span class="besar" id="perBesar">-</span></div>
+        <div class="atas"><div><h3>Bagian per Bhikkhu</h3><p id="perKet"></p></div><span class="besar" id="perBesar">-</span></div>
         <div class="grid" id="perGrid"></div>
       </div>
-      <div class="grand"><span>Total Uang Yang Terkumpul </span><b id="bGrand">-</b></div>
+      <div class="grand"><span>Total Uang yang Terkumpul</span><b id="bGrand">-</b></div>
       <p class="muted" style="font-size:13px;margin-top:12px">Harga paket dan persentase pembagian diubah langsung di sheet (tab Penghitungan dan Pembagian Kathina).</p>
     </section>
 
@@ -269,7 +269,7 @@ tr.dirty td{background:var(--ungubg)!important}
       <form class="card form" id="fKop" autocomplete="off">
         <h3>Data Kop Surat<small>Tersimpan di sistem, jadi cukup diisi sekali</small></h3>
         <label><span class="lbl">Nama Vihara/Cetiya</span><input class="in" id="kNamaV" placeholder="mis. Cetiya Cagadhamma"></label>
-        <label><span class="lbl">Alamat</span><input class="in" id="kAlamat" placeholder="Alamat lengkap"></label>
+        <label><span class="lbl">Alamat</span><input class="in" id="kAlamat" placeholder="Alamat Lengkap"></label>
         <div class="g2">
           <label><span class="lbl">No. HP/Telp</span><input class="in" id="kTelp" inputmode="tel" placeholder="mis. 0812 3456 7890"></label>
           <label><span class="lbl">Email</span><input class="in" id="kEmail" type="email" placeholder="mis. cetiya@email.com"></label>
@@ -284,19 +284,19 @@ tr.dirty td{background:var(--ungubg)!important}
         <h3 style="margin-top:6px">Tanda Tangan <small>Opsional, dikosongkan juga boleh</small></h3>
         <div class="g3">
           <label><span class="lbl">Kota</span><input class="in" id="kKota" placeholder="mis. Tangerang"></label>
-          <label><span class="lbl">Ketua panitia</span><input class="in" id="kKetua" placeholder="Nama ketua"></label>
-          <label><span class="lbl">Yang mengetahui</span><input class="in" id="kTahu" placeholder="Nama yang mengetahui"></label>
+          <label><span class="lbl">Ketua Panitia</span><input class="in" id="kKetua" placeholder="Nama Ketua Panitia"></label>
+          <label><span class="lbl">Yang Mengetahui</span><input class="in" id="kTahu" placeholder="Nama yang Mengetahui"></label>
         </div>
       </form>
       <div class="card ringkas-cetak" id="ringkasCetak"></div>
       <div class="aksi-cetak">
-        <button class="btn line" type="button" id="btnSimpanKop" style="padding:12px 18px;font-size:14.5px">Simpan data kop</button>
+        <button class="btn line" type="button" id="btnSimpanKop" style="padding:12px 18px;font-size:14.5px">Simpan Data Kop</button>
         <button class="btn" type="button" id="btnCetak">Cetak PDF</button>
       </div>
       <p class="muted" style="font-size:13px;margin-top:10px">Halaman 1 berisi laporan sanghadana dan pembagiannya. Halaman 2 (lampiran) berisi daftar donatur Jubah, Voucher 3in1, dan Cattupacaya. Data diambil langsung dari sheet saat tombol Cetak PDF diklik.</p>
     </section>
   </main>
-  <div class="barSimpan hide" id="barSimpan"><span id="barTeks"></span><button class="btn line sm" type="button" id="barBatal">Batalkan</button><button class="btn hijau sm" type="button" id="barSimpanBtn">Simpan semua</button></div>
+  <div class="barSimpan hide" id="barSimpan"><span id="barTeks"></span><button class="btn line sm" type="button" id="barBatal">Batalkan</button><button class="btn hijau sm" type="button" id="barSimpanBtn">Simpan Semua</button></div>
 </div>
 
 <script>
@@ -309,7 +309,7 @@ var PER_HAL = 15;
 var TOKEN_KEY = 'cirrus_kathina_admin_token', NAMA_KEY = 'cirrus_kathina_admin_nama';
 var S = { token: localStorage.getItem(TOKEN_KEY) || '', rekap: null, bagi: null, hal: 1, filter: '', cari: '', tab: 'rekap', edit: {}, ubah: {} };
 var WARNA = { 'Jubah': 'var(--jubah)', 'Voucher 3in1': 'var(--voucher)', 'Cattupacaya': 'var(--catt)' };
-var SATUAN = { 'Jubah': 'paket', 'Voucher 3in1': 'paket', 'Cattupacaya': 'donatur' };
+var SATUAN = { 'Jubah': 'Paket', 'Voucher 3in1': 'Paket', 'Cattupacaya': 'Donatur' };
 var PILIHAN = {
   metode: { paket: ['Transfer', 'Cash', 'QRIS'], catt: ['QRIS', 'Cash', 'Transfer'] },
   bayar: ['Sudah', 'Belum'], ambil: ['Sudah', 'Belum'], masuk: ['Sudah', 'Belum'],
@@ -354,8 +354,8 @@ window.addEventListener('beforeunload', function (e) { if (adaPerubahan()) { e.p
 /** jalankan aksi; kalau ada perubahan belum disimpan → tanya dulu */
 function lanjut(aksi) {
   if (!adaPerubahan()) return aksi();
-  popup('kuning', '!', 'Perubahan belum disimpan', 'Ada ' + jmlBelumSimpan() + ' data yang sudah diubah tapi belum disimpan ke sheet. Tinggalkan tanpa menyimpan?', '',
-    'Tetap di sini', 'Tinggalkan', 'btn merah', function () { S.ubah = {}; S.edit = {}; aksi(); });
+  popup('kuning', '!', 'Perubahan Belum Disimpan', 'Ada ' + jmlBelumSimpan() + ' data yang sudah diubah tapi belum disimpan ke sheet. Tinggalkan tanpa menyimpan?', '',
+    'Tetap di Sini', 'Tinggalkan', 'btn merah', function () { S.ubah = {}; S.edit = {}; aksi(); });
 }
 function popup(warna, tanda, judul, teks, detail, tBatal, tOk, kelasOk, onOk) {
   var d = document.createElement('div'); d.className = 'ov';
@@ -428,7 +428,7 @@ function renderRekap() {
     (adaLain ? '<td class="n" style="color:var(--bad)">' + ribu(tot.lain) + '</td>' : '') + '<td class="n">' + ribu(tot.total) + '</td></tr>';
   $('sTrx').textContent = rows.length;
   $('sDana').textContent = rp(tot.total);
-  $('sync').textContent = 'Data sheet: ' + d.waktu + (d.harga && (!d.harga['Jubah'] || !d.harga['Voucher 3in1']) ? ' · harga paket di sheet belum lengkap, nominal paket dihitung Rp0' : '');
+  $('sync').textContent = 'Data Sheet: ' + d.waktu + (d.harga && (!d.harga['Jubah'] || !d.harga['Voucher 3in1']) ? ' · Harga paket di sheet belum lengkap, nominal paket dihitung Rp0' : '');
   renderJual();
 }
 function terfilter() {
@@ -482,7 +482,7 @@ function renderJual() {
 function barSimpan() {
   var n = jmlBelumSimpan();
   $('barSimpan').classList.toggle('hide', !n || !S.token);
-  $('barTeks').textContent = n + ' data diubah, belum disimpan';
+  $('barTeks').textContent = n + ' Data Diubah, Belum Disimpan';
 }
 $('halNav').addEventListener('click', function (e) {
   var b = e.target.closest('[data-h]'); if (!b || b.disabled) return;
@@ -540,7 +540,7 @@ $('barBatal').addEventListener('click', function () { S.ubah = {}; S.edit = {}; 
 function hapus(i) {
   var r = S.rekap.baris[i]; if (!r) return;
   popup('merah', '!', 'Anda yakin menghapus ini?', 'Data akan terhapus permanen.',
-    '<b>' + esc(r.nama) + '</b><br>' + esc(r.jenis) + (r.jenis === 'Cattupacaya' ? '' : ' · ' + r.jumlah + ' paket') + ' · ' + rp(r.nominal) + '<br><span class="muted">' + tgl(r.tanggal) + (r.operator ? ' · ' + esc(r.operator) : '') + '</span>',
+    '<b>' + esc(r.nama) + '</b><br>' + esc(r.jenis) + (r.jenis === 'Cattupacaya' ? '' : ' · ' + r.jumlah + ' Paket') + ' · ' + rp(r.nominal) + '<br><span class="muted">' + tgl(r.tanggal) + (r.operator ? ' · ' + esc(r.operator) : '') + '</span>',
     'Batal', 'Hapus', 'btn merah', function (ok, tutup) {
       ok.disabled = true; ok.innerHTML = '<span class="spin"></span> Menghapus';
       api('hapus', { jenis: r.jenis, row: r.row, nama: r.nama })
@@ -558,7 +558,7 @@ function setBhikkhu(n) {
   $('bStat').innerHTML = '<span style="color:var(--mute)">Menyimpan…</span>';
   tBhikkhu = setTimeout(function () {
     api('bhante', { jumlah: n })
-      .then(function (d) { S.bagi = d; renderBagi(); $('bStat').innerHTML = '<span style="color:var(--ok)">Tersimpan di sheet</span>'; })
+      .then(function (d) { S.bagi = d; renderBagi(); $('bStat').innerHTML = '<span style="color:var(--ok)">Tersimpan di Sheet</span>'; })
       .catch(function (e) { $('bStat').innerHTML = '<span style="color:var(--bad)">' + esc(e.message) + '</span>'; });
   }, 700);
 }
@@ -576,9 +576,9 @@ function renderBagi() {
   var b = S.bagi, q = b.qty || {};
   if (document.activeElement !== $('bJml')) $('bJml').value = b.bhante || '';
   var baris = [
-    { n: 'Jubah', w: 'var(--jubah)', ket: ketPersen(b.jubah, ['STI', 'Cetiya']), qty: q.jubah, sat: 'paket', tot: b.total.jubah, v: [b.jubah[0].nilai, b.jubah[1].nilai, 0] },
-    { n: 'Voucher 3in1', w: 'var(--voucher)', ket: ketPersen(b.voucher, ['STI', 'Cetiya']), qty: q.voucher, sat: 'paket', tot: b.total.voucher, v: [b.voucher[0].nilai, b.voucher[1].nilai, 0] },
-    { n: 'Cattupacaya', w: 'var(--catt)', ket: ketPersen(b.catt, ['STI', 'Cetiya', 'bhikkhu']), qty: q.catt, sat: 'donatur', tot: b.total.catt, v: [b.catt[0].nilai, b.catt[1].nilai, b.catt[2].nilai] }
+    { n: 'Jubah', w: 'var(--jubah)', ket: ketPersen(b.jubah, ['STI', 'Cetiya']), qty: q.jubah, sat: 'Paket', tot: b.total.jubah, v: [b.jubah[0].nilai, b.jubah[1].nilai, 0] },
+    { n: 'Voucher 3in1', w: 'var(--voucher)', ket: ketPersen(b.voucher, ['STI', 'Cetiya']), qty: q.voucher, sat: 'Paket', tot: b.total.voucher, v: [b.voucher[0].nilai, b.voucher[1].nilai, 0] },
+    { n: 'Cattupacaya', w: 'var(--catt)', ket: ketPersen(b.catt, ['STI', 'Cetiya', 'Bhikkhu']), qty: q.catt, sat: 'Donatur', tot: b.total.catt, v: [b.catt[0].nilai, b.catt[1].nilai, b.catt[2].nilai] }
   ];
   var jml = [0, 0, 0, 0];
   $('bTabel').innerHTML = baris.map(function (x) {
@@ -590,10 +590,10 @@ function renderBagi() {
     '<tr class="tot"><td>Total</td><td class="q"></td>' + jml.map(function (v) { return '<td class="n">' + ribu(v) + '</td>'; }).join('') + '</tr>';
   var n = b.bhante || 0, bagian = b.catt[2].nilai;
   $('perBesar').textContent = n ? rp(b.perBhante) : '-';
-  $('perKet').textContent = rp(bagian) + ' (' + persen(b.catt[2].persen) + ' Cattupacaya) ÷ ' + (n || '?') + ' bhikkhu' + (b.cattLangsung ? ' · termasuk cattupacaya langsung ' + rp(b.cattLangsung) : '');
+  $('perKet').textContent = rp(bagian) + ' (' + persen(b.catt[2].persen) + ' Cattupacaya) ÷ ' + (n || '?') + ' Bhikkhu' + (b.cattLangsung ? ' · Termasuk Cattupacaya Langsung ' + rp(b.cattLangsung) : '');
   var g = '';
   for (var i = 1; i <= n; i++) g += '<div><span>Bhikkhu ' + i + '</span><b>' + rp(b.perBhante) + '</b></div>';
-  $('perGrid').innerHTML = g || '<div><span>Isi jumlah Bhikkhu yang Hadir di atas</span><b></b></div>';
+  $('perGrid').innerHTML = g || '<div><span>Isi Jumlah Bhikkhu Hadir di atas</span><b></b></div>';
   $('bGrand').textContent = rp(b.total.grand);
 }
 
@@ -632,13 +632,13 @@ function ringkasCetak() {
   if (!S.bagi || !S.rekap) return;
   var b = S.bagi, q = b.qty || {};
   $('ringkasCetak').innerHTML =
-    '<div><small>Dana Jubah</small><b>' + rp(b.total.jubah) + '</b> <span class="muted">· ' + (q.jubah || 0) + ' paket</span></div>' +
-    '<div><small>Dana Voucher 3in1</small><b>' + rp(b.total.voucher) + '</b> <span class="muted">· ' + (q.voucher || 0) + ' paket</span></div>' +
+    '<div><small>Dana Jubah</small><b>' + rp(b.total.jubah) + '</b> <span class="muted">· ' + (q.jubah || 0) + ' Paket</span></div>' +
+    '<div><small>Dana Voucher 3in1</small><b>' + rp(b.total.voucher) + '</b> <span class="muted">· ' + (q.voucher || 0) + ' Paket</span></div>' +
     '<div><small>Cattupacaya</small><b>' + rp(b.total.catt) + '</b></div>' +
-    '<div><small>Total hasil sanghadana</small><b>' + rp(b.total.grand) + '</b></div>';
+    '<div><small>Total Hasil Sanghadana</small><b>' + rp(b.total.grand) + '</b></div>';
 }
 function simpanKop(diam) {
-  return api('kop', { simpan: bacaKop() }).then(function () { if (!diam) toast('Data kop tersimpan', 'ok'); });
+  return api('kop', { simpan: bacaKop() }).then(function () { if (!diam) toast('Data Kop Tersimpan', 'ok'); });
 }
 $('btnSimpanKop').addEventListener('click', function () { simpanKop().catch(function (e) { toast(e.message, 'err'); }); });
 $('btnCetak').addEventListener('click', function () {
@@ -684,67 +684,67 @@ function laporanHtml(k) {
   var e = esc;
   var baris = function (ket, total, bagi, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + ket + '</td><td class="n">' + (total == null ? '' : total) + '</td><td class="n">' + (bagi == null ? '' : bagi) + '</td></tr>'; };
   var bagian = function (list, label) {
-    return list.map(function (x, i) { return baris(persen(x.persen) + ' ' + label[i], null, rp(x.nilai), 'sub'); }).join('');
+    return list.map(function (x, i) { return baris(persen(x.persen) + ' untuk ' + label[i], null, rp(x.nilai), 'sub'); }).join('');
   };
   var tabel =
-    baris('Dana Jubah (' + (q.jubah || 0) + ' paket)', rp(b.total.jubah), null, 'grup') + bagian(b.jubah, ['STI', 'Cetiya']) +
-    baris('Dana Voucher 3in1 (' + (q.voucher || 0) + ' paket)', rp(b.total.voucher), null, 'grup') + bagian(b.voucher, ['STI', 'Cetiya']) +
-    baris('Cattupacaya' + (b.cattLangsung ? ' <small>(termasuk dana langsung hari-H ' + rp(b.cattLangsung) + ')</small>' : ''), rp(b.total.catt), null, 'grup') +
+    baris('Dana Jubah (' + (q.jubah || 0) + ' Paket)', rp(b.total.jubah), null, 'grup') + bagian(b.jubah, ['STI', 'Cetiya']) +
+    baris('Dana Voucher 3in1 (' + (q.voucher || 0) + ' Paket)', rp(b.total.voucher), null, 'grup') + bagian(b.voucher, ['STI', 'Cetiya']) +
+    baris('Cattupacaya' + (b.cattLangsung ? ' <small>(Termasuk Dana Langsung Hari-H ' + rp(b.cattLangsung) + ')</small>' : ''), rp(b.total.catt), null, 'grup') +
     bagian(b.catt.slice(0, 2), ['STI', 'Cetiya']) +
-    baris(persen(b.catt[2].persen) + ' untuk ' + (n || '…') + ' bhikkhu hadir' + (n ? ' <small>(' + rp(b.perBhante) + ' per bhikkhu)</small>' : ''), null, rp(b.catt[2].nilai), 'sub') +
-    baris('<b>Total hasil sanghadana</b>', '<b>' + rp(b.total.grand) + '</b>', '', 'akhir');
+    baris(persen(b.catt[2].persen) + ' untuk ' + (n || '…') + ' Bhikkhu Hadir' + (n ? ' <small>(' + rp(b.perBhante) + ' per Bhikkhu)</small>' : ''), null, rp(b.catt[2].nilai), 'sub') +
+    baris('<b>Total Hasil Sanghadana</b>', '<b>' + rp(b.total.grand) + '</b>', '', 'akhir');
   var rekap = '<tr><td>STI (Sangha Theravada Indonesia)</td><td class="n">' + rp(b.rekap[0].nilai) + '</td></tr>' +
     '<tr><td>' + e(k.nama) + '</td><td class="n">' + rp(b.rekap[1].nilai) + '</td></tr>' +
-    '<tr><td>Bhikkhu (' + (n || '…') + ' bhikkhu)</td><td class="n">' + rp(b.rekap[2].nilai) + '</td></tr>' +
-    '<tr class="akhir"><td><b>Total dibagikan</b></td><td class="n"><b>' + rp(b.rekap[3].nilai) + '</b></td></tr>';
+    '<tr><td>Bhikkhu (' + (n || '…') + ' Bhikkhu)</td><td class="n">' + rp(b.rekap[2].nilai) + '</td></tr>' +
+    '<tr class="akhir"><td><b>Total Dibagikan</b></td><td class="n"><b>' + rp(b.rekap[3].nilai) + '</b></td></tr>';
   var lampiran = function (judul, jenis, satuan) {
     var list = daftarDonatur(jenis), tot = 0, totN = 0;
     var isi = list.map(function (x, i) {
       tot += x.jumlah; totN += x.nominal;
-      return '<tr><td class="c">' + (i + 1) + '</td><td>' + e(x.nama) + '</td><td class="n">' + (jenis === 'Cattupacaya' ? rp(x.nominal) : x.jumlah + ' paket') + '</td></tr>';
+      return '<tr><td class="c">' + (i + 1) + '</td><td>' + e(x.nama) + '</td><td class="n">' + (jenis === 'Cattupacaya' ? rp(x.nominal) : x.jumlah + ' Paket') + '</td></tr>';
     }).join('');
-    return '<h3>' + judul + '</h3><table class="lamp"><thead><tr><th class="c" style="width:44px">No</th><th>Nama donatur</th><th class="n" style="width:150px">' + satuan + '</th></tr></thead><tbody>' +
-      (isi || '<tr><td colspan="3" class="c kosong">Belum ada data</td></tr>') + (list.length ? '<tr class="jml"><td></td><td>Total (' + list.length + ' donatur)</td><td class="n">' + (jenis === 'Cattupacaya' ? rp(totN) : tot + ' paket') + '</td></tr>' : '') + '</tbody></table>';
+    return '<h3>' + judul + '</h3><table class="lamp"><thead><tr><th class="c" style="width:44px">No</th><th>Nama Donatur</th><th class="n" style="width:160px">' + satuan + '</th></tr></thead><tbody>' +
+      (isi || '<tr><td colspan="3" class="c kosong">Belum Ada Data</td></tr>') + (list.length ? '<tr class="jml"><td></td><td>Total (' + list.length + ' Donatur)</td><td class="n">' + (jenis === 'Cattupacaya' ? rp(totN) : tot + ' Paket') + '</td></tr>' : '') + '</tbody></table>';
   };
   var kop = '<div class="kop"><img src="' + logo + '" alt=""><div><h1>' + e(k.nama) + '</h1>' +
     (k.alamat ? '<p>' + e(k.alamat) + '</p>' : '') +
     '<p>' + [k.telp ? 'Telp/HP ' + e(k.telp) : '', k.email ? 'Email ' + e(k.email) : ''].filter(Boolean).join(' &nbsp;·&nbsp; ') + '</p></div></div><div class="garis"></div>';
   var ttd = '<div class="ttd"><p>' + e(k.kota ? k.kota + ', ' : '') + tglPanjang(k.tanggal) + '</p><div class="ttd2">' +
-    '<div><span>Ketua panitia</span><b>' + (k.ketua ? e(k.ketua) : '(..............................)') + '</b></div>' +
-    '<div><span>Yang mengetahui</span><b>' + (k.mengetahui ? e(k.mengetahui) : '(..............................)') + '</b></div></div></div>';
+    '<div><span>Ketua Panitia</span><b>' + (k.ketua ? e(k.ketua) : '(..............................)') + '</b></div>' +
+    '<div><span>Yang Mengetahui</span><b>' + (k.mengetahui ? e(k.mengetahui) : '(..............................)') + '</b></div></div></div>';
   var cetak = new Date();
   return '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laporan ' + e(k.judul || 'Kathina') + ' ' + e(tahun) + '</title><style>' +
-    '@page{size:A4;margin:14mm 15mm 14mm}*{box-sizing:border-box}body{margin:0;background:#eceef2;font:10.5pt/1.4 Arial,Helvetica,sans-serif;color:#1d1d1d}' +
+    '@page{size:A4;margin:14mm 15mm 14mm}*{box-sizing:border-box}body{margin:0;background:#eceef2;font:12pt/1.35 "Times New Roman",Times,serif;color:#111}' +
     '.hal{width:210mm;min-height:297mm;margin:14px auto;background:#fff;padding:14mm 15mm;box-shadow:0 2px 12px rgba(0,0,0,.12)}' +
-    '.kop{display:flex;align-items:center;gap:16px}.kop img{width:66px;height:auto}.kop h1{margin:0;font-size:17pt;letter-spacing:.02em;color:#7a2e0e}.kop p{margin:1px 0 0;font-size:10pt;color:#444}' +
+    '.kop{display:flex;align-items:center;gap:16px}.kop img{width:70px;height:auto}.kop h1{margin:0;font-size:20pt;color:#7a2e0e}.kop p{margin:1px 0 0;font-size:11pt;color:#333}' +
     '.garis{border-top:3px solid #7a2e0e;border-bottom:1px solid #7a2e0e;height:5px;margin:8px 0 14px}' +
-    '.judul{text-align:center;margin-bottom:12px}.judul h2{margin:0;font-size:13pt;text-transform:uppercase;letter-spacing:.04em}.judul p{margin:3px 0 0;font-size:11pt;color:#333}' +
-    'table{width:100%;border-collapse:collapse}th,td{border:1px solid #9a9a9a;padding:5px 9px;vertical-align:middle}th{background:#cfe1f3;font-size:10pt;text-align:left}' +
-    '.n{text-align:right;white-space:nowrap}.c{text-align:center}td small{color:#555;font-size:8.5pt}' +
-    'tr.grup td{background:#fdf1d6;font-weight:bold}tr.sub td:first-child{padding-left:26px}tr.akhir td{background:#e3f1df;font-size:11pt}' +
-    'h3{font-size:10.5pt;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.03em}' +
-    '.rekap{margin-top:4px;width:70%}.lamp td,.lamp th{padding:4px 9px;font-size:10pt}.lamp tr.jml td{font-weight:bold;background:#f3f3f3}.lamp thead{display:table-header-group}.lamp tr{page-break-inside:avoid}.kosong{color:#777}' +
+    '.judul{text-align:center;margin-bottom:12px}.judul h2{margin:0;font-size:15pt}.judul p{margin:2px 0 0;font-size:12pt;color:#222}' +
+    'table{width:100%;border-collapse:collapse}th,td{border:1px solid #8c8c8c;padding:4px 9px;vertical-align:middle}th{background:#cfe1f3;font-size:12pt;text-align:left}' +
+    '.n{text-align:right;white-space:nowrap}.c{text-align:center}td small{color:#444;font-size:10pt}' +
+    'tr.grup td{background:#fdf1d6;font-weight:bold}tr.sub td:first-child{padding-left:26px}tr.akhir td{background:#e3f1df;font-size:12.5pt}' +
+    'h3{font-size:13pt;margin:14px 0 6px}' +
+    '.rekap{margin-top:4px;width:70%}.lamp td,.lamp th{padding:3px 9px;font-size:12pt}.lamp tr.jml td{font-weight:bold;background:#f3f3f3}.lamp thead{display:table-header-group}.lamp tr{page-break-inside:avoid}.kosong{color:#777}' +
     '.ttd{margin-top:20px;text-align:right;page-break-inside:avoid}.ttd p{margin:0 0 6px}.ttd2{display:flex;justify-content:space-between;gap:30px;margin-top:6px}' +
-    '.ttd2 div{flex:1;text-align:center}.ttd2 span{display:block;margin-bottom:52px}.ttd2 b{display:block}' +
-    '.kaki{margin-top:14px;font-size:8.5pt;color:#888;text-align:center}' +
-    '.bar{text-align:center;margin:14px}.bar button{background:#3d2b13;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-weight:bold;font-size:14px;cursor:pointer}' +
+    '.ttd2 div{flex:1;text-align:center}.ttd2 span{display:block;margin-bottom:56px}.ttd2 b{display:block}' +
+    '.kaki{margin-top:12px;font-size:9.5pt;color:#777;text-align:center}' +
+    '.bar{text-align:center;margin:14px}.bar button{background:#3d2b13;color:#fff;border:0;border-radius:10px;padding:11px 22px;font:bold 14px Arial,sans-serif;cursor:pointer}' +
     '@media print{body{background:#fff}.hal{margin:0;width:auto;min-height:0;padding:0;box-shadow:none}.hal+.hal{page-break-before:always}.bar{display:none}' +
     'th,tr.grup td,tr.akhir td,.lamp tr.jml td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}' +
-    '</style></head><body><div class="bar"><button onclick="print()">Simpan sebagai PDF / cetak</button></div>' +
+    '</style></head><body><div class="bar"><button onclick="print()">Simpan sebagai PDF / Cetak</button></div>' +
     // HALAMAN 1
     '<div class="hal">' + kop +
       '<div class="judul"><h2>Laporan ' + e(k.judul || 'Sanghadana Masa Kathina') + '</h2><p>' + e(k.nama) + (tahun ? ' · Tahun ' + e(tahun) : '') + '</p>' +
       '<p>Dilaksanakan pada ' + tglPanjang(k.tanggal, true) + '</p></div>' +
       '<table><thead><tr><th>Keterangan</th><th class="n" style="width:160px">Total</th><th class="n" style="width:160px">Pembagian</th></tr></thead><tbody>' + tabel + '</tbody></table>' +
-      '<h3>Rekap penerimaan</h3><table class="rekap"><tbody>' + rekap + '</tbody></table>' + ttd +
-      '<div class="kaki">Dicetak ' + tglPanjang(cetak.getFullYear() + '-' + (cetak.getMonth() + 1) + '-' + cetak.getDate()) + ' · Lampiran: daftar donatur (halaman 2)</div>' +
+      '<h3>Rekap Penerimaan</h3><table class="rekap"><tbody>' + rekap + '</tbody></table>' + ttd +
+      '<div class="kaki">Dicetak ' + tglPanjang(cetak.getFullYear() + '-' + (cetak.getMonth() + 1) + '-' + cetak.getDate()) + ' · Lampiran: Daftar Donatur (Halaman 2)</div>' +
     '</div>' +
     // HALAMAN 2 — LAMPIRAN
     '<div class="hal">' + kop +
-      '<div class="judul"><h2>Lampiran · Daftar donatur</h2><p>' + e(k.judul || 'Sanghadana Masa Kathina') + (tahun ? ' · Tahun ' + e(tahun) : '') + '</p></div>' +
-      lampiran('Daftar donatur Jubah', 'Jubah', 'Jumlah') +
-      lampiran('Daftar donatur Voucher 3in1', 'Voucher 3in1', 'Jumlah') +
-      lampiran('Daftar donatur Cattupacaya', 'Cattupacaya', 'Nominal') +
+      '<div class="judul"><h2>Lampiran · Daftar Donatur</h2><p>' + e(k.judul || 'Sanghadana Masa Kathina') + (tahun ? ' · Tahun ' + e(tahun) : '') + '</p></div>' +
+      lampiran('Daftar Donatur Jubah', 'Jubah', 'Jumlah') +
+      lampiran('Daftar Donatur Voucher 3in1', 'Voucher 3in1', 'Jumlah') +
+      lampiran('Daftar Donatur Cattupacaya', 'Cattupacaya', 'Nominal') +
     '</div>' +
     '<scr' + 'ipt>window.onload=function(){setTimeout(function(){print()},500)}</scr' + 'ipt></body></html>';
 }

@@ -29,10 +29,12 @@ header .wrap{display:flex;align-items:center;gap:12px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none}
 .logo{height:40px;width:auto;display:block}
 footer .logo{height:46px;margin-bottom:8px}
-.btn.adm-btn{margin-left:auto;background:#f1f3f8;border-color:transparent;color:var(--ink2);padding:7px 11px}
+.btn.adm-btn{background:#f1f3f8;border-color:transparent;color:var(--ink2);padding:7px 11px}
+.btn.adm-btn.kanan{margin-left:auto}
+.btn.adm-btn+.adm-btn{margin-left:-4px}
 .btn.adm-btn:hover{background:var(--ink);color:#fff}
 .adm-btn svg{width:15px;height:15px}
-@media(max-width:420px){.adm-btn span{display:none}.logo{height:34px}}
+@media(max-width:420px){.btn.adm-btn{padding:6px 9px;font-size:12.5px;gap:5px}.adm-btn svg{width:13px;height:13px}.logo{height:34px}}
 
 /* hero */
 .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
@@ -247,7 +249,8 @@ footer .it small{display:block;color:#aeb3c5;font-weight:600;font-size:12.5px}
 <header>
   <div class="wrap">
     <a class="brand" href="#produk" aria-label="Cirrus Digital Printing"><img class="logo" src="logo.png" alt="Cirrus Digital Printing"></a>
-    <a class="btn sm adm-btn" href="/admin/" title="Masuk admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Admin</span></a>
+    <a class="btn sm adm-btn kanan" href="/admin/" title="Masuk admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Admin</span></a>
+    <a class="btn sm adm-btn" href="/kathina/" title="Kathina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Kathina</span></a>
   </div>
 </header>
 

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kathina — Cetiya Cagadhamma</title>
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--saf:#ffcb50;--lotus:#ff5f5f;--daun:#66991c;--daun2:#7cb32a;--coklat:#8b3300;--ink:#2b1a10;--ink2:#6b5444;--mute:#9a8576;--line:#eadfce;--bg:#fdf7ec;--bad:#d03050}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background-image:radial-gradient(600px 400px at 85% -10%,rgba(255,203,80,.35),transparent 70%),radial-gradient(500px 360px at -10% 110%,rgba(124,179,42,.18),transparent 70%)}
+button,input{font:inherit;color:inherit}
+.hide{display:none!important}
+
+/* login */
+#login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px}
+.card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px 28px 26px;
+  box-shadow:0 1px 2px rgba(43,26,16,.05),0 18px 50px rgba(139,51,0,.12);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--saf) 0 34%,var(--lotus) 34% 67%,var(--daun) 67%)}
+.logo{display:block;width:170px;max-width:60%;height:auto;margin:4px auto 6px;-webkit-user-drag:none;user-select:none}
+h1{font-family:Cinzel,Georgia,serif;font-size:24px;letter-spacing:.06em;color:var(--coklat);text-align:center;margin:6px 0 2px}
+.sub{text-align:center;color:var(--ink2);font-size:13.5px;margin:0 0 22px;font-weight:600}
+form{display:grid;gap:14px}
+label{display:block}
+label span{display:block;font-weight:700;font-size:12.5px;margin-bottom:6px;color:var(--ink2)}
+.in{width:100%;border:1px solid #e3d6c3;background:#fffdf8;border-radius:12px;padding:12px 14px;outline:none;font-size:15px}
+.in:focus{border-color:var(--saf);box-shadow:0 0 0 3px rgba(255,203,80,.35);background:#fff}
+.pw{position:relative}
+.pw .in{padding-right:72px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#f6eedf;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer}
+.btn{border:0;border-radius:12px;padding:13px 16px;font-weight:800;font-size:15px;cursor:pointer;background:var(--coklat);color:#fff;letter-spacing:.02em;transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.6;cursor:default}
+.err{background:#fde9ee;border:1px solid #f6c3cf;color:var(--bad);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;text-align:center}
+.alert{background:#fff4c2;border:1px solid #f3d65a;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:600;margin-top:14px}
+.back{display:block;text-align:center;margin-top:18px;color:var(--mute);font-size:13px;font-weight:600;text-decoration:none}
+.back:hover{color:var(--coklat)}
+.by{margin-top:22px;display:flex;align-items:center;gap:8px;color:var(--mute);font-size:12px;font-weight:600}
+.by img{height:22px}
+
+/* setelah login (sementara) */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{max-width:1000px;margin:0 auto;padding:0 18px;height:64px;display:flex;align-items:center;gap:12px}
+header img{height:42px}
+header b{font-family:Cinzel,Georgia,serif;color:var(--coklat);letter-spacing:.05em;font-size:16px}
+header .r{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn.sm{padding:8px 13px;font-size:13px;border-radius:10px;background:#f6eedf;color:var(--ink2)}
+.btn.sm:hover{background:var(--coklat);color:#fff;filter:none}
+.soon{max-width:560px;margin:60px auto;padding:0 18px;text-align:center}
+.soon .card{max-width:none;padding:34px 26px}
+.soon h2{font-family:Cinzel,Georgia,serif;color:var(--coklat);margin:10px 0 6px;font-size:22px}
+.soon p{color:var(--ink2);margin:0}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:420px){.card{padding:26px 20px 22px}h1{font-size:21px}header .nm{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section id="login">
+  <div class="card">
+    <img class="logo" src="logo-cetiya.png" alt="Cetiya Cagadhamma" draggable="false">
+    <h1>KATHINA</h1>
+    <p class="sub">Cetiya Cagadhamma · Halaman Panitia</p>
+    <form id="fLogin" autocomplete="on">
+      <label><span>ID</span><input class="in" id="lId" autocomplete="username" required></label>
+      <label><span>Password</span><div class="pw"><input class="in" id="lPw" type="password" autocomplete="current-password" required><button type="button" id="lLihat">Lihat</button></div></label>
+      <div id="lErr" class="err hide"></div>
+      <button class="btn" id="lBtn" type="submit">Masuk</button>
+    </form>
+    <div id="apiBelum"></div>
+  </div>
+  <a class="back" href="../">← Kembali ke Cirrus Digital Printing</a>
+  <div class="by"><img src="../logo.png" alt="">Sistem oleh Cirrus Digital Printing</div>
+</section>
+
+<!-- ============ SETELAH LOGIN (sementara, halaman lengkap menyusul) ============ -->
+<div id="app" class="hide">
+  <header><div class="wrap">
+    <img src="logo-cetiya.png" alt="Cetiya Cagadhamma"><b>KATHINA</b>
+    <div class="r"><span class="nm" style="font-size:13px;color:var(--ink2);font-weight:600" id="nama"></span><button class="btn sm" id="btnKeluar" type="button">Keluar</button></div>
+  </div></header>
+  <div class="soon"><div class="card">
+    <img class="logo" src="logo-cetiya.png" alt="" style="width:120px" draggable="false">
+    <h2>Selamat datang<span id="nama2"></span> 🙏</h2>
+    <p>Login berhasil. Halaman pengelolaan Kathina sedang disiapkan.</p>
+  </div></div>
+</div>
+
+<script>
+/* =================================================================
+   ✏️ PENGATURAN — tempel link /exec dari Apps Script spreadsheet "Kathina"
+   ================================================================= */
+var API_URL = '';   // contoh: 'https://script.google.com/macros/s/AKfy.../exec'
+/* ================================================================= */
+
+var TOKEN_KEY = 'cirrus_kathina_token', NAMA_KEY = 'cirrus_kathina_nama';
+var S = { token: localStorage.getItem(TOKEN_KEY) || '' };
+function $(id) { return document.getElementById(id); }
+function apiSiap() { return /^https:\/\/script\.google\.com\//.test(API_URL); }
+function api(name, args) {
+  if (!apiSiap()) return Promise.reject(new Error('Link API Kathina belum diisi di kode halaman ini'));
+  args = args || {};
+  if (name !== 'login') args.token = S.token;
+  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: name, args: args }) })
+    .then(function (r) { return r.json(); }, function () { throw new Error('Tidak bisa terhubung ke server. Cek internet.'); })
+    .then(function (r) {
+      if (!r.ok) { if (r.error === 'SESI_HABIS') { keluarLokal(); throw new Error('Sesi habis, silakan login lagi'); } throw new Error(r.error || 'Gagal'); }
+      return JSON.parse(r.data);
+    });
+}
+function tampil(login) {
+  $('login').classList.toggle('hide', !login);
+  $('app').classList.toggle('hide', login);
+  if (!login) { var n = localStorage.getItem(NAMA_KEY) || ''; $('nama').textContent = n; $('nama2').textContent = n ? ', ' + n : ''; }
+}
+function keluarLokal() { S.token = ''; localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(NAMA_KEY); tampil(true); }
+function salah(m) { $('lErr').textContent = m; $('lErr').classList.toggle('hide', !m); }
+
+$('lLihat').addEventListener('click', function () {
+  var p = $('lPw'), lihat = p.type === 'password';
+  p.type = lihat ? 'text' : 'password'; this.textContent = lihat ? 'Tutup' : 'Lihat';
+});
+$('fLogin').addEventListener('submit', function (e) {
+  e.preventDefault(); salah('');
+  var b = $('lBtn'); b.disabled = true; b.innerHTML = '<span class="spin"></span>Memeriksa…';
+  api('login', { id: $('lId').value.trim(), password: $('lPw').value })
+    .then(function (r) {
+      S.token = r.token; localStorage.setItem(TOKEN_KEY, r.token); localStorage.setItem(NAMA_KEY, r.nama || '');
+      $('lPw').value = ''; tampil(false);
+    })
+    .catch(function (e) { salah(e.message); })
+    .then(function () { b.disabled = false; b.textContent = 'Masuk'; });
+});
+$('btnKeluar').addEventListener('click', function () { api('logout').catch(function () {}); keluarLokal(); });
+
+if (!apiSiap()) $('apiBelum').innerHTML = '<div class="alert">⚠️ Link API Kathina belum diisi. Buka kode halaman ini, cari <b>API_URL</b>, lalu tempel link /exec dari Apps Script spreadsheet Kathina.</div>';
+
+/* sudah pernah login → cek token masih berlaku */
+if (S.token && apiSiap()) {
+  tampil(false);
+  api('cek').then(function (r) { if (r.nama) { localStorage.setItem(NAMA_KEY, r.nama); tampil(false); } }).catch(function () {});
+} else tampil(true);
+</script>
+</body>
+</html>

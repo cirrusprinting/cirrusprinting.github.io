@@ -140,7 +140,7 @@ b,strong{font-weight:800}
 .unduh img{width:74px;height:74px;flex:none}
 .unduh h4{margin:0 0 2px;font-size:18px}
 .unduh p{margin:0;color:#cfdcff;font-size:13.5px}
-.unduh .btn{margin-left:auto}
+.unduh>.btn{margin-left:auto}
 .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .steps li{counter-increment:s;display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink2)}
 .steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;flex:none;font-size:14px}
@@ -261,6 +261,25 @@ body.kunci{overflow:hidden}
   .lb-n.kiri{left:calc(50% - 110px)}.lb-n.kanan{right:calc(50% - 110px)}
 }
 
+/* jumlah download */
+.jml-dl{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,216,77,.16);border:1px solid rgba(255,216,77,.45);padding:5px 12px;border-radius:99px}
+.jml-dl svg{width:14px;height:14px;color:var(--gold2)}
+.jml-dl b{color:var(--gold2);font-size:15px}
+.dl-kol{margin-left:auto;display:flex;flex-direction:column;align-items:center}
+.dl-kol .jml-dl{margin-top:8px;font-size:12.5px}
+.hero .jml-dl+.ver{margin-top:8px}
+@media(max-width:760px){.dl-kol{margin-left:0;width:100%}.dl-kol .btn{width:100%}}
+/* popup whatsapp */
+.popwa{position:fixed;inset:0;z-index:110;background:rgba(5,10,30,.7);display:flex;align-items:center;justify-content:center;padding:20px;animation:muncul .2s ease}
+.popwa-kotak{position:relative;background:#fff;border-radius:20px;max-width:380px;width:100%;padding:28px 24px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.popwa-kotak img{width:84px;height:84px;margin:0 auto 8px;display:block}
+.popwa-kotak h3{margin:0 0 6px;font-size:20px}
+.popwa-kotak p{margin:0 0 18px;color:var(--ink2);font-size:14.5px}
+.popwa-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:#f1f3f8;color:var(--ink2);display:grid;place-items:center}
+.popwa-x svg{width:16px;height:16px}
+.btn.wa{width:100%;background:#25d366;border-color:#1fb859;color:#fff;font-size:16px;padding:13px 16px;box-shadow:0 8px 20px rgba(37,211,102,.35)}
+.btn.wa:hover{background:#1fb859}
+.btn.wa svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -299,6 +318,7 @@ body.kunci{overflow:hidden}
           <a class="btn gold dl" href="#unduh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Download APK</span></a>
           <a class="btn line" href="#fitur">Lihat Fitur</a>
         </div>
+        <div class="jml-dl hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Sudah Diunduh <b class="jml-n">0</b> Kali</span></div>
         <div class="ver">Versi 1.0 · Android 7.0 ke Atas · ±52 MB</div>
       </div>
       <div class="hp" id="slider" aria-label="Preview Tampilan Aplikasi">
@@ -392,7 +412,7 @@ body.kunci{overflow:hidden}
   <div class="unduh" id="unduh">
     <img src="/STNK-Alert/logo-stnk.png" alt="">
     <div><h4>STNK-Alert.apk</h4><p>Versi 1.0 · Android 7.0 ke Atas · ±52 MB</p></div>
-    <a class="btn gold dl" href="#unduh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Download APK</span></a>
+    <div class="dl-kol"><a class="btn gold dl" href="#unduh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Download APK</span></a><div class="jml-dl hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Sudah Diunduh <b class="jml-n">0</b> Kali</span></div></div>
   </div>
 
   <h3>Langkah Pemasangan</h3>
@@ -477,12 +497,22 @@ body.kunci{overflow:hidden}
   <div class="unduh" style="margin-top:14px">
     <img src="/STNK-Alert/logo-stnk.png" alt="">
     <div><h4>Jangan Biarkan Denda Pajak Datang karena Lupa</h4><p>Unduh STNK Alert, catat kendaraan Anda dalam beberapa menit, dan biarkan alarm yang mengingatkan.</p></div>
-    <a class="btn gold dl" href="#unduh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Download APK</span></a>
+    <div class="dl-kol"><a class="btn gold dl" href="#unduh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Download APK</span></a><div class="jml-dl hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Sudah Diunduh <b class="jml-n">0</b> Kali</span></div></div>
   </div>
 </section>
 
 <div class="lanjut" id="lanjut"></div>
 </main>
+
+<div class="popwa hide" id="popWa" role="dialog" aria-modal="true" aria-labelledby="popWaJudul">
+  <div class="popwa-kotak">
+    <button class="popwa-x" id="popWaX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <img src="/STNK-Alert/logo-stnk.png" alt="">
+    <h3 id="popWaJudul">Download STNK Alert</h3>
+    <p>Untuk saat ini, file STNK Alert dibagikan melalui WhatsApp. Hubungi kami dan file akan segera dikirimkan.</p>
+    <a class="btn wa" id="popWaBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01zm-7.01 15.24h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>Hubungi WhatsApp</a>
+  </div>
+</div>
 
 <div class="zoom hide" id="lb" role="dialog" aria-modal="true" aria-label="Preview Tampilan Aplikasi">
   <button class="lb-x" id="lbX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -511,7 +541,19 @@ body.kunci{overflow:hidden}
    atau link Google Drive / GitHub Releases.
    Kalau dikosongkan, tombol tampil "Segera Tersedia".
    ========================================================= */
-var LINK_DOWNLOAD = 'https://github.com/cirrusprinting/cirrusprinting.github.io/releases/download/stnk-v1.0/STNK-Alert-1.0.0.apk';
+var LINK_DOWNLOAD = 'https://github.com/cirrusprinting/cirrusprinting.github.io/releases/latest/download/STNK-Alert.apk';
+
+/* KUNCI DOWNLOAD
+   true  = tombol Download memunculkan popup "Hubungi WhatsApp" (APK tidak langsung terunduh)
+   false = tombol Download langsung mengunduh APK dari LINK_DOWNLOAD */
+var KUNCI_DOWNLOAD = true;
+var NOMOR_WA = '62881080007701';
+var PESAN_WA = 'Halo saya mau download STNK Alert..';
+
+/* TEKS JUMLAH DOWNLOAD
+   Isi teks di bawah agar yang tampil teks tetap (tidak mengambil angka dari GitHub).
+   Kosongkan ('') untuk menampilkan angka asli dari GitHub Releases. */
+var TEKS_DOWNLOAD_MANUAL = 'Lebih dari 100x Didownload';
 
 var HAL = [
   ['beranda', 'Beranda'],
@@ -545,8 +587,21 @@ function buka() {
   document.title = (h === 'beranda' ? '' : HAL[idx][1] + ' · ') + 'STNK Alert: Aplikasi Pengingat Bayar Pajak Kendaraan';
 }
 
+var IKON_KUNCI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 function pasangDownload() {
+  var pop = document.getElementById('popWa');
+  document.getElementById('popWaBtn').href = 'https://wa.me/' + NOMOR_WA + '?text=' + encodeURIComponent(PESAN_WA);
+  function tutup() { pop.classList.add('hide'); document.body.classList.remove('kunci'); }
+  document.getElementById('popWaX').onclick = tutup;
+  document.getElementById('popWaBtn').addEventListener('click', function () { setTimeout(tutup, 300); });
+  pop.addEventListener('click', function (e) { if (e.target === pop) tutup(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.classList.contains('hide')) tutup(); });
   document.querySelectorAll('.dl').forEach(function (a) {
+    if (KUNCI_DOWNLOAD) {
+      var ik = a.querySelector('svg'); if (ik) ik.outerHTML = IKON_KUNCI;
+      a.addEventListener('click', function (e) { e.preventDefault(); pop.classList.remove('hide'); document.body.classList.add('kunci'); });
+      return;
+    }
     var dalamHalDownload = a.closest('#p-download') || a.closest('#p-faq');
     if (LINK_DOWNLOAD) {
       if (dalamHalDownload) { a.href = LINK_DOWNLOAD; a.setAttribute('download', ''); a.setAttribute('rel', 'noopener'); }
@@ -668,6 +723,29 @@ var JEDA = 4000;
     });
   });
   tampil(); mulai();
+})();
+/* ===== Jumlah download dari GitHub Releases (disimpan 15 menit di browser) ===== */
+(function () {
+  var API = 'https://api.github.com/repos/cirrusprinting/cirrusprinting.github.io/releases?per_page=100';
+  var KUNCI = 'stnk_jml_dl', SIMPAN = 15 * 60 * 1000;
+  function tampilkan(n) {
+    if (!n || n < 1) return;
+    var teks = n.toLocaleString('id-ID');
+    document.querySelectorAll('.jml-dl').forEach(function (d) { d.querySelector('.jml-n').textContent = teks; d.classList.remove('hide'); });
+  }
+  if (TEKS_DOWNLOAD_MANUAL) {
+    document.querySelectorAll('.jml-dl').forEach(function (d) { d.querySelector('span').textContent = TEKS_DOWNLOAD_MANUAL; d.classList.remove('hide'); });
+    return;
+  }
+  try { var c = JSON.parse(localStorage.getItem(KUNCI) || 'null'); if (c) { tampilkan(c.n); if (Date.now() - c.t < SIMPAN) return; } } catch (e) {}
+  fetch(API, { headers: { 'Accept': 'application/vnd.github+json' } }).then(function (r) {
+    if (!r.ok) throw new Error(r.status); return r.json();
+  }).then(function (rilis) {
+    var n = 0;
+    rilis.forEach(function (r) { (r.assets || []).forEach(function (a) { if (/stnk.*\.apk$/i.test(a.name)) n += a.download_count || 0; }); });
+    try { localStorage.setItem(KUNCI, JSON.stringify({ n: n, t: Date.now() })); } catch (e) {}
+    tampilkan(n);
+  }).catch(function () {});
 })();
 window.addEventListener('hashchange', buka);
 buka();

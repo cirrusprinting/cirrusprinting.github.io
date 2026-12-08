@@ -211,6 +211,7 @@ footer small{font-size:12.5px;color:#8a94b6}
 .layar{position:relative;aspect-ratio:9/19.5;border-radius:29px;overflow:hidden;background:#0d1a4d;cursor:zoom-in}
 .layar img,.layar .kosong{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
 .layar .on{opacity:1}
+.layar>*{pointer-events:none}.layar>.on{pointer-events:auto;z-index:1}
 .layar .kosong{display:grid;place-items:center;text-align:center;color:#9fb3ee;font-weight:700;font-size:14px;background:linear-gradient(160deg,#122a7a,#0a1a55);padding:20px}
 .geser{position:absolute;top:45%;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--navy);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .geser svg{width:16px;height:16px}
@@ -219,6 +220,19 @@ footer small{font-size:12.5px;color:#8a94b6}
 .titik button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.4);transition:.3s}
 .titik button.on{width:22px;background:var(--gold2)}
 .petunjuk{position:absolute;left:0;right:0;bottom:-50px;text-align:center;font-size:12px;color:#b9c8f5;font-weight:600}
+
+.vslide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;background:#0a1440;pointer-events:none}
+.vslide.on{opacity:1;pointer-events:auto}
+.vslide video{width:100%;height:100%;object-fit:cover;display:block;background:#0a1440}
+.vslide.main video{object-fit:contain}
+.putar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;border:0;background:none;color:#fff;font-weight:800;font-size:14.5px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.putar .pic{width:64px;height:64px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1d00;display:grid;place-items:center;box-shadow:0 0 0 7px rgba(255,216,77,.28),0 10px 24px rgba(0,0,0,.35);transition:.15s}
+.putar .pic svg{width:28px;height:28px;margin-left:4px}
+.putar:hover .pic{transform:scale(1.07)}
+.putar span:last-child{white-space:nowrap;background:rgba(10,20,64,.75);padding:5px 12px;border-radius:99px}
+.vslide.main .putar{display:none}
+.vslide.gagal .putar .pic{background:#56627f;color:#cfd6ea;box-shadow:none}
+.zoom video{max-width:100%;max-height:100%;border-radius:18px;background:#000}
 
 /* banner aman */
 .aman{grid-column:1/-1;display:flex;gap:16px;align-items:center;margin-top:34px;background:linear-gradient(135deg,#00c46a,#00a35a);color:#fff;border:2px solid #7dffb8;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 4px rgba(0,196,106,.25),0 14px 34px rgba(0,0,0,.3)}
@@ -474,6 +488,7 @@ body.kunci{overflow:hidden}
   <button class="lb-x" id="lbX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <button class="lb-n kiri" id="lbP" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <img id="lbImg" alt="">
+  <video id="lbVid" class="hide" controls playsinline preload="metadata"></video>
   <button class="lb-n kanan" id="lbN" aria-label="Selanjutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="lb-k" id="lbK"></div>
 </div>
@@ -544,40 +559,88 @@ function pasangDownload() {
 
 document.getElementById('thn').textContent = new Date().getFullYear();
 pasangDownload();
-/* ===== Preview UI: fotoui1.png s/d fotoui5.png di folder STNK-Alert ===== */
+/* ===== Preview UI =====
+   Urutan: videoui.mp4 (tidak otomatis main), lalu fotoui1.png s/d fotoui5.png.
+   Semua file ditaruh di folder STNK-Alert. Sampul video opsional: videoui-sampul.png */
+var VIDEO_UI = 'videoui.mp4';
+var SAMPUL_VIDEO = 'videoui-sampul.png';
 var FOTO_UI = ['fotoui1.png', 'fotoui2.png', 'fotoui3.png', 'fotoui4.png', 'fotoui5.png'];
 var JEDA = 4000;
 (function () {
+  var DIR = '/STNK-Alert/';
   var wadah = document.getElementById('slides'), dots = document.getElementById('dots');
-  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbK = document.getElementById('lbK');
-  var el = [], ke = 0, timer = null, lbBuka = false, habisGeser = false;
-  FOTO_UI.forEach(function (f, i) {
-    var img = new Image(); img.src = '/STNK-Alert/' + f; img.alt = 'Preview Tampilan STNK Alert ' + (i + 1);
-    img.onerror = function () { var d = document.createElement('div'); d.className = 'kosong' + (img.classList.contains('on') ? ' on' : ''); d.textContent = 'Preview Tampilan ' + (i + 1); d.dataset.kosong = '1'; wadah.replaceChild(d, img); el[i] = d; };
-    wadah.appendChild(img); el.push(img);
-    var b = document.createElement('button'); b.setAttribute('aria-label', 'Foto ' + (i + 1));
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbVid = document.getElementById('lbVid'), lbK = document.getElementById('lbK');
+  var el = [], ke = 0, timer = null, lbBuka = false, habisGeser = false, videoMain = false, vid = null;
+
+  function titik(i) {
+    var b = document.createElement('button'); b.setAttribute('aria-label', 'Slide ' + (i + 1));
     b.onclick = function () { ke = i; tampil(); mulai(); }; dots.appendChild(b);
+  }
+
+  /* slide video */
+  if (VIDEO_UI) {
+    var box = document.createElement('div'); box.className = 'vslide'; box.dataset.video = '1';
+    vid = document.createElement('video');
+    vid.src = DIR + VIDEO_UI + '#t=0.1'; vid.preload = 'metadata'; vid.playsInline = true; vid.setAttribute('playsinline', '');
+    var sampul = new Image(); sampul.onload = function () { vid.poster = sampul.src; }; sampul.src = DIR + SAMPUL_VIDEO;
+    var tbl = document.createElement('button'); tbl.className = 'putar'; tbl.type = 'button';
+    tbl.innerHTML = '<span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span>Putar Video</span>';
+    tbl.onclick = function (e) { e.stopPropagation(); putar(); };
+    vid.onerror = function () { box.classList.add('gagal'); tbl.querySelector('span:last-child').textContent = 'Video Belum Tersedia'; tbl.disabled = true; };
+    vid.onended = function () { berhenti(); geser(1); mulai(); };
+    vid.onpause = function () { if (videoMain && !vid.ended) { videoMain = false; box.classList.remove('main'); mulai(); } };
+    box.appendChild(vid); box.appendChild(tbl);
+    wadah.appendChild(box); el.push(box); titik(0);
+  }
+  function putar() {
+    videoMain = true; clearInterval(timer);
+    vid.controls = true; box.classList.add('main');
+    var p = vid.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function berhenti() {
+    if (!vid) return;
+    videoMain = false; if (!vid.paused) vid.pause();
+    vid.controls = false; box.classList.remove('main');
+  }
+
+  /* slide foto */
+  FOTO_UI.forEach(function (f) {
+    var i = el.length, img = new Image(); img.src = DIR + f; img.alt = 'Preview Tampilan STNK Alert ' + (i + 1);
+    img.onerror = function () { var d = document.createElement('div'); d.className = 'kosong' + (img.classList.contains('on') ? ' on' : ''); d.textContent = 'Preview Tampilan ' + f.replace(/\D/g, ''); d.dataset.kosong = '1'; wadah.replaceChild(d, img); el[i] = d; };
+    wadah.appendChild(img); el.push(img); titik(i);
   });
+
   function tampil() {
+    if (vid && !el[ke].dataset.video) berhenti();
     el.forEach(function (x, i) { x.classList.toggle('on', i === ke); });
     [].forEach.call(dots.children, function (b, i) { b.classList.toggle('on', i === ke); });
     if (lbBuka) isiLb();
   }
   function geser(n) { ke = (ke + n + el.length) % el.length; tampil(); }
-  function mulai() { clearInterval(timer); if (!lbBuka) timer = setInterval(function () { geser(1); }, JEDA); }
+  function mulai() { clearInterval(timer); if (!lbBuka && !videoMain) timer = setInterval(function () { geser(1); }, JEDA); }
+
   function isiLb() {
-    if (el[ke].dataset.kosong) { lbImg.removeAttribute('src'); lbImg.alt = 'Foto belum diunggah'; }
-    else lbImg.src = el[ke].src;
+    var s = el[ke];
+    lbVid.pause();
+    if (s.dataset.video) {
+      lbImg.classList.add('hide'); lbVid.classList.remove('hide');
+      if (lbVid.dataset.src !== vid.src) { lbVid.src = vid.src; lbVid.dataset.src = vid.src; }
+      if (vid.poster) lbVid.poster = vid.poster;
+    } else {
+      lbVid.classList.add('hide'); lbImg.classList.remove('hide');
+      if (s.dataset.kosong) { lbImg.removeAttribute('src'); lbImg.alt = 'Foto belum diunggah'; } else lbImg.src = s.src;
+    }
     lbK.textContent = (ke + 1) + ' / ' + el.length;
   }
   function bukaLb() {
+    if (el[ke].dataset.video) return;               // slide video: pakai tombol Putar Video
     lbBuka = true; clearInterval(timer); isiLb();
     lb.classList.remove('hide'); document.body.classList.add('kunci');
-    history.pushState({ lb: 1 }, '', location.href);   // tombol Back HP menutup foto
+    history.pushState({ lb: 1 }, '', location.href); // tombol Back HP menutup foto
   }
   function tutupLb(dariBack) {
     if (!lbBuka) return;
-    lbBuka = false; lb.classList.add('hide'); document.body.classList.remove('kunci');
+    lbBuka = false; lbVid.pause(); lb.classList.add('hide'); document.body.classList.remove('kunci');
     if (!dariBack && history.state && history.state.lb) history.back();
     mulai();
   }
@@ -595,10 +658,10 @@ var JEDA = 4000;
     else if (e.key === 'ArrowLeft') geser(-1);
     else if (e.key === 'ArrowRight') geser(1);
   });
-  // geser dengan jari di HP
+  // geser dengan jari di HP (tidak aktif saat video sedang diputar)
   var x0 = null;
   [wadah, lb].forEach(function (t) {
-    t.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    t.addEventListener('touchstart', function (e) { x0 = (videoMain && t === wadah) ? null : e.touches[0].clientX; }, { passive: true });
     t.addEventListener('touchend', function (e) {
       if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
       if (Math.abs(dx) > 40) { habisGeser = t === wadah; setTimeout(function () { habisGeser = false; }, 400); geser(dx < 0 ? 1 : -1); if (!lbBuka) mulai(); }

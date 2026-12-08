@@ -144,6 +144,26 @@ tr.dirty td{background:var(--ungubg)!important}
 .grand span{font-weight:600}
 .grand b{font-size:22px}
 
+/* porsi voucher */
+.porsi{padding:0;margin-bottom:18px;overflow:hidden}
+.porsi summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
+.porsi summary::-webkit-details-marker{display:none}
+.porsi summary::before{content:"";width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--gelap);transition:transform .15s}
+.porsi:not([open]) summary::before{transform:rotate(-90deg)}
+.porsi summary span{margin-left:auto;font-size:13px;font-weight:600;color:var(--mute)}
+.porsi .isi{padding:0 18px 16px}
+.porsi .ket{margin:0 0 12px;font-size:13px;color:var(--mute)}
+.prs{display:grid;grid-template-columns:1fr 170px 56px 70px;gap:10px;align-items:center;padding:6px 0}
+.prs label{font-weight:600}
+.prs .in{text-align:right;font-weight:700;padding:9px 12px}
+.prs .ke{font-weight:700;color:var(--ink2);font-size:13.5px}
+.prs .pc{font-weight:700;color:var(--ungu);text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.prs{grid-template-columns:1fr 130px;}.prs .ke,.prs .pc{grid-column:auto;font-size:12.5px}}
+.porsi .cekp{margin-top:10px;font-size:13.5px;font-weight:700}
+.porsi .cekp.ok{color:var(--ok)}.porsi .cekp.no{color:var(--bad)}
+.porsi .kumpul{margin-top:4px;font-size:13px;color:var(--mute)}
+.porsi .kumpul b{color:var(--ink)}
+
 /* cetak pdf */
 .form{padding:20px;display:grid;gap:14px}
 .form h3{margin:0;font-size:16px;font-weight:700}
@@ -251,6 +271,17 @@ tr.dirty td{background:var(--ungubg)!important}
         <div><h3>Jumlah Bhikkhu Hadir</h3><p>Ubah sesuai jumlah Bhikkhu yang hadir tahun ini (1 sampai 15)</p><div class="stat muted" id="bStat"></div></div>
         <div class="step"><button type="button" data-d="-1" aria-label="Kurangi">&minus;</button><input id="bJml" inputmode="numeric" maxlength="2" aria-label="Jumlah Bhikkhu"><button type="button" data-d="1" aria-label="Tambah">+</button></div>
       </div>
+      <details class="card porsi" id="porsiBox" open>
+        <summary>Porsi Voucher 3in1 per Lembar<span id="porsiStat"></span></summary>
+        <div class="isi">
+          <p class="ket" id="porsiKet">Satu Lembar Voucher 3in1 Berisi Tiga Voucher, Masing-Masing 100% untuk Satu Penerima.</p>
+          <div class="prs"><label for="pKes">Voucher Kesehatan</label><input class="in rp-in" id="pKes" inputmode="numeric" placeholder="0"><span class="pc">100%</span><span class="ke">STI</span></div>
+          <div class="prs"><label for="pKeb">Voucher Kebersihan</label><input class="in rp-in" id="pKeb" inputmode="numeric" placeholder="0"><span class="pc">100%</span><span class="ke">Cetiya</span></div>
+          <div class="prs"><label for="pPen">Voucher Penerangan</label><input class="in rp-in" id="pPen" inputmode="numeric" placeholder="0"><span class="pc">100%</span><span class="ke">Cetiya</span></div>
+          <div class="cekp" id="porsiCek"></div>
+          <div class="kumpul" id="porsiKumpul"></div>
+        </div>
+      </details>
       <h2 class="sec" style="margin-top:0">Rincian Pembagian <small>· Nominal dalam Rupiah</small></h2>
       <div class="card tbl"><div class="tbl-wrap"><table class="bagi rekap">
         <thead><tr><th>Sumber</th><th class="c">Qty</th><th class="n">Total</th><th class="n">STI</th><th class="n">Cetiya</th><th class="n">Bhikkhu</th></tr></thead>
@@ -577,7 +608,7 @@ function renderBagi() {
   if (document.activeElement !== $('bJml')) $('bJml').value = b.bhante || '';
   var baris = [
     { n: 'Jubah', w: 'var(--jubah)', ket: ketPersen(b.jubah, ['STI', 'Cetiya']), qty: q.jubah, sat: 'Paket', tot: b.total.jubah, v: [b.jubah[0].nilai, b.jubah[1].nilai, 0] },
-    { n: 'Voucher 3in1', w: 'var(--voucher)', ket: ketPersen(b.voucher, ['STI', 'Cetiya']), qty: q.voucher, sat: 'Paket', tot: b.total.voucher, v: [b.voucher[0].nilai, b.voucher[1].nilai, 0] },
+    { n: 'Voucher 3in1', w: 'var(--voucher)', ket: b.porsi ? ketPorsi(b.porsi) : ketPersen(b.voucher, ['STI', 'Cetiya']), qty: q.voucher, sat: 'Paket', tot: b.total.voucher, v: [b.voucher[0].nilai, b.voucher[1].nilai, 0] },
     { n: 'Cattupacaya', w: 'var(--catt)', ket: ketPersen(b.catt, ['STI', 'Cetiya', 'Bhikkhu']), qty: q.catt, sat: 'Donatur', tot: b.total.catt, v: [b.catt[0].nilai, b.catt[1].nilai, b.catt[2].nilai] }
   ];
   var jml = [0, 0, 0, 0];
@@ -595,7 +626,46 @@ function renderBagi() {
   for (var i = 1; i <= n; i++) g += '<div><span>Bhikkhu ' + i + '</span><b>' + rp(b.perBhante) + '</b></div>';
   $('perGrid').innerHTML = g || '<div><span>Isi Jumlah Bhikkhu Hadir di atas</span><b></b></div>';
   $('bGrand').textContent = rp(b.total.grand);
+  renderPorsi();
 }
+
+/* ---------- porsi Voucher 3in1 per lembar ---------- */
+var PORSI = [['pKes', 'kesehatan', 'pKesehatan'], ['pKeb', 'kebersihan', 'pKebersihan'], ['pPen', 'penerangan', 'pPenerangan']];
+var tPorsi = null;
+function angka(v) { return Number(String(v == null ? '' : v).replace(/\D/g, '')) || 0; }
+function ketPorsi() { return 'Kesehatan 100% STI · Kebersihan 100% Cetiya · Penerangan 100% Cetiya'; }
+function hargaVoucher() { return S.bagi && S.bagi.harga ? Number(S.bagi.harga['Voucher 3in1']) || 0 : 0; }
+/** harga Voucher 3in1 = jumlah ketiga voucher, plus jumlah terkumpul (dari isian di layar) */
+function hitungPorsi() {
+  var v = PORSI.map(function (x) { return angka($(x[0]).value); }), tot = v[0] + v[1] + v[2];
+  var q = S.bagi && S.bagi.qty ? S.bagi.qty.voucher || 0 : 0;
+  var c = $('porsiCek'); c.className = 'cekp ok';
+  c.textContent = 'Harga Voucher 3in1 per Lembar: ' + rp(tot) + ' (Otomatis dari Jumlah Ketiga Voucher)';
+  $('porsiKumpul').innerHTML = 'Terkumpul dari ' + q + ' Lembar: Kesehatan <b>' + rp(q * v[0]) + '</b> untuk STI · Kebersihan <b>' + rp(q * v[1]) + '</b> dan Penerangan <b>' + rp(q * v[2]) + '</b> untuk Cetiya';
+}
+function renderPorsi() {
+  var p = S.bagi && S.bagi.porsi, aktif = !!p;
+  PORSI.forEach(function (x) {
+    var el = $(x[0]); el.disabled = !aktif;
+    if (aktif && document.activeElement !== el && !tPorsi) el.value = p[x[1]] ? Math.round(p[x[1]]).toLocaleString('id-ID') : '0';
+  });
+  if (!aktif) { $('porsiStat').textContent = 'Jalankan perbaruiSheetKathina di Apps Script'; $('porsiCek').textContent = ''; $('porsiKumpul').textContent = ''; return; }
+  hitungPorsi();
+}
+PORSI.forEach(function (x) {
+  $(x[0]).addEventListener('input', function () {
+    this.value = angka(this.value) ? angka(this.value).toLocaleString('id-ID') : '';
+    hitungPorsi();
+    clearTimeout(tPorsi);
+    $('porsiStat').innerHTML = 'Menyimpan…';
+    tPorsi = setTimeout(function () {
+      var data = {}; PORSI.forEach(function (y) { data[y[1]] = angka($(y[0]).value); });
+      api('porsi', data)
+        .then(function (d) { tPorsi = null; S.bagi = d; renderBagi(); $('porsiStat').innerHTML = '<span style="color:var(--ok)">Tersimpan di Sheet</span>'; })
+        .catch(function (e) { tPorsi = null; $('porsiStat').innerHTML = '<span style="color:var(--bad)">' + esc(e.message) + '</span>'; });
+    }, 900);
+  });
+});
 
 /* ---------- CETAK PDF ---------- */
 var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -693,7 +763,10 @@ function laporanHtml(k) {
   };
   var tabel =
     baris('Dana Jubah (' + (q.jubah || 0) + ' Paket)', rp(b.total.jubah), null, 'grup') + bagian(b.jubah, ['STI', 'Cetiya']) +
-    baris('Dana Voucher 3in1 (' + (q.voucher || 0) + ' Paket)', rp(b.total.voucher), null, 'grup') + bagian(b.voucher, ['STI', 'Cetiya']) +
+    baris('Dana Voucher 3in1 (' + (q.voucher || 0) + ' Paket)', rp(b.total.voucher), null, 'grup') +
+      (b.porsi ? [['kesehatan', 'Kesehatan', 'STI'], ['kebersihan', 'Kebersihan', 'Cetiya'], ['penerangan', 'Penerangan', 'Cetiya']].map(function (x) {
+        return baris('Voucher ' + x[1] + ' 100% ' + x[2] + ' <small>(' + (q.voucher || 0) + ' × ' + rp(b.porsi[x[0]]) + ')</small>', null, rp((q.voucher || 0) * b.porsi[x[0]]), 'sub');
+      }).join('') : bagian(b.voucher, ['STI', 'Cetiya'])) +
     baris('Cattupacaya' + (b.cattLangsung ? ' <small>(Termasuk Dana Langsung Hari-H ' + rp(b.cattLangsung) + ')</small>' : ''), rp(b.total.catt), null, 'grup') +
     bagian(b.catt.slice(0, 2), ['STI', 'Cetiya']) +
     baris(persen(b.catt[2].persen) + ' untuk ' + (n || '…') + ' Bhikkhu Hadir' + (n ? ' <small>(' + rp(b.perBhante) + ' per Bhikkhu)</small>' : ''), null, rp(b.catt[2].nilai), 'sub') +

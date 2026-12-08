@@ -34,7 +34,7 @@ footer .logo{height:46px;margin-bottom:8px}
 .btn.adm-btn+.adm-btn{margin-left:-4px}
 .btn.adm-btn:hover{background:var(--ink);color:#fff}
 .adm-btn svg{width:15px;height:15px}
-@media(max-width:420px){.btn.adm-btn{padding:6px 9px;font-size:12.5px;gap:5px}.adm-btn svg{width:13px;height:13px}.logo{height:34px}}
+@media(max-width:420px){.btn.adm-btn{padding:6px 8px;font-size:12px;gap:4px;white-space:nowrap}.adm-btn svg{width:13px;height:13px}.logo{height:34px}}
 
 /* hero */
 .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
@@ -242,6 +242,9 @@ footer .it small{display:block;color:#aeb3c5;font-weight:600;font-size:12.5px}
 @media(max-width:560px){.float-sos{right:12px;bottom:12px}.float-sos a{width:50px;height:50px}.float-sos svg{width:27px;height:27px}}
 @media(prefers-reduced-motion:reduce){.float-sos .f-wa::before{animation:none}}
 
+/* tombol header di layar kecil (3 tombol) */
+@media(max-width:480px){header .wrap{gap:6px;padding:0 12px}header .btn.sm.adm-btn{padding:6px 8px;font-size:12px;gap:4px}header .btn.adm-btn+.adm-btn{margin-left:0}header .adm-btn svg{width:12px;height:12px}header .logo{height:30px}.brand{min-width:0;flex-shrink:1}}
+@media(max-width:370px){header .btn.sm.adm-btn{padding:5px 6px;font-size:11px;gap:3px}header .adm-btn svg{width:11px;height:11px}header .logo{height:26px}}
 </style>
 </head>
 <body>
@@ -251,6 +254,7 @@ footer .it small{display:block;color:#aeb3c5;font-weight:600;font-size:12.5px}
     <a class="brand" href="#produk" aria-label="Cirrus Digital Printing"><img class="logo" src="logo.png" alt="Cirrus Digital Printing"></a>
     <a class="btn sm adm-btn kanan" href="/admin/" title="Masuk admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Admin</span></a>
     <a class="btn sm adm-btn" href="/kathina/" title="Kathina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Kathina</span></a>
+    <a class="btn sm adm-btn" href="/STNK-Alert/" title="STNK Alert"><span>STNK Alert</span></a>
   </div>
 </header>
 

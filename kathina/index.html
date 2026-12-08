@@ -65,6 +65,9 @@ textarea.in{resize:vertical;min-height:70px;font-size:15px}
 .btn.line{background:#fff;color:var(--ink2);border:1.5px solid var(--edge);padding:8px 13px;font-size:13px;border-radius:9px;font-weight:700}
 .btn.line:hover{border-color:var(--gelap);color:var(--gelap);background:#fff}
 .btn.block{width:100%}
+a.btn{text-decoration:none;white-space:nowrap}
+.btn.line.sa{background:var(--gelap);border-color:var(--gelap);color:#fff}
+.btn.line.sa:hover{background:var(--gelap2);border-color:var(--gelap2);color:#fff}
 .err{background:var(--badbg);border:1px solid var(--badline);color:var(--bad);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:700;text-align:center}
 .alert{background:#fff5d6;border:1px solid #eed58a;border-radius:10px;padding:12px 14px;font-size:13px;font-weight:600;margin-top:14px;color:#6d5410}
 
@@ -171,6 +174,7 @@ button.cek:disabled{opacity:.6;cursor:default}
 .toast.ok{background:var(--ok)}
 .toast.err{background:var(--bad)}
 @media(max-width:440px){#login .card{padding:26px 20px 22px}header .who{display:none}header .ttl small{display:none}}
+@media(max-width:560px){header .wrap{gap:6px}header .btn.line{padding:6px 8px;font-size:12px}header img{height:34px}}
 </style>
 </head>
 <body>
@@ -202,6 +206,7 @@ button.cek:disabled{opacity:.6;cursor:default}
     <div class="ttl">Kathina<small>Cetiya Cagadhamma</small></div>
     <div class="r">
       <span class="who" id="nama"></span>
+      <a class="btn line sa" id="btnSuper" href="../admin/kathina/" title="Buka Super Admin Kathina dalam Mode Lihat (tanpa login ulang)">Super Admin</a>
       <button class="btn line" id="btnReload" type="button">Muat Ulang</button>
       <button class="btn line" id="btnKeluar" type="button">Keluar</button>
     </div>
@@ -326,6 +331,22 @@ $('fLogin').addEventListener('submit', function (e) {
     .then(function (r) { S.token = r.token; localStorage.setItem(TOKEN_KEY, r.token); localStorage.setItem(NAMA_KEY, r.nama || ''); $('lPw').value = ''; tampil(false); muat(); })
     .catch(function (e) { salah(e.message); })
     .then(function () { b.disabled = false; b.textContent = 'Masuk'; });
+});
+/* Super Admin dari halaman ini = MODE LIHAT (tanpa login ulang, tidak bisa mengubah data).
+   Server membuat sesi khusus "lihat saja"; semua perintah ubah/hapus ditolak untuk sesi ini. */
+$('btnSuper').addEventListener('click', function (e) {
+  e.preventDefault();
+  var a = this, teks = a.textContent;
+  a.textContent = 'Membuka…';
+  api('viewer')
+    .then(function (r) {
+      try {
+        localStorage.setItem('cirrus_kathina_admin_token', r.token);
+        localStorage.setItem('cirrus_kathina_admin_nama', r.nama || '');
+      } catch (er) {}
+      location.href = a.href;
+    })
+    .catch(function (er) { a.textContent = teks; toast(er.message, 'err'); });
 });
 $('btnKeluar').addEventListener('click', function () { api('logout').catch(function () {}); keluarLokal(); });
 $('btnReload').addEventListener('click', function () { muat().then(function () { if (S.data) toast('Data Diperbarui', 'ok'); }); });

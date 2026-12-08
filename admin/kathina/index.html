@@ -144,6 +144,14 @@ tr.dirty td{background:var(--ungubg)!important}
 .grand span{font-weight:600}
 .grand b{font-size:22px}
 
+/* mode lihat (dibuka dari halaman panitia) */
+.lihat-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#eef3ff;border:1px solid #c9d6f5;color:#27407a;border-radius:12px;padding:11px 16px;margin-bottom:14px;font-size:14px}
+.lihat-info b{font-weight:700}
+.lihat-info button{margin-left:auto;border:1.5px solid #9fb3e3;background:#fff;color:#27407a;border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.badge.lihat{background:#3b5bab}
+body.lihat .step button{opacity:.35;pointer-events:none}
+body.lihat #btnSimpanKop{display:none}
+
 /* porsi voucher */
 .porsi{padding:0;margin-bottom:18px;overflow:hidden}
 .porsi summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
@@ -226,7 +234,7 @@ tr.dirty td{background:var(--ungubg)!important}
   <header><div class="wrap">
     <a href="../" class="btn line" id="btnMenu">Menu</a>
     <img src="../../kathina/logo-cetiya.png" alt="">
-    <div class="ttl">Kathina<small>Cetiya Cagadhamma</small></div><span class="badge">Super Admin</span>
+    <div class="ttl">Kathina<small>Cetiya Cagadhamma</small></div><span class="badge" id="badge">Super Admin</span>
     <div class="r">
       <span class="who muted" style="font-size:13px;font-weight:600" id="nama"></span>
       <button class="btn line" id="btnReload" type="button">Muat Ulang</button>
@@ -235,6 +243,7 @@ tr.dirty td{background:var(--ungubg)!important}
   </div></header>
 
   <main class="wrap">
+    <div class="lihat-info hide" id="lihatInfo"><span><b>Mode Lihat</b> — Dibuka dari Halaman Panitia, Data Hanya Bisa Dilihat dan Tidak Bisa Diubah.</span><button type="button" id="btnEditor">Login sebagai Editor</button></div>
     <nav class="tabs" id="tabs"><button data-t="rekap" class="on">Rekap &amp; Penjualan</button><button data-t="bagi">Pembagian</button><button data-t="cetak">Cetak PDF</button></nav>
 
     <!-- REKAP & PENJUALAN -->
@@ -338,7 +347,7 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyfG3e_qNfHMODoI8hS1AneIX
 /* ================================================================= */
 var PER_HAL = 15;
 var TOKEN_KEY = 'cirrus_kathina_admin_token', NAMA_KEY = 'cirrus_kathina_admin_nama';
-var S = { token: localStorage.getItem(TOKEN_KEY) || '', rekap: null, bagi: null, hal: 1, filter: '', cari: '', tab: 'rekap', edit: {}, ubah: {} };
+var S = { viewer: false, token: localStorage.getItem(TOKEN_KEY) || '', rekap: null, bagi: null, hal: 1, filter: '', cari: '', tab: 'rekap', edit: {}, ubah: {} };
 var WARNA = { 'Jubah': 'var(--jubah)', 'Voucher 3in1': 'var(--voucher)', 'Cattupacaya': 'var(--catt)' };
 var SATUAN = { 'Jubah': 'Paket', 'Voucher 3in1': 'Paket', 'Cattupacaya': 'Donatur' };
 var PILIHAN = {
@@ -414,7 +423,7 @@ $('fLogin').addEventListener('submit', function (e) {
   e.preventDefault(); salah('');
   var b = $('lBtn'); b.disabled = true; b.innerHTML = '<span class="spin"></span>Memeriksa';
   api('login', { id: $('lId').value.trim(), password: $('lPw').value })
-    .then(function (r) { S.token = r.token; localStorage.setItem(TOKEN_KEY, r.token); localStorage.setItem(NAMA_KEY, r.nama || ''); $('lPw').value = ''; tampil(false); muat(); })
+    .then(function (r) { S.token = r.token; localStorage.setItem(TOKEN_KEY, r.token); localStorage.setItem(NAMA_KEY, r.nama || ''); $('lPw').value = ''; S.viewer = false; terapkanMode(); tampil(false); muat(); })
     .catch(function (e) { salah(e.message); })
     .then(function () { b.disabled = false; b.textContent = 'Masuk'; });
 });
@@ -471,6 +480,7 @@ function nilai(idx, f) { var u = S.ubah[idx]; return u && f in u ? u[f] : S.reka
 /** sel yang bisa diubah: dropdown kalau baris sedang diedit atau isiannya masih kosong */
 function sel(idx, f, tampilan) {
   var r = S.rekap.baris[idx], v = nilai(idx, f), asli = r[f];
+  if (S.viewer) return asli ? tampilan(asli) : STRIP;
   if (!S.edit[idx] && asli) return tampilan(v);
   var list = f === 'metode' ? PILIHAN.metode[r.jenis === 'Cattupacaya' ? 'catt' : 'paket'] : PILIHAN[f];
   var berubah = S.ubah[idx] && f in S.ubah[idx];
@@ -496,9 +506,9 @@ function renderJual() {
       '<td class="c">' + (r.beli ? esc(r.beli) : STRIP) + '</td><td class="c">' + (catt ? sel(idx, 'masuk', pill) : STRIP) + '</td>' +
       '<td>' + sel(idx, 'hadir', teks) + '</td><td class="cat">' + (r.catatan ? esc(r.catatan) : STRIP) + '</td>' +
       '<td class="c">' + sel(idx, 'operator', op) + '</td>' +
-      '<td><div class="aksi">' + (dirty ? '<button class="simpan1" type="button" data-s="' + idx + '">Simpan</button>' : '') +
+      (S.viewer ? '<td></td>' : '<td><div class="aksi">' + (dirty ? '<button class="simpan1" type="button" data-s="' + idx + '">Simpan</button>' : '') +
         '<button class="ubah" type="button" data-e="' + idx + '">' + (edit || dirty ? 'Batal' : 'Ubah') + '</button>' +
-        '<button class="hapus" type="button" data-h="' + idx + '">Hapus</button></div></td></tr>';
+        '<button class="hapus" type="button" data-h="' + idx + '">Hapus</button></div></td>') + '</tr>';
   }).join('') : '<tr><td colspan="15" class="kosong">' + (S.rekap.baris.length ? 'Tidak ada data yang cocok.' : 'Belum ada data penjualan.') + '</td></tr>';
   $('halInfo').textContent = n ? 'Menampilkan ' + (awal + 1) + '–' + (awal + isi.length) + ' dari ' + n + ' · halaman ' + S.hal + ' dari ' + maxHal : '';
   var nav = '<button type="button" data-h="' + (S.hal - 1) + '"' + (S.hal <= 1 ? ' disabled' : '') + '>Sebelumnya</button>';
@@ -646,7 +656,7 @@ function hitungPorsi() {
 function renderPorsi() {
   var p = S.bagi && S.bagi.porsi, aktif = !!p;
   PORSI.forEach(function (x) {
-    var el = $(x[0]); el.disabled = !aktif;
+    var el = $(x[0]); el.disabled = !aktif || S.viewer;
     if (aktif && document.activeElement !== el && !tPorsi) el.value = p[x[1]] ? Math.round(p[x[1]]).toLocaleString('id-ID') : '0';
   });
   if (!aktif) { $('porsiStat').textContent = 'Jalankan perbaruiSheetKathina di Apps Script'; $('porsiCek').textContent = ''; $('porsiKumpul').textContent = ''; return; }
@@ -718,7 +728,7 @@ $('btnCetak').addEventListener('click', function () {
   var btn = this; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Menyiapkan PDF';
   // buka jendela dulu (supaya tidak diblokir browser), isi setelah data terbaru diambil
   var w = window.open('', '_blank');
-  Promise.all([simpanKop(true).catch(function () {}), logoData(), api('rekap').then(function (d) { S.rekap = d; }), api('pembagian').then(function (d) { S.bagi = d; })])
+  Promise.all([S.viewer ? null : simpanKop(true).catch(function () {}), logoData(), api('rekap').then(function (d) { S.rekap = d; }), api('pembagian').then(function (d) { S.bagi = d; })])
     .then(function () {
       ringkasCetak();
       var html = laporanHtml(k);
@@ -827,10 +837,24 @@ function laporanHtml(k) {
     '<scr' + 'ipt>window.onload=function(){setTimeout(function(){print()},500)}</scr' + 'ipt></body></html>';
 }
 
+/* ---------- mode lihat / editor ---------- */
+function terapkanMode() {
+  var v = S.viewer;
+  document.body.classList.toggle('lihat', v);
+  $('lihatInfo').classList.toggle('hide', !v);
+  $('badge').textContent = v ? 'Mode Lihat' : 'Super Admin';
+  $('badge').classList.toggle('lihat', v);
+  $('bJml').disabled = v;
+  Array.prototype.forEach.call(document.querySelectorAll('#fKop input'), function (x) { x.disabled = v; });
+  PORSI.forEach(function (x) { $(x[0]).disabled = v || !(S.bagi && S.bagi.porsi); });
+  if (S.rekap) renderJual();
+}
+$('btnEditor').addEventListener('click', function () { api('logout').catch(function () {}); S.viewer = false; terapkanMode(); keluarLokal(); });
+
 /* ---------- mulai ---------- */
 if (S.token && apiSiap()) {
   tampil(false);
-  api('cek').then(function (r) { if (r.nama) { localStorage.setItem(NAMA_KEY, r.nama); $('nama').textContent = r.nama; } muat(); }).catch(function () {});
+  api('cek').then(function (r) { S.viewer = !!r.viewer; terapkanMode(); if (r.nama) { localStorage.setItem(NAMA_KEY, r.nama); $('nama').textContent = r.nama; } muat(); }).catch(function () {});
 } else tampil(true);
 </script>
 </body>

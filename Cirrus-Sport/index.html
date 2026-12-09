@@ -11,7 +11,7 @@
 <meta property="og:image" content="cirrus-sport-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800;1,900&family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{
@@ -192,6 +192,22 @@ tr.best td{background:#FFF9DB}
 .note b{color:var(--ink)}
 footer{padding:24px 0 40px;font-size:12.5px;color:var(--muted);text-align:center}
 
+.modal{position:fixed;inset:0;z-index:2500;background:rgba(13,38,51,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.sheet{background:#fff;border-radius:18px;width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.sh-hd{display:flex;align-items:center;justify-content:space-between}
+.sh-hd h2{margin:0;font-size:22px}
+.sh-hd h2 em{color:var(--pink-ink)}
+.x{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.x svg{width:20px;height:20px}
+.prev{position:relative;align-self:center;height:min(56vh,560px);aspect-ratio:9/16;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:repeating-conic-gradient(#D9E1E4 0 25%,#F3F6F7 0 50%) 0 0/22px 22px}
+.prev img{width:100%;height:100%;display:block}
+.prev img:not([src]){visibility:hidden}
+.busy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:14px;background:rgba(255,255,255,.7)}
+.sh-opt{display:flex;flex-direction:column;gap:6px}
+.sh-opt .seg label{font-size:13px}
+.sh-btns{display:flex;flex-direction:column;gap:8px}
+.sh-btns .btn{width:100%}
+.sh-tip{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:3000;max-width:calc(100% - 32px)}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .loading{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin-top:12px}
@@ -453,6 +469,26 @@ footer{padding:24px 0 40px;font-size:12.5px;color:var(--muted);text-align:center
     </section>
   </div>
 </main>
+</div>
+
+<div class="modal hidden no-print" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTtl">
+  <div class="sheet">
+    <div class="sh-hd"><h2 id="shareTtl">Bagikan <em>Aktivitas</em></h2><button type="button" class="x" id="shareClose" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="prev"><img id="shareImg" alt="Pratinjau gambar aktivitas berlatar transparan untuk Instagram Story"><div class="busy" id="shareBusy"><span class="spin"></span>Menyiapkan gambar …</div></div>
+    <div class="sh-opt">
+      <span class="legend-lbl" id="shTxtLbl">Warna teks</span>
+      <div class="seg" role="radiogroup" aria-labelledby="shTxtLbl">
+        <label><input type="radio" name="shTxt" value="light" checked>Putih · foto gelap</label>
+        <label><input type="radio" name="shTxt" value="dark">Gelap · foto terang</label>
+      </div>
+    </div>
+    <div class="sh-btns">
+      <button type="button" class="btn btn-pri hidden" id="shNative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Bagikan ke Instagram/Lainnya</button>
+      <button type="button" class="btn btn-sec hidden" id="shCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Salin Gambar</button>
+      <button type="button" class="btn btn-ghost" id="shDownload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Unduh PNG</button>
+    </div>
+    <p class="sh-tip"><b>Cara pakai di IG Story:</b> pilih foto latar terlebih dahulu. Di iPhone, ketuk <b>Salin Gambar</b> lalu tempel di Story; gambar akan menjadi stiker yang bisa digeser dan diperbesar. Di Android, gunakan <b>Bagikan</b> atau unduh, lalu tambahkan lewat stiker galeri.</p>
+  </div>
 </div>
 
 <footer class="no-print">© Cirrus Sport · Analisis dilakukan sepenuhnya di perangkat Anda.</footer>
@@ -1120,8 +1156,196 @@ $("#btnPdf").addEventListener("click", () => {
   toast("Pilih “Simpan sebagai PDF” pada jendela cetak.");
   setTimeout(() => window.print(), 300);
 });
-// Tombol Bagikan: dikembangkan berikutnya
-$("#btnShare").addEventListener("click", () => toast("Fitur Bagikan Aktivitas segera hadir."));
+/* =========================================================
+   Bagikan Aktivitas: gambar PNG transparan 1080 × 1920 (IG Story)
+   ========================================================= */
+const SH = { W: 1080, H: 1920, dark: false, blob: null, url: null, logo: null };
+const C = { cyan: "#08D3E8", pink: "#FF0F87", ink: "#0D2633" };
+const F = {
+  title: (s) => `italic 900 ${s}px Montserrat, "Arial Black", sans-serif`,
+  num: (s) => `400 ${s}px "Bebas Neue", Impact, "Arial Narrow", sans-serif`,
+  mono: (s, w = 700) => `${w} ${s}px "Space Mono", "Courier New", monospace`,
+  hand: (s) => `400 ${s}px "Permanent Marker", "Comic Sans MS", cursive`,
+};
+async function shareFontsReady() {
+  if (!document.fonts || !document.fonts.load) return;
+  const all = Promise.all([F.title(80), F.num(80), F.mono(30), F.mono(30, 400), F.hand(40)].map((f) => document.fonts.load(f, "AaBb0123")));
+  await Promise.race([all, new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
+}
+function shareLogo() {
+  if (SH.logo) return Promise.resolve(SH.logo);
+  return new Promise((res) => { const im = new Image(); im.onload = () => { SH.logo = im; res(im); }; im.onerror = () => res(null); im.src = "cirrus-sport-logo.png"; });
+}
+function wrapLines(ctx, text, maxW) {
+  const words = text.split(/\s+/), lines = []; let cur = "";
+  for (const w of words) { const t = cur ? cur + " " + w : w; if (ctx.measureText(t).width <= maxW || !cur) cur = t; else { lines.push(cur); cur = w; } }
+  if (cur) lines.push(cur); return lines;
+}
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+async function buildShareImage() {
+  await shareFontsReady();
+  const logo = await shareLogo();
+  const { W, H } = SH, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  const txt = SH.dark ? C.ink : "#FFFFFF", sub = SH.dark ? "rgba(13,38,51,.78)" : "rgba(255,255,255,.86)";
+  const shadow = (on) => { ctx.shadowColor = on ? (SH.dark ? "rgba(255,255,255,.75)" : "rgba(0,0,0,.45)") : "transparent"; ctx.shadowBlur = on ? 14 : 0; ctx.shadowOffsetY = on && !SH.dark ? 2 : 0; };
+  const L = 70;
+
+  /* ---- 1. Judul, tanggal, suhu (kiri atas) ---- */
+  let y = 170;
+  ctx.font = F.mono(28); const chip = (A.ride ? "BERSEPEDA" : "BERLARI");
+  const cw = ctx.measureText(chip).width + 40;
+  shadow(false); ctx.fillStyle = C.cyan; rr(ctx, L, y - 38, cw, 52, 26); ctx.fill();
+  ctx.fillStyle = C.ink; ctx.textBaseline = "alphabetic"; ctx.fillText(chip, L + 20, y - 3);
+  y += 40;
+  const title = heading().toUpperCase();
+  let size = 124, lines;
+  for (; size >= 64; size -= 4) { ctx.font = F.title(size); lines = wrapLines(ctx, title, W - L * 2 - 20); if (lines.length <= 3) break; }
+  if (lines.length > 3) { lines = lines.slice(0, 3); lines[2] = lines[2].replace(/\s*\S*$/, "") + "…"; }
+  shadow(true); ctx.fillStyle = txt; ctx.font = F.title(size);
+  for (const ln of lines) { y += size * 0.98; ctx.fillText(ln, L - 4, y); }
+  // garis ganda khas Cirrus
+  y += 26; shadow(false);
+  ctx.save(); ctx.transform(1, 0, -0.35, 1, 0, 0); ctx.fillStyle = C.pink;
+  ctx.fillRect(L + y * 0.35, y, 300, 13); ctx.fillRect(L + y * 0.35 - 4, y + 20, 300, 5); ctx.restore();
+  y += 80;
+  const dt = new Date(A.start);
+  const dateTxt = dt.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).toUpperCase();
+  const timeTxt = dt.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+  shadow(true); ctx.fillStyle = sub; ctx.font = F.mono(30);
+  ctx.fillText(`${dateTxt} · ${timeTxt}`, L, y);
+  if (A.tempAvg != null) {
+    y += 52; ctx.font = F.mono(30); ctx.fillStyle = sub;
+    // ikon termometer sederhana
+    ctx.save(); ctx.strokeStyle = sub; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(L + 10, y - 30); ctx.lineTo(L + 10, y - 8); ctx.stroke();
+    ctx.beginPath(); ctx.arc(L + 10, y - 2, 8, 0, Math.PI * 2); ctx.fillStyle = C.pink; ctx.fill(); ctx.restore();
+    ctx.fillStyle = sub; ctx.fillText(`${ni(A.tempAvg)}°C`, L + 32, y);
+  }
+  const topLimit = y + 40;
+
+  /* ---- 2. Garis rute (kanan) ---- */
+  const box = { l: 560, t: Math.max(topLimit, 440), r: W - 70, b: 1020 };
+  const R = A.route;
+  let proj = null;
+  if (R.length > 1) {
+    const lats = R.map((q) => q[0]), lons = R.map((q) => q[1]);
+    const la0 = Math.min(...lats), la1 = Math.max(...lats), lo0 = Math.min(...lons), lo1 = Math.max(...lons);
+    const k = Math.cos((la0 + la1) / 2 * Math.PI / 180);
+    const sx = Math.max((lo1 - lo0) * k, 1e-9), sy = Math.max(la1 - la0, 1e-9);
+    const s = Math.min((box.r - box.l) / sx, (box.b - box.t) / sy);
+    const cx = (box.l + box.r) / 2, cy = (box.t + box.b) / 2;
+    proj = (q) => [cx + (q[1] - (lo0 + lo1) / 2) * k * s, cy - (q[0] - (la0 + la1) / 2) * s];
+    const step = Math.max(1, Math.floor(R.length / 1500));
+    const P = []; for (let i = 0; i < R.length; i += step) P.push(proj(R[i])); P.push(proj(R[R.length - 1]));
+    const path = () => { ctx.beginPath(); P.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); };
+    // garis rute digambar setelah garis penunjuk agar penunjuk berada di bawah rute
+    const drawRoute = () => {
+      ctx.lineJoin = "round"; ctx.lineCap = "round";
+      shadow(true); ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 20; path(); ctx.stroke();
+      shadow(false); ctx.strokeStyle = C.pink; ctx.lineWidth = 10; path(); ctx.stroke();
+      const [sxp, syp] = P[0], [fxp, fyp] = P[P.length - 1];
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(sxp, syp, 18, 0, 7); ctx.fill();
+      ctx.fillStyle = C.cyan; ctx.beginPath(); ctx.arc(sxp, syp, 11, 0, 7); ctx.fill();
+      ctx.fillStyle = "#fff"; rr(ctx, fxp - 17, fyp - 17, 34, 34, 7); ctx.fill();
+      ctx.fillStyle = C.ink; rr(ctx, fxp - 10, fyp - 10, 20, 20, 3); ctx.fill();
+    };
+    if (!(A.maxPt && A.maxPt.lat != null)) drawRoute();
+
+    /* penunjuk kecepatan tertinggi */
+    if (A.maxPt && A.maxPt.lat != null) {
+      const [mx, my] = proj([A.maxPt.lat, A.maxPt.lon]);
+      const label = A.ride ? `${nf(A.maxSpd * 3.6)} KM/JAM` : `${pace(A.maxSpd)} /KM`;
+      ctx.font = F.num(58); const lw = ctx.measureText(label).width + 92, lh = 74;
+      let best = null;
+      for (let d = 140; d <= 640; d += 60) for (let a = 0; a < 16; a++) {
+        const ang = a * Math.PI / 8, dx = Math.cos(ang) * d, dy = Math.sin(ang) * d * 0.8;
+        const bx = dx >= 0 ? mx + dx : mx + dx - lw, by = my + dy - lh / 2;
+        const rc = { l: bx, t: by - 56, r: bx + lw, b: by + lh };
+        let sc = d / 40 + (dx > 0 ? 3 : 0); // utamakan sisi kiri yang kosong
+        for (const p of P) if (p[0] > rc.l - 14 && p[0] < rc.r + 14 && p[1] > rc.t - 14 && p[1] < rc.b + 14) sc += 6;
+        if (rc.l < 40 || rc.r > W - 40 || rc.t < topLimit - 10 || rc.b > 1520) sc += 1000;
+        if (rc.r > 540 && rc.b > 1070) sc += 1000; // area statistik
+        const ex = dx >= 0 ? bx : bx + lw, ey = by + lh / 2;
+        for (let j = 2; j < 14; j++) { const x = mx + (ex - mx) * j / 14, y = my + (ey - my) * j / 14; for (const p of P) if (Math.abs(p[0] - x) < 10 && Math.abs(p[1] - y) < 10) { sc += 5; break; } }
+        if (!best || sc < best.sc) best = { sc, bx, by, ex: dx >= 0 ? bx : bx + lw, ey: by + lh / 2 };
+      }
+      shadow(true); ctx.strokeStyle = SH.dark ? C.ink : "#fff"; ctx.lineWidth = 4; ctx.setLineDash([10, 8]);
+      ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(best.ex, best.ey); ctx.stroke(); ctx.setLineDash([]);
+      drawRoute();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(mx, my, 17, 0, 7); ctx.fill();
+      shadow(false); ctx.fillStyle = "#FFD43B"; ctx.beginPath(); ctx.arc(mx, my, 11, 0, 7); ctx.fill();
+      shadow(true); ctx.fillStyle = C.cyan; rr(ctx, best.bx, best.by, lw, lh, lh / 2); ctx.fill();
+      shadow(false);
+      // ikon petir
+      const ix = best.bx + 30, iy = best.by + lh / 2;
+      ctx.fillStyle = C.ink; ctx.beginPath(); ctx.moveTo(ix + 6, iy - 24); ctx.lineTo(ix - 12, iy + 4); ctx.lineTo(ix + 2, iy + 4); ctx.lineTo(ix - 4, iy + 24); ctx.lineTo(ix + 16, iy - 6); ctx.lineTo(ix + 2, iy - 6); ctx.closePath(); ctx.fill();
+      ctx.font = F.num(58); ctx.fillStyle = C.ink; ctx.fillText(label, best.bx + 62, best.by + lh - 18);
+      ctx.save(); ctx.translate(best.bx + 18, best.by - 14); ctx.rotate(-0.07);
+      shadow(true); ctx.font = F.hand(46); ctx.fillStyle = C.pink; ctx.fillText("tercepat!", 0, 0); ctx.restore();
+    }
+  }
+
+  /* ---- 3. Statistik (kanan, di bawah rute) ---- */
+  const stats = [
+    ["JARAK", nf(A.totalDist / 1000, 2), "KM"],
+    A.ride ? ["KECEPATAN MAKS.", nf(A.maxSpd * 3.6), "KM/JAM"] : ["PACE TERBAIK", pace(A.maxSpd), "/KM"],
+    ["WAKTU", dur(A.moving), ""],
+    ["ELEVASI", A.hasEle ? "+" + ni(A.gain) : "–", A.hasEle ? "M" : ""],
+  ];
+  let sy0 = 1110; const sx0 = 600;
+  shadow(false); ctx.fillStyle = C.cyan; ctx.fillRect(sx0 - 30, sy0 - 20, 8, stats.length * 138 - 30);
+  for (const [lbl, val, unit] of stats) {
+    shadow(true);
+    ctx.font = F.mono(26); ctx.fillStyle = sub; ctx.fillText(lbl, sx0, sy0 + 8);
+    ctx.font = F.num(100); ctx.fillStyle = txt; ctx.fillText(val, sx0, sy0 + 106);
+    if (unit) { const vw = ctx.measureText(val).width; ctx.font = F.num(48); ctx.fillStyle = C.pink; shadow(false); ctx.fillText(unit, sx0 + vw + 12, sy0 + 106); }
+    sy0 += 138;
+  }
+
+  /* ---- 4. Logo Cirrus (kiri bawah, opasitas 60%) ---- */
+  if (logo) {
+    const lw = 430, lh = lw * logo.naturalHeight / logo.naturalWidth;
+    ctx.save(); shadow(false); ctx.globalAlpha = 0.6; ctx.drawImage(logo, 60, H - 150 - lh, lw, lh); ctx.restore();
+  }
+  shadow(false);
+  return cv;
+}
+
+async function openShare() {
+  if (!A) return;
+  const m = $("#shareModal"); m.classList.remove("hidden"); document.body.style.overflow = "hidden";
+  $("#shareImg").removeAttribute("src"); $("#shareBusy").classList.remove("hidden");
+  const cv = await buildShareImage();
+  SH.blob = await new Promise((r) => cv.toBlob(r, "image/png"));
+  if (SH.url) URL.revokeObjectURL(SH.url);
+  SH.url = URL.createObjectURL(SH.blob);
+  $("#shareImg").src = SH.url; $("#shareBusy").classList.add("hidden");
+  const file = shareFile();
+  $("#shNative").classList.toggle("hidden", !(navigator.canShare && navigator.canShare({ files: [file] })));
+  $("#shCopy").classList.toggle("hidden", !(navigator.clipboard && window.ClipboardItem));
+  $("#shareClose").focus();
+}
+function shareName() { return "cirrus-" + (heading().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "aktivitas") + ".png"; }
+function shareFile() { return new File([SH.blob], shareName(), { type: "image/png" }); }
+function closeShare() { $("#shareModal").classList.add("hidden"); document.body.style.overflow = ""; $("#btnShare").focus(); }
+$("#btnShare").addEventListener("click", openShare);
+$("#shareClose").addEventListener("click", closeShare);
+$("#shareModal").addEventListener("click", (e) => { if (e.target.id === "shareModal") closeShare(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#shareModal").classList.contains("hidden")) closeShare(); });
+document.querySelectorAll('input[name="shTxt"]').forEach((r) => r.addEventListener("change", () => { SH.dark = r.value === "dark" && r.checked; openShare(); }));
+$("#shDownload").addEventListener("click", () => {
+  const a = document.createElement("a"); a.href = SH.url; a.download = shareName(); document.body.appendChild(a); a.click(); a.remove();
+  toast("Gambar tersimpan. Buka Instagram Story lalu tambahkan dari galeri/berkas.");
+});
+$("#shNative").addEventListener("click", async () => {
+  try { await navigator.share({ files: [shareFile()], title: heading() }); } catch (e) { /* dibatalkan */ }
+});
+$("#shCopy").addEventListener("click", async () => {
+  try { await navigator.clipboard.write([new ClipboardItem({ "image/png": SH.blob })]); toast("Gambar disalin. Tempel di Instagram Story sebagai stiker."); }
+  catch (e) { toast("Gagal menyalin. Gunakan tombol Unduh PNG."); }
+});
+
 $("#btnReset").addEventListener("click", () => {
   RAW = null; A = null; runToken++;
   if (map) { mapLayers.forEach((l) => map.removeLayer(l)); mapLayers = []; }

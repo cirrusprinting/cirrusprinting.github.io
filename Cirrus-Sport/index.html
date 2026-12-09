@@ -11,7 +11,7 @@
 <meta property="og:image" content="cirrus-sport-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800;1,900&family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800&family=Unbounded:wght@700;800&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{
@@ -475,6 +475,14 @@ footer{padding:24px 0 40px;font-size:12.5px;color:var(--muted);text-align:center
   <div class="sheet">
     <div class="sh-hd"><h2 id="shareTtl">Bagikan <em>Aktivitas</em></h2><button type="button" class="x" id="shareClose" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="prev"><img id="shareImg" alt="Pratinjau gambar aktivitas berlatar transparan untuk Instagram Story"><div class="busy" id="shareBusy"><span class="spin"></span>Menyiapkan gambar …</div></div>
+    <div class="sh-opt">
+      <span class="legend-lbl" id="shStyLbl">Gaya huruf</span>
+      <div class="seg" role="radiogroup" aria-labelledby="shStyLbl">
+        <label><input type="radio" name="shSty" value="futur" checked>Futuristik</label>
+        <label><input type="radio" name="shSty" value="edit">Editorial</label>
+        <label><input type="radio" name="shSty" value="street">Street</label>
+      </div>
+    </div>
     <div class="sh-opt">
       <span class="legend-lbl" id="shTxtLbl">Warna teks</span>
       <div class="seg" role="radiogroup" aria-labelledby="shTxtLbl">
@@ -1159,14 +1167,33 @@ $("#btnPdf").addEventListener("click", () => {
 /* =========================================================
    Bagikan Aktivitas: gambar PNG transparan 1080 × 1920 (IG Story)
    ========================================================= */
-const SH = { W: 1080, H: 1920, dark: false, blob: null, url: null, logo: null };
+const SH = { W: 1080, H: 1920, dark: false, style: "futur", blob: null, url: null, logo: null };
 const C = { cyan: "#08D3E8", pink: "#FF0F87", ink: "#0D2633" };
-const F = {
-  title: (s) => `italic 900 ${s}px Montserrat, "Arial Black", sans-serif`,
-  num: (s) => `400 ${s}px "Bebas Neue", Impact, "Arial Narrow", sans-serif`,
-  mono: (s, w = 700) => `${w} ${s}px "Space Mono", "Courier New", monospace`,
-  hand: (s) => `400 ${s}px "Permanent Marker", "Comic Sans MS", cursive`,
+/* Tiga gaya huruf untuk gambar bagikan */
+const STYLES = {
+  futur: { // Futuristik: Unbounded + Instrument Serif
+    title: (s) => `800 ${s}px Unbounded, "Arial Black", sans-serif`, tMax: 78, tLine: 1.12, tCase: "upper",
+    num: (s) => `700 ${s}px Unbounded, "Arial Black", sans-serif`, nSize: 64,
+    acc: (s) => `italic 400 ${s}px "Instrument Serif", Georgia, serif`,
+  },
+  edit: { // Editorial: Instrument Serif besar + Space Grotesk
+    title: (s) => `italic 400 ${s}px "Instrument Serif", Georgia, serif`, tMax: 128, tLine: 0.98, tCase: "title",
+    num: (s) => `700 ${s}px "Space Grotesk", Arial, sans-serif`, nSize: 76,
+    acc: (s) => `italic 400 ${s}px "Instrument Serif", Georgia, serif`,
+  },
+  street: { // Street: Syne + Bricolage Grotesque
+    title: (s) => `800 ${s}px Syne, "Arial Black", sans-serif`, tMax: 96, tLine: 1.0, tCase: "upper",
+    num: (s) => `800 ${s}px "Bricolage Grotesque", "Arial Black", sans-serif`, nSize: 76,
+    acc: (s) => `italic 400 ${s}px "Instrument Serif", Georgia, serif`,
+  },
 };
+const lbl = (s, w = 600) => `${w} ${s}px "Space Grotesk", Arial, sans-serif`;
+const ST = () => STYLES[SH.style] || STYLES.futur;
+const F = {
+  title: (s) => ST().title(s), num: (s) => ST().num(s),
+  mono: (s, w = 600) => lbl(s, w), hand: (s) => ST().acc(s),
+};
+function track(ctx, px) { if ("letterSpacing" in ctx) ctx.letterSpacing = px + "px"; }
 async function shareFontsReady() {
   if (!document.fonts || !document.fonts.load) return;
   const all = Promise.all([F.title(80), F.num(80), F.mono(30), F.mono(30, 400), F.hand(40)].map((f) => document.fonts.load(f, "AaBb0123")));
@@ -1194,34 +1221,36 @@ async function buildShareImage() {
 
   /* ---- 1. Judul, tanggal, suhu (kiri atas) ---- */
   let y = 170;
-  ctx.font = F.mono(28); const chip = (A.ride ? "BERSEPEDA" : "BERLARI");
+  ctx.font = lbl(24, 700); track(ctx, 3); const chip = (A.ride ? "BERSEPEDA" : "BERLARI");
   const cw = ctx.measureText(chip).width + 40;
-  shadow(false); ctx.fillStyle = C.cyan; rr(ctx, L, y - 38, cw, 52, 26); ctx.fill();
-  ctx.fillStyle = C.ink; ctx.textBaseline = "alphabetic"; ctx.fillText(chip, L + 20, y - 3);
-  y += 40;
-  const title = heading().toUpperCase();
-  let size = 124, lines;
-  for (; size >= 64; size -= 4) { ctx.font = F.title(size); lines = wrapLines(ctx, title, W - L * 2 - 20); if (lines.length <= 3) break; }
+  shadow(false); ctx.fillStyle = C.cyan; rr(ctx, L, y - 36, cw, 48, 24); ctx.fill();
+  ctx.fillStyle = C.ink; ctx.textBaseline = "alphabetic"; ctx.fillText(chip, L + 20, y - 4); track(ctx, 0);
+  y += 30;
+  const sty = ST();
+  const title = sty.tCase === "upper" ? heading().toUpperCase() : heading();
+  let size = sty.tMax, lines;
+  for (; size >= 44; size -= 3) { ctx.font = F.title(size); lines = wrapLines(ctx, title, W - L * 2 - 40); if (lines.length <= 3) break; }
   if (lines.length > 3) { lines = lines.slice(0, 3); lines[2] = lines[2].replace(/\s*\S*$/, "") + "…"; }
   shadow(true); ctx.fillStyle = txt; ctx.font = F.title(size);
-  for (const ln of lines) { y += size * 0.98; ctx.fillText(ln, L - 4, y); }
+  for (const ln of lines) { y += size * sty.tLine; ctx.fillText(ln, L - 2, y); }
   // garis ganda khas Cirrus
-  y += 26; shadow(false);
+  y += 24; shadow(false);
   ctx.save(); ctx.transform(1, 0, -0.35, 1, 0, 0); ctx.fillStyle = C.pink;
-  ctx.fillRect(L + y * 0.35, y, 300, 13); ctx.fillRect(L + y * 0.35 - 4, y + 20, 300, 5); ctx.restore();
-  y += 80;
+  ctx.fillRect(L + y * 0.35, y, 220, 10); ctx.fillRect(L + y * 0.35 - 3, y + 16, 220, 4); ctx.restore();
+  y += 70;
   const dt = new Date(A.start);
   const dateTxt = dt.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).toUpperCase();
   const timeTxt = dt.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-  shadow(true); ctx.fillStyle = sub; ctx.font = F.mono(30);
+  shadow(true); ctx.fillStyle = sub; ctx.font = lbl(26, 500); track(ctx, 2);
   ctx.fillText(`${dateTxt} · ${timeTxt}`, L, y);
   if (A.tempAvg != null) {
-    y += 52; ctx.font = F.mono(30); ctx.fillStyle = sub;
+    y += 46; ctx.font = lbl(26, 500); ctx.fillStyle = sub;
     // ikon termometer sederhana
     ctx.save(); ctx.strokeStyle = sub; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(L + 10, y - 30); ctx.lineTo(L + 10, y - 8); ctx.stroke();
     ctx.beginPath(); ctx.arc(L + 10, y - 2, 8, 0, Math.PI * 2); ctx.fillStyle = C.pink; ctx.fill(); ctx.restore();
     ctx.fillStyle = sub; ctx.fillText(`${ni(A.tempAvg)}°C`, L + 32, y);
   }
+  track(ctx, 0);
   const topLimit = y + 40;
 
   /* ---- 2. Garis rute (kanan) ---- */
@@ -1256,7 +1285,8 @@ async function buildShareImage() {
     if (A.maxPt && A.maxPt.lat != null) {
       const [mx, my] = proj([A.maxPt.lat, A.maxPt.lon]);
       const label = A.ride ? `${nf(A.maxSpd * 3.6)} KM/JAM` : `${pace(A.maxSpd)} /KM`;
-      ctx.font = F.num(58); const lw = ctx.measureText(label).width + 92, lh = 74;
+      const pS = Math.round(sty.nSize * 0.62);
+      ctx.font = F.num(pS); const lw = ctx.measureText(label).width + 92, lh = 70;
       let best = null;
       for (let d = 140; d <= 640; d += 60) for (let a = 0; a < 16; a++) {
         const ang = a * Math.PI / 8, dx = Math.cos(ang) * d, dy = Math.sin(ang) * d * 0.8;
@@ -1280,33 +1310,35 @@ async function buildShareImage() {
       // ikon petir
       const ix = best.bx + 30, iy = best.by + lh / 2;
       ctx.fillStyle = C.ink; ctx.beginPath(); ctx.moveTo(ix + 6, iy - 24); ctx.lineTo(ix - 12, iy + 4); ctx.lineTo(ix + 2, iy + 4); ctx.lineTo(ix - 4, iy + 24); ctx.lineTo(ix + 16, iy - 6); ctx.lineTo(ix + 2, iy - 6); ctx.closePath(); ctx.fill();
-      ctx.font = F.num(58); ctx.fillStyle = C.ink; ctx.fillText(label, best.bx + 62, best.by + lh - 18);
-      ctx.save(); ctx.translate(best.bx + 18, best.by - 14); ctx.rotate(-0.07);
-      shadow(true); ctx.font = F.hand(46); ctx.fillStyle = C.pink; ctx.fillText("tercepat!", 0, 0); ctx.restore();
+      ctx.font = F.num(pS); ctx.fillStyle = C.ink; ctx.textBaseline = "middle"; ctx.fillText(label, best.bx + 62, best.by + lh / 2 + 2); ctx.textBaseline = "alphabetic";
+      ctx.save(); ctx.translate(best.bx + 22, best.by - 12); ctx.rotate(-0.05);
+      shadow(true); ctx.font = F.hand(60); ctx.fillStyle = C.pink; ctx.fillText("tercepat!", 0, 0); ctx.restore();
     }
   }
 
   /* ---- 3. Statistik (kanan, di bawah rute) ---- */
   const stats = [
-    ["JARAK", nf(A.totalDist / 1000, 2), "KM"],
-    A.ride ? ["KECEPATAN MAKS.", nf(A.maxSpd * 3.6), "KM/JAM"] : ["PACE TERBAIK", pace(A.maxSpd), "/KM"],
+    ["JARAK", nf(A.totalDist / 1000, 2), "km"],
+    A.ride ? ["KECEPATAN MAKS.", nf(A.maxSpd * 3.6), "km/jam"] : ["PACE TERBAIK", pace(A.maxSpd), "/km"],
     ["WAKTU", dur(A.moving), ""],
-    ["ELEVASI", A.hasEle ? "+" + ni(A.gain) : "–", A.hasEle ? "M" : ""],
+    ["ELEVASI", A.hasEle ? "+" + ni(A.gain) : "–", A.hasEle ? "m" : ""],
   ];
-  let sy0 = 1110; const sx0 = 600;
-  shadow(false); ctx.fillStyle = C.cyan; ctx.fillRect(sx0 - 30, sy0 - 20, 8, stats.length * 138 - 30);
-  for (const [lbl, val, unit] of stats) {
+  const vS = Math.round(sty.nSize * 0.82), row = vS + 50;
+  let sy0 = 1120; const sx0 = 600;
+  shadow(false); ctx.fillStyle = C.cyan; ctx.fillRect(sx0 - 28, sy0 - 18, 6, stats.length * row - 26);
+  for (const [lb, val, unit] of stats) {
     shadow(true);
-    ctx.font = F.mono(26); ctx.fillStyle = sub; ctx.fillText(lbl, sx0, sy0 + 8);
-    ctx.font = F.num(100); ctx.fillStyle = txt; ctx.fillText(val, sx0, sy0 + 106);
-    if (unit) { const vw = ctx.measureText(val).width; ctx.font = F.num(48); ctx.fillStyle = C.pink; shadow(false); ctx.fillText(unit, sx0 + vw + 12, sy0 + 106); }
-    sy0 += 138;
+    ctx.font = lbl(21, 600); track(ctx, 3); ctx.fillStyle = sub; ctx.fillText(lb, sx0, sy0 + 4); track(ctx, 0);
+    ctx.font = F.num(vS); ctx.fillStyle = txt; ctx.fillText(val, sx0, sy0 + vS + 6);
+    if (unit) { const vw = ctx.measureText(val).width; ctx.font = F.hand(Math.round(vS * 0.62)); ctx.fillStyle = C.pink; ctx.fillText(unit, sx0 + vw + 12, sy0 + vS + 6); }
+    sy0 += row;
   }
 
-  /* ---- 4. Logo Cirrus (kiri bawah, opasitas 60%) ---- */
+  /* ---- 4. Logo Cirrus (kiri bawah, opasitas 55%) ---- */
   if (logo) {
-    const lw = 430, lh = lw * logo.naturalHeight / logo.naturalWidth;
-    ctx.save(); shadow(false); ctx.globalAlpha = 0.6; ctx.drawImage(logo, 60, H - 150 - lh, lw, lh); ctx.restore();
+    // di atas area kolom balasan IG Story (± 300 px dari bawah)
+    const lw = 290, lh = lw * logo.naturalHeight / logo.naturalWidth;
+    ctx.save(); shadow(false); ctx.globalAlpha = 0.55; ctx.drawImage(logo, 70, H - 320 - lh, lw, lh); ctx.restore();
   }
   shadow(false);
   return cv;
@@ -1333,6 +1365,7 @@ $("#btnShare").addEventListener("click", openShare);
 $("#shareClose").addEventListener("click", closeShare);
 $("#shareModal").addEventListener("click", (e) => { if (e.target.id === "shareModal") closeShare(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#shareModal").classList.contains("hidden")) closeShare(); });
+document.querySelectorAll('input[name="shSty"]').forEach((r) => r.addEventListener("change", () => { if (r.checked) { SH.style = r.value; openShare(); } }));
 document.querySelectorAll('input[name="shTxt"]').forEach((r) => r.addEventListener("change", () => { SH.dark = r.value === "dark" && r.checked; openShare(); }));
 $("#shDownload").addEventListener("click", () => {
   const a = document.createElement("a"); a.href = SH.url; a.download = shareName(); document.body.appendChild(a); a.click(); a.remove();

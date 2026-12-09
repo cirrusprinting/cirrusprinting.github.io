@@ -112,10 +112,15 @@ label.drop span{font-size:13px;color:var(--muted)}
 .sw-ring{width:12px;height:12px;border-radius:50%;border:2px solid var(--pink-ink)}
 .se-dot{width:12px;height:12px;border-radius:50%;display:inline-block}
 .sw-max{width:14px;height:14px;border-radius:50%;background:#FFD43B;border:2px solid var(--ink)}
-.km-ic{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--pink-ink);font:700 10px Inter,sans-serif;color:var(--ink)}
-.se-ic{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.km-ic{display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;border:1.5px solid var(--pink-ink);font:700 8.5px Inter,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.se-ic{width:14px;height:14px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .max-ic{display:flex;align-items:center;gap:4px;white-space:nowrap;background:#FFD43B;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:2px 8px 2px 5px;font:700 11px Inter,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.25);width:max-content}
 .max-ic svg{width:12px;height:12px}
+.max-lbl{position:relative;width:0;height:0}
+.max-lbl .max-ic{position:absolute}
+.max-lbl svg.ln{position:absolute;left:0;top:0;overflow:visible;width:1px;height:1px}
+.base-tiles{filter:contrast(1.45) brightness(.96)}
+.label-tiles{filter:grayscale(1) contrast(1.15)}
 .leaflet-container{font-family:Inter,sans-serif}
 
 /* nav */
@@ -826,36 +831,62 @@ function drawMap(A) {
     // Peta statis seperti gambar: tidak bisa digeser, diperbesar, atau diklik.
     map = L.map(el, { zoomControl: false, dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, tap: false, attributionControl: true, zoomSnap: 0.25 });
     L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
-    // Peta dasar polos Esri Light Gray Canvas (tanpa API key): latar abu-abu muda + batas wilayah.
-    const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
-    L.tileLayer(ESRI + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-      maxZoom: 16, crossOrigin: true,
+    // Peta dasar polos Esri Light Gray Canvas (tanpa API key), kontrasnya dipertegas lewat CSS .base-tiles.
+    const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
+    L.tileLayer(ESRI + "Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19, maxNativeZoom: 16, crossOrigin: true, className: "base-tiles",
       attribution: 'Peta dasar © Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(map);
-    // Lapisan nama daerah yang samar. Hapus tiga baris berikut jika ingin tanpa nama tempat.
-    L.tileLayer(ESRI + "World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
-      maxZoom: 16, crossOrigin: true, opacity: 0.85,
+    // Nama daerah dan batas wilayah (dibuat abu-abu lewat CSS .label-tiles). Hapus blok ini jika ingin tanpa nama tempat.
+    L.tileLayer(ESRI + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19, crossOrigin: true, className: "label-tiles",
     }).addTo(map);
   }
   mapLayers.forEach((l) => map.removeLayer(l)); mapLayers = [];
   const add = (l) => { l.addTo(map); mapLayers.push(l); return l; };
-  add(L.polyline(A.route, { color: "#fff", weight: 9, opacity: 0.95, lineJoin: "round", interactive: false }));
-  const line = add(L.polyline(A.route, { color: "#D6006F", weight: 5, lineJoin: "round", interactive: false }));
+  add(L.polyline(A.route, { color: "#fff", weight: 6, opacity: 0.95, lineJoin: "round", interactive: false }));
+  const line = add(L.polyline(A.route, { color: "#D6006F", weight: 3.5, lineJoin: "round", interactive: false }));
   // penanda km
   const rd = A.routeD, kmEvery = A.totalDist > 40000 ? 10 : A.totalDist > 15000 ? 5 : A.totalDist > 5000 ? 1 : 0.5;
   for (let k = kmEvery; k * 1000 < A.totalDist; k += kmEvery) {
     const i = rd.findIndex((x) => x >= k * 1000); if (i < 0) break;
-    add(L.marker(A.route[i], { icon: L.divIcon({ className: "", html: `<div class="km-ic">${nf(k, k % 1 ? 1 : 0)}</div>`, iconSize: [24, 24], iconAnchor: [12, 12] }), keyboard: false, interactive: false }));
+    add(L.marker(A.route[i], { icon: L.divIcon({ className: "", html: `<div class="km-ic">${nf(k, k % 1 ? 1 : 0)}</div>`, iconSize: [18, 18], iconAnchor: [9, 9] }), keyboard: false, interactive: false }));
   }
-  add(L.marker(A.route[0], { icon: L.divIcon({ className: "", html: '<div class="se-ic" style="background:#2B8A3E"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), interactive: false, keyboard: false }));
-  add(L.marker(A.route[A.route.length - 1], { icon: L.divIcon({ className: "", html: '<div class="se-ic" style="background:#0D2633;border-radius:4px"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), interactive: false, keyboard: false }));
-  if (A.maxPt && A.maxPt.lat != null) {
-    add(L.marker([A.maxPt.lat, A.maxPt.lon], { zIndexOffset: 1000, interactive: false, keyboard: false, icon: L.divIcon({ className: "", html: `<div class="max-ic">${BOLT}Tercepat ${fmtSpeed(A, A.maxSpd)}</div>`, iconSize: null, iconAnchor: [10, 30] }) }));
-    add(L.circleMarker([A.maxPt.lat, A.maxPt.lon], { interactive: false, radius: 6, color: "#0D2633", weight: 2, fillColor: "#FFD43B", fillOpacity: 1 }));
-  }
+  add(L.marker(A.route[0], { icon: L.divIcon({ className: "", html: '<div class="se-ic" style="background:#2B8A3E"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }), interactive: false, keyboard: false }));
+  add(L.marker(A.route[A.route.length - 1], { icon: L.divIcon({ className: "", html: '<div class="se-ic" style="background:#0D2633;border-radius:3px"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }), interactive: false, keyboard: false }));
+  map.invalidateSize(false);
   const sm = window.innerWidth < 640;
-  map.fitBounds(line.getBounds(), { paddingTopLeft: [sm ? 20 : 60, sm ? 120 : 110], paddingBottomRight: [sm ? 20 : 60, sm ? 30 : 40] });
-  setTimeout(() => map.invalidateSize(), 50);
+  const topPad = ($(".ov-title").offsetHeight || 90) + 26, botPad = ($(".ov-anim").offsetHeight || 70) + 18;
+  map.fitBounds(line.getBounds(), { animate: false, paddingTopLeft: [sm ? 30 : 80, topPad], paddingBottomRight: [sm ? 30 : 80, botPad] });
+  if (A.maxPt && A.maxPt.lat != null) addMaxLabel(A, add);
+}
+// Gelembung "Tercepat" diletakkan di sisi yang paling sedikit menutupi rute, lalu ditarik garis ke titiknya.
+function addMaxLabel(A, add) {
+  const ll = [A.maxPt.lat, A.maxPt.lon];
+  add(L.circleMarker(ll, { interactive: false, radius: 5, color: "#0D2633", weight: 2, fillColor: "#FFD43B", fillOpacity: 1 }));
+  const p0 = map.latLngToContainerPoint(ll), size = map.getSize();
+  const step = Math.max(1, Math.floor(A.route.length / 600));
+  const pts = []; for (let i = 0; i < A.route.length; i += step) pts.push(map.latLngToContainerPoint(A.route[i]));
+  const mapR = $("#map").getBoundingClientRect();
+  const avoid = [".ov-title", ".ov-anim"].map((q) => { const r = $(q).getBoundingClientRect(); return { l: r.left - mapR.left - 6, t: r.top - mapR.top - 6, r: r.right - mapR.left + 6, b: r.bottom - mapR.top + 6 }; });
+  const txt = `Tercepat ${fmtSpeed(A, A.maxSpd)}`;
+  const bw = 30 + txt.length * 6.6, bh = 24;
+  let best = null;
+  for (const dist of [70, 100, 130]) for (let k = 0; k < 8; k++) {
+    const ang = -Math.PI / 4 + k * Math.PI / 4;
+    const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist * 0.8;
+    const left = dx >= 0 ? p0.x + dx : p0.x + dx - bw, top = p0.y + dy - bh / 2;
+    const rc = { l: left, t: top, r: left + bw, b: top + bh };
+    let sc = dist / 20;
+    for (const q of pts) if (q.x > rc.l - 8 && q.x < rc.r + 8 && q.y > rc.t - 8 && q.y < rc.b + 8) sc += 10;
+    // garis penunjuk sebaiknya juga tidak menimpa rute
+    for (let j = 1; j < 10; j++) { const x = p0.x + dx * j / 10, y = p0.y + dy * j / 10; for (const q of pts) if (Math.abs(q.x - x) < 4 && Math.abs(q.y - y) < 4) { sc += 2; break; } }
+    if (rc.l < 6 || rc.t < 6 || rc.r > size.x - 6 || rc.b > size.y - 22) sc += 1000;
+    for (const o of avoid) if (rc.l < o.r && rc.r > o.l && rc.t < o.b && rc.b > o.t) sc += 500;
+    if (!best || sc < best.sc) best = { sc, dx, dy, left: left - p0.x, top: top - p0.y };
+  }
+  const html = `<div class="max-lbl"><svg class="ln" aria-hidden="true"><line x1="0" y1="0" x2="${best.dx.toFixed(1)}" y2="${best.dy.toFixed(1)}" stroke="#0D2633" stroke-width="1.5"/></svg><div class="max-ic" style="left:${best.left.toFixed(1)}px;top:${best.top.toFixed(1)}px">${BOLT}${txt}</div></div>`;
+  add(L.marker(ll, { zIndexOffset: 1000, interactive: false, keyboard: false, icon: L.divIcon({ className: "", html, iconSize: [0, 0], iconAnchor: [0, 0] }) }));
 }
 function fallbackMap(A, el) {
   const W = 1000, H = 460, lats = A.route.map((q) => q[0]), lons = A.route.map((q) => q[1]);
@@ -1055,7 +1086,7 @@ $("#btnReset").addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
   toast("Data dihapus dari memori.");
 });
-window.addEventListener("beforeprint", () => { if (map && A && A.route.length) { map.invalidateSize(); map.fitBounds(L.polyline(A.route).getBounds(), { padding: [50, 30] }); } });
+window.addEventListener("beforeprint", () => { if (map && A && A.route.length) drawMap(A); });
 window.addEventListener("afterprint", () => { if (map && A) setTimeout(() => drawMap(A), 50); });
 let rzT; window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { if (map && A && A.route.length) drawMap(A); }, 250); });
 

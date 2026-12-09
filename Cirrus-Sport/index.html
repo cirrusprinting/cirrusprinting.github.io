@@ -857,7 +857,9 @@ function drawMap(A) {
   map.invalidateSize(false);
   const sm = window.innerWidth < 640;
   const topPad = ($(".ov-title").offsetHeight || 90) + 26, botPad = ($(".ov-anim").offsetHeight || 70) + 18;
-  map.fitBounds(line.getBounds(), { animate: false, paddingTopLeft: [sm ? 30 : 80, topPad], paddingBottomRight: [sm ? 30 : 80, botPad] });
+  map.fitBounds(line.getBounds(), { animate: false, maxZoom: 15, paddingTopLeft: [sm ? 30 : 80, topPad], paddingBottomRight: [sm ? 30 : 80, botPad] });
+  // sedikit diperkecil (zoom out) agar nama daerah dan batas wilayah di sekitar rute ikut terlihat
+  map.setZoom(Math.min(map.getZoom() - 0.75, 14), { animate: false });
   if (A.maxPt && A.maxPt.lat != null) addMaxLabel(A, add);
 }
 // Gelembung "Tercepat" diletakkan di sisi yang paling sedikit menutupi rute, lalu ditarik garis ke titiknya.
@@ -872,7 +874,7 @@ function addMaxLabel(A, add) {
   const txt = `Tercepat ${fmtSpeed(A, A.maxSpd)}`;
   const bw = 30 + txt.length * 6.6, bh = 24;
   let best = null;
-  for (const dist of [70, 100, 130]) for (let k = 0; k < 8; k++) {
+  for (const dist of [55, 80, 110, 140]) for (let k = 0; k < 8; k++) {
     const ang = -Math.PI / 4 + k * Math.PI / 4;
     const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist * 0.8;
     const left = dx >= 0 ? p0.x + dx : p0.x + dx - bw, top = p0.y + dy - bh / 2;

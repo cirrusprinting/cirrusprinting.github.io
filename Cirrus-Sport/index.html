@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Analisa Aktivitas Bersepeda/Berlari — Cirrus Sport</title>
-<meta name="description" content="Analisis file .gpx / .fit lari dan bersepeda langsung di browser. File tidak disimpan di mana pun.">
+<title>Analisis Aktivitas Bersepeda/Berlari — Cirrus Sport</title>
+<meta name="description" content="Analisis berkas .gpx/.fit aktivitas lari dan bersepeda langsung di perangkat Anda. Berkas tidak disimpan di mana pun.">
 <meta name="theme-color" content="#08D3E8">
 <link rel="icon" type="image/png" href="cirrus-sport-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,7 +57,19 @@ input:focus-visible,button:focus-visible,label.drop:focus-within,.seg label:focu
 .seg label:has(input:checked){background:#fff;color:var(--pink-ink);box-shadow:0 1px 4px rgba(13,38,51,.12)}
 .seg svg{width:20px;height:20px}
 details.adv{margin-top:14px;font-size:14px}
-details.adv summary{cursor:pointer;color:var(--muted);font-weight:600;min-height:32px;display:flex;align-items:center}
+details.adv summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border:1.5px solid #C9D6DA;border-radius:10px;background:#F7FAFB;font-weight:600;color:var(--ink);transition:.15s;user-select:none}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary:hover{border-color:var(--cyan-ink);background:var(--cyan-soft)}
+details.adv summary:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+details.adv summary .gear{width:20px;height:20px;color:var(--cyan-ink);flex:none}
+details.adv summary .txt{flex:1;min-width:0}
+details.adv summary .opt{font-weight:500;color:var(--muted)}
+details.adv summary .tap{font-size:12.5px;font-weight:700;color:var(--cyan-ink)}
+details.adv summary .tap::before{content:"Buka"}
+details.adv[open] summary .tap::before{content:"Tutup"}
+details.adv summary .chev{width:18px;height:18px;color:var(--cyan-ink);transition:transform .2s;flex:none}
+details.adv[open] summary{border-color:var(--cyan-ink);background:var(--cyan-soft)}
+details.adv[open] summary .chev{transform:rotate(180deg)}
 details.adv .grid-form{margin-top:10px}
 label.drop{margin-top:18px;display:flex;align-items:center;gap:16px;border:2px dashed #B9C8CD;border-radius:var(--r);padding:20px;background:#FAFDFD;cursor:pointer;transition:.15s}
 label.drop.over{border-color:var(--pink);background:var(--pink-soft)}
@@ -82,7 +94,9 @@ label.drop span{font-size:13px;color:var(--muted)}
 /* map */
 .mapcard{padding:0;overflow:hidden}
 .mapwrap{position:relative;height:460px;background:#EEF0E6}
-#map{position:absolute;inset:0}
+#map{position:absolute;inset:0;background:#F2F2EF}
+#map,#map *{cursor:default!important}
+#map .leaflet-control-attribution{font-size:10px}
 .ov-title{position:absolute;left:16px;top:16px;z-index:1000;background:#fff;border-radius:12px;border-top:5px solid var(--cyan);padding:12px 16px;box-shadow:0 4px 18px rgba(13,38,51,.12);max-width:min(420px,calc(100% - 80px))}
 .ov-title .kick{font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
 .ov-title h2{margin:2px 0 2px;font-size:clamp(18px,3vw,24px);word-break:break-word}
@@ -94,6 +108,7 @@ label.drop span{font-size:13px;color:var(--muted)}
 .legend .src{margin-left:auto}
 .sw-route{width:18px;height:4px;background:var(--pink-ink);border-radius:2px}
 .sw-ring{width:12px;height:12px;border-radius:50%;border:2px solid var(--pink-ink)}
+.se-dot{width:12px;height:12px;border-radius:50%;display:inline-block}
 .sw-max{width:14px;height:14px;border-radius:50%;background:#FFD43B;border:2px solid var(--ink)}
 .km-ic{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--pink-ink);font:700 10px Inter,sans-serif;color:var(--ink)}
 .se-ic{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
@@ -209,7 +224,7 @@ footer{padding:24px 0 40px;font-size:12.5px;color:var(--muted);text-align:center
   .charts{grid-template-columns:1fr 1fr;gap:8px}
   .ch{padding:10px}
   .mean{font-size:10.5px}
-  #lap{break-before:page}
+  #grafik{break-before:page}
   #data{break-before:page}
   th,td{padding:5px 8px}
   table{font-size:11px}
@@ -225,67 +240,67 @@ footer{padding:24px 0 40px;font-size:12.5px;color:var(--muted);text-align:center
   <div class="wrap">
     <div class="brand">
       <img src="cirrus-sport-logo.png" alt="Cirrus Sport">
-      <span class="lbl">Analisa Aktivitas<br>Bersepeda/Berlari</span>
+      <span class="lbl">Analisis Aktivitas<br>Bersepeda/Berlari</span>
     </div>
-    <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Diproses di browser · file tidak disimpan</span>
+    <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Diproses di perangkat Anda · berkas tidak disimpan</span>
   </div>
   <div class="stripes" aria-hidden="true"><i></i><i></i></div>
 </header>
 
 <div class="wrap">
 <main>
-  <div class="print-only phead"><img src="cirrus-sport-logo.png" alt="Cirrus Sport"><span>Laporan Analisa Aktivitas</span></div>
+  <div class="print-only phead"><img src="cirrus-sport-logo.png" alt="Cirrus Sport"><span>Laporan Analisis Aktivitas</span></div>
 
   <!-- ============ INPUT ============ -->
   <section class="card hero no-print" id="inputCard">
-    <h1>Analisa Aktivitas <em>Bersepeda/Berlari</em></h1>
-    <p class="sub">Unggah rekaman <b>.gpx</b> atau <b>.fit</b> dari jam, HP, atau bike computer. Semua dihitung di perangkat Anda. File tidak dikirim ke server mana pun dan hilang saat halaman ditutup.</p>
+    <h1>Analisis Aktivitas <em>Bersepeda/Berlari</em></h1>
+    <p class="sub">Unggah rekaman <b>.gpx</b> atau <b>.fit</b> dari jam pintar, ponsel, atau komputer sepeda. Semua dihitung di perangkat Anda. Berkas tidak dikirim ke mana pun dan akan hilang saat halaman ditutup.</p>
 
     <div class="grid-form">
       <div class="field">
-        <span class="legend-lbl" id="actLbl">Pilih aktivitas</span>
+        <span class="legend-lbl" id="actLbl">Pilih Aktivitas</span>
         <div class="seg" role="radiogroup" aria-labelledby="actLbl">
           <label><input type="radio" name="act" value="ride" checked>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 10 9h6l2.5 8M10 9 8 6H6m6 11 4-8"/></svg>Bersepeda</label>
           <label><input type="radio" name="act" value="run">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="4.5" r="2"/><path d="m8 21 3-6 3 2v5M6 12l3-4 4 1 3 4 3 1M11 15l2-5"/></svg>Berlari</label>
         </div>
-        <span class="hint" id="actHint">Terdeteksi otomatis dari file jika tersedia. Bisa diubah kapan saja.</span>
+        <span class="hint" id="actHint">Terdeteksi otomatis dari berkas jika tersedia dan dapat diubah kapan saja.</span>
       </div>
       <div class="field">
         <label for="inName">Nama</label>
-        <input id="inName" type="text" maxlength="40" placeholder="mis. Doni" autocomplete="given-name">
-        <span class="hint">Disebut di analisis, mis. “Doni bersepeda santai…”</span>
+        <input id="inName" type="text" maxlength="40" placeholder="misalnya Doni" autocomplete="given-name">
+        <span class="hint">Disebut dalam analisis, misalnya “Doni bersepeda santai”.</span>
       </div>
       <div class="field">
-        <label for="inTitle">Judul aktivitas</label>
-        <input id="inTitle" type="text" maxlength="70" placeholder="mis. 50km Gowes Pertamaku!!!">
-        <span class="hint">Kosongkan untuk memakai “Aktivitas [Nama]”.</span>
+        <label for="inTitle">Judul Aktivitas</label>
+        <input id="inTitle" type="text" maxlength="70" placeholder="misalnya 50 km Gowes Pertamaku!">
+        <span class="hint">Jika dikosongkan, judul menjadi “Aktivitas [Nama]”.</span>
       </div>
     </div>
 
     <details class="adv">
-      <summary>Pengaturan lanjutan (opsional, agar lebih akurat)</summary>
+      <summary><svg class="gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="txt">Pengaturan Lanjutan <span class="opt">(opsional, agar lebih akurat)</span></span><span class="tap" aria-hidden="true"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="grid-form">
         <div class="field">
           <label for="inHrMax">Detak jantung maksimum (bpm)</label>
-          <input id="inHrMax" type="number" inputmode="numeric" min="120" max="230" placeholder="mis. 185">
-          <span class="hint">Untuk zona detak jantung. Kosong = perkiraan 190 bpm.</span>
+          <input id="inHrMax" type="number" inputmode="numeric" min="120" max="230" placeholder="misalnya 185">
+          <span class="hint">Untuk menghitung zona detak jantung. Jika dikosongkan, dipakai perkiraan 190 bpm.</span>
         </div>
         <div class="field">
           <label for="inWeight">Berat badan (kg)</label>
-          <input id="inWeight" type="number" inputmode="decimal" min="25" max="200" placeholder="mis. 65">
-          <span class="hint">Untuk perkiraan kalori. Kosong = 65 kg.</span>
+          <input id="inWeight" type="number" inputmode="decimal" min="25" max="200" placeholder="misalnya 65">
+          <span class="hint">Untuk memperkirakan kalori. Jika dikosongkan, dipakai 65 kg.</span>
         </div>
       </div>
     </details>
 
     <label class="drop" id="drop" for="file">
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D6006F" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-      <div><b>Seret file .gpx / .fit ke sini</b><span>atau ketuk untuk memilih file · maks. 50 MB</span></div>
+      <div><b>Seret berkas .gpx/.fit ke sini</b><span>atau ketuk untuk memilih berkas · maks. 50 MB</span></div>
       <input id="file" type="file" accept=".gpx,.fit,application/gpx+xml,application/octet-stream" class="hidden">
     </label>
-    <div class="loading hidden" id="loading"><span class="spin"></span>Menganalisis…</div>
+    <div class="loading hidden" id="loading"><span class="spin"></span>Menganalisis …</div>
     <div class="err hidden" id="err" role="alert"></div>
   </section>
 
@@ -293,21 +308,21 @@ footer{padding:24px 0 40px;font-size:12.5px;color:var(--muted);text-align:center
   <div id="result" class="hidden" style="display:flex;flex-direction:column;gap:20px">
 
     <div class="card actions no-print">
-      <div class="file">File dianalisis: <b id="fName">-</b><br><span style="color:#087A88">✓ selesai · tidak diunggah ke mana pun</span></div>
+      <div class="file">Berkas yang dianalisis: <b id="fName">-</b><br><span style="color:#087A88">✓ selesai · tidak diunggah ke mana pun</span></div>
       <div class="btns">
         <button class="btn btn-pri" id="btnPdf" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Unduh PDF</button>
         <button class="btn btn-sec" id="btnShare" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Bagikan Aktivitas</button>
-        <button class="btn btn-ghost" id="btnReset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Hapus &amp; file lain</button>
+        <button class="btn btn-ghost" id="btnReset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Hapus &amp; Ganti Berkas</button>
       </div>
     </div>
 
     <section class="card mapcard" aria-label="Peta rute">
       <div class="mapwrap">
-        <div id="map" role="img" aria-label="Peta rute aktivitas dengan garis kontur"></div>
+        <div id="map" role="img" aria-label="Gambar peta rute aktivitas"></div>
         <div class="ov-title">
-          <div class="kick" id="ovKick">-</div>
+          <div class="kick" id="ovKick">–</div>
           <h2 id="ovTitle">-</h2>
-          <div class="reg" id="ovReg">Mencari nama daerah…</div>
+          <div class="reg" id="ovReg">Mencari nama daerah …</div>
         </div>
         <div class="ov-anim" aria-hidden="true">
           <div id="animRide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" aria-hidden="true" focusable="false" fill="none">
@@ -377,13 +392,14 @@ footer{padding:24px 0 40px;font-size:12.5px;color:var(--muted);text-align:center
         <span><i class="sw-route"></i>Rute</span>
         <span><i class="sw-ring"></i>Penanda km</span>
         <span><i class="sw-max"></i>Kecepatan tertinggi</span>
-        <span>Garis cokelat tipis = kontur ketinggian</span>
-        <span class="src">Peta © OpenStreetMap · OpenTopoMap</span>
+        <span><i class="se-dot" style="background:#2B8A3E"></i>Mulai</span>
+        <span><i class="se-dot" style="background:#0D2633;border-radius:3px"></i>Selesai</span>
+        <span class="src">Peta © OpenStreetMap · CARTO</span>
       </div>
     </section>
 
     <nav class="secnav no-print" aria-label="Bagian laporan">
-      <a href="#ringkasan" class="on">Ringkasan</a><a href="#lap">Lap</a><a href="#grafik">Grafik</a><a href="#data">Data</a>
+      <a href="#ringkasan" class="on">Ringkasan</a><a href="#grafik">Grafik</a><a href="#data">Data</a><a href="#lap"><i>Lap</i> per Km</a>
     </nav>
 
     <section class="sec" id="ringkasan">
@@ -395,38 +411,39 @@ footer{padding:24px 0 40px;font-size:12.5px;color:var(--muted);text-align:center
       </div>
     </section>
 
-    <section class="sec" id="lap">
-      <h2>Lap <em>per km</em></h2>
-      <div class="tbl-wrap"><table id="lapTbl"></table></div>
-      <p class="note" id="lapNote"></p>
-    </section>
 
     <section class="sec" id="grafik">
-      <h2>Grafik <em>sepanjang rute</em></h2>
+      <h2>Grafik <em>Sepanjang Rute</em></h2>
       <div class="charts" id="charts"></div>
       <div class="ch" id="zoneCard">
-        <div class="hd"><h3>Zona detak jantung</h3><span class="st" id="zoneBasis"></span></div>
+        <div class="hd"><h3>Zona Detak Jantung</h3><span class="st" id="zoneBasis"></span></div>
         <div class="zones" id="zones"></div>
         <p class="mean" id="zoneMean"></p>
       </div>
     </section>
 
     <section class="sec" id="data">
-      <h2>Data <em>lengkap</em></h2>
+      <h2>Data <em>Lengkap</em></h2>
       <div class="tbl-wrap"><table class="kv" id="dataTbl"></table></div>
-      <p class="note"><b>Cara hitung:</b> waktu bergerak dihitung saat kecepatan di atas <span id="thrTxt"></span>. Ketinggian dihaluskan sebelum menghitung naik/turun (ambang 2 m) agar tidak terpengaruh getaran GPS. Cadence rata-rata tidak menghitung saat <span id="cadZeroTxt">meluncur</span> (0). Kalori adalah perkiraan bila file tidak menyediakannya. Saran coach dibuat otomatis dari aturan latihan umum, bukan saran medis.</p>
+      <p class="note"><b>Cara hitung:</b> waktu bergerak dihitung saat kecepatan di atas <span id="thrTxt"></span>. Data ketinggian dihaluskan sebelum naik dan turun dihitung (ambang 2 m) agar tidak terpengaruh getaran GPS. Rata-rata <i>cadence</i> tidak menyertakan saat <span id="cadZeroTxt">meluncur</span> (nilai 0). Kalori merupakan perkiraan jika berkas tidak menyediakannya. Saran pelatih dibuat otomatis berdasarkan kaidah latihan umum dan bukan merupakan saran medis.</p>
+    </section>
+
+    <section class="sec" id="lap">
+      <h2><i>Lap</i> <em>per Kilometer</em></h2>
+      <div class="tbl-wrap"><table id="lapTbl"></table></div>
+      <p class="note" id="lapNote"></p>
     </section>
   </div>
 </main>
 </div>
 
-<footer class="no-print">© Cirrus Sport · Analisa dilakukan sepenuhnya di browser Anda.</footer>
+<footer class="no-print">© Cirrus Sport · Analisis dilakukan sepenuhnya di perangkat Anda.</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 /* =========================================================
-   Cirrus Sport — Analisa Aktivitas (semua proses di browser)
+   Cirrus Sport — Analisis Aktivitas (semua proses di perangkat pengguna)
    ========================================================= */
 (() => {
 "use strict";
@@ -437,23 +454,23 @@ const ni = (n) => nf(n, 0);
 function dur(sec) {
   sec = Math.round(sec || 0); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
   const p = (x) => String(x).padStart(2, "0");
-  return h ? `${h}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`;
+  return h ? `${h}.${p(m)}.${p(s)}` : `${p(m)}.${p(s)}`;
 }
 function durWords(sec) {
   sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
   const a = []; if (h) a.push(h + " jam"); if (m) a.push(m + " menit"); if (!h && s) a.push(s + " detik");
   return a.join(" ") || "0 detik";
 }
-const pace = (mps) => { if (!mps || mps <= 0) return "–"; const s = 1000 / mps; return `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`.replace(/:60$/, ":59"); };
+const pace = (mps) => { if (!mps || mps <= 0) return "–"; const s = 1000 / mps; let mm = Math.floor(s / 60), ss = Math.round(s % 60); if (ss === 60) { mm++; ss = 0; } return `${mm}.${String(ss).padStart(2, "0")}`; };
 
 /* ---------------- FIT parser ---------------- */
 const FIT_EPOCH = 631065600; // 1989-12-31T00:00:00Z
 function parseFIT(buf) {
   const dv = new DataView(buf);
-  if (buf.byteLength < 14) throw new Error("File .fit terlalu kecil.");
+  if (buf.byteLength < 14) throw new Error("Berkas .fit terlalu kecil.");
   const hs = dv.getUint8(0);
   const sig = String.fromCharCode(dv.getUint8(8), dv.getUint8(9), dv.getUint8(10), dv.getUint8(11));
-  if (sig !== ".FIT") throw new Error("Bukan file .fit yang valid.");
+  if (sig !== ".FIT") throw new Error("Berkas ini bukan berkas .fit yang valid.");
   const end = Math.min(hs + dv.getUint32(4, true), buf.byteLength);
   const SZ = [1, 1, 1, 2, 2, 4, 4, 1, 4, 8, 1, 2, 4, 1, 8, 8, 8];
   const defs = {}; const recs = []; let sport = null, calories = null, lastTs = 0, p = hs;
@@ -476,7 +493,7 @@ function parseFIT(buf) {
     }
   }
   function readData(def, cts) {
-    if (!def) throw new Error("File .fit rusak atau tidak didukung.");
+    if (!def) throw new Error("Berkas .fit rusak atau tidak didukung.");
     const o = {};
     for (const f of def.fields) { o[f.num] = val(f.bt, f.size, def.le); p += f.size; }
     p += def.dev;
@@ -526,7 +543,7 @@ function parseFIT(buf) {
 /* ---------------- GPX parser ---------------- */
 function parseGPX(text) {
   const doc = new DOMParser().parseFromString(text, "application/xml");
-  if (doc.getElementsByTagName("parsererror").length) throw new Error("File .gpx tidak bisa dibaca (format XML rusak).");
+  if (doc.getElementsByTagName("parsererror").length) throw new Error("Berkas .gpx tidak dapat dibaca karena format XML-nya rusak.");
   let nodes = [...doc.getElementsByTagNameNS("*", "trkpt")];
   if (!nodes.length) nodes = [...doc.getElementsByTagNameNS("*", "rtept")];
   const num = (el, name) => { const x = el.getElementsByTagNameNS("*", name)[0]; if (!x) return null; const v = parseFloat(x.textContent); return isFinite(v) ? v : null; };
@@ -561,7 +578,7 @@ function analyze(raw, act, opt) {
   let P = raw.points.filter((q) => isFinite(q.t)).sort((a, b) => a.t - b.t);
   P = P.filter((q, i) => i === 0 || q.t > P[i - 1].t);
   P.forEach((q) => { if (!isFinite(q.lat) || !isFinite(q.lon) || (q.lat === 0 && q.lon === 0)) { q.lat = null; q.lon = null; } });
-  if (P.length < 2) throw new Error("File tidak berisi data waktu yang cukup untuk dianalisis.");
+  if (P.length < 2) throw new Error("Berkas tidak berisi data waktu yang cukup untuk dianalisis.");
   const n = P.length, t = P.map((q) => q.t);
 
   // jarak kumulatif
@@ -652,7 +669,7 @@ function analyze(raw, act, opt) {
   // kalori
   const w = opt.weight > 20 ? opt.weight : 65;
   const avgMovKmh = moving > 0 ? totalDist / moving * 3.6 : 0;
-  let kcal = raw.calories, kcalSrc = "dari file";
+  let kcal = raw.calories, kcalSrc = "dari berkas";
   if (!kcal) {
     kcalSrc = "perkiraan";
     if (ride) { const met = avgMovKmh < 16 ? 4 : avgMovKmh < 19 ? 6.8 : avgMovKmh < 22 ? 8 : avgMovKmh < 25 ? 10 : 12; kcal = met * w * moving / 3600; }
@@ -693,71 +710,73 @@ function analyze(raw, act, opt) {
 }
 
 /* ---------------- Teks: ringkasan & coach ---------------- */
-function fmtSpeed(A, mps) { return A.ride ? `${nf(mps * 3.6)} km/j` : `${pace(mps)} /km`; }
+function fmtSpeed(A, mps) { return A.ride ? `${nf(mps * 3.6)} km/jam` : `${pace(mps)}/km`; }
 
 function buildSummary(A, name) {
-  const subj = name || "Anda";
+  // mengembalikan HTML (nama sudah di-escape)
+  const subj = name ? esc(name) : "Anda";
   const verb = A.ride ? "bersepeda" : "berlari";
   const km = A.totalDist / 1000;
   const s = [];
-  const style = A.ride ? (A.avgMov * 3.6 < 16 ? "santai " : A.avgMov * 3.6 < 25 ? "" : "kencang ") : (A.avgMov > 0 && 1000 / A.avgMov > 420 ? "santai " : "");
-  s.push(`${subj} ${verb} ${style}sejauh ${nf(km, 2)} km dengan waktu bergerak ${durWords(A.moving)}.`);
+  const style = A.ride ? (A.avgMov * 3.6 < 16 ? " santai" : A.avgMov * 3.6 < 25 ? "" : " cukup kencang") : (A.avgMov > 0 && 1000 / A.avgMov > 420 ? " santai" : "");
+  s.push(`${subj} ${verb}${style} sejauh ${nf(km, 2)} km dengan waktu bergerak ${durWords(A.moving)}.`);
   if (A.stopped > 60) {
     const pct = A.stopped / A.totalTime;
-    s.push(`Total waktunya ${durWords(A.totalTime)}, termasuk ${durWords(A.stopped)} berhenti${pct > 0.4 ? ", jadi hampir separuh waktu dipakai berhenti" : ""}.`);
+    s.push(`Total waktunya ${durWords(A.totalTime)}, termasuk ${durWords(A.stopped)} berhenti${pct > 0.4 ? " sehingga hampir separuh waktu dipakai untuk berhenti" : ""}.`);
   }
-  s.push(A.ride ? `Rata-rata kecepatan saat bergerak ${nf(A.avgMov * 3.6)} km/j, tercepat ${nf(A.maxSpd * 3.6)} km/j di km ${nf(A.maxKm)}.`
-                : `Pace rata-rata ${pace(A.avgMov)} menit/km, tercepat ${pace(A.maxSpd)} menit/km di km ${nf(A.maxKm)}.`);
+  s.push(A.ride ? `Kecepatan rata-rata saat bergerak ${nf(A.avgMov * 3.6)} km/jam, sedangkan kecepatan tertinggi ${nf(A.maxSpd * 3.6)} km/jam tercapai pada km ${nf(A.maxKm)}.`
+                : `<i>Pace</i> rata-rata ${pace(A.avgMov)} menit/km, sedangkan <i>pace</i> tercepat ${pace(A.maxSpd)} menit/km tercapai pada km ${nf(A.maxKm)}.`);
   if (A.hasEle) {
     const g = Math.round(A.gain);
-    s.push(g < 15 ? `Rutenya hampir datar (total naik ${g} m).` : g < 150 ? `Rutenya bergelombang ringan (total naik ${g} m).` : `Rutenya cukup menanjak, total naik ${g} m.`);
+    s.push(g < 15 ? `Rutenya hampir datar (total naik ${g} m).` : g < 150 ? `Rutenya sedikit bergelombang (total naik ${g} m).` : `Rutenya cukup menanjak dengan total naik ${g} m.`);
   }
   if (A.hasHr) {
     const tot = A.zt.reduce((a, b) => a + b, 0) || 1;
     const easy = (A.zt[0] + A.zt[1]) / tot, hard = (A.zt[3] + A.zt[4]) / tot;
-    s.push(easy > 0.8 ? "Jantung bekerja ringan hampir sepanjang aktivitas, setara jalan cepat." : hard > 0.3 ? "Banyak waktu dihabiskan di intensitas berat, ini sesi yang menantang." : "Intensitasnya sedang, cukup untuk melatih daya tahan.");
+    s.push(easy > 0.8 ? "Jantung bekerja ringan hampir sepanjang aktivitas, setara dengan jalan cepat." : hard > 0.3 ? "Banyak waktu dihabiskan pada intensitas berat; ini sesi yang menantang." : "Intensitasnya sedang dan cukup untuk melatih daya tahan.");
   }
   if (A.tempAvg != null) s.push(`Suhu rata-rata ${ni(A.tempAvg)} °C.`);
   return s.join(" ");
 }
 
-function nextTarget(km, ride) {
+function nextTarget(km) {
   const step = km < 5 ? 0.5 : km < 20 ? 1 : 5;
   return Math.max(Math.ceil((km * 1.1) / step) * step, km + step);
 }
 
 function buildCoach(A, name) {
-  const nm = name || "";
+  // gaya pelatih pribadi: memuji, memberi saran spesifik, lalu menyemangati
+  const nm = name ? esc(name) : "";
   const hi = nm ? `, ${nm}` : "";
   const km = A.totalDist / 1000;
   const praise = A.ride
-    ? `Kerja bagus${hi}! ${nf(km, 2)} km tuntas, dan kecepatan puncak ${nf(A.maxSpd * 3.6)} km/j menunjukkan kakimu punya tenaga lebih dari yang kamu kira.`
-    : `Mantap${hi}! ${nf(km, 2)} km selesai, dan pace terbaikmu ${pace(A.maxSpd)} /km membuktikan kamu sanggup lebih cepat.`;
+    ? `Kerja bagus${hi}! ${nf(km, 2)} km berhasil kamu tuntaskan, dan kecepatan puncak ${nf(A.maxSpd * 3.6)} km/jam menunjukkan bahwa kakimu memiliki tenaga lebih besar daripada yang kamu kira.`
+    : `Mantap${hi}! ${nf(km, 2)} km berhasil kamu selesaikan, dan <i>pace</i> terbaikmu ${pace(A.maxSpd)}/km membuktikan bahwa kamu sanggup berlari lebih cepat.`;
   const tips = [];
   const tot = A.zt.reduce((a, b) => a + b, 0);
   const easy = tot ? (A.zt[0] + A.zt[1]) / tot : 0, hard = tot ? (A.zt[3] + A.zt[4]) / tot : 0;
   if (A.hasCad && A.cadAvgNZ) {
-    if (A.ride && A.cadAvgNZ < 70) tips.push(`Cadence-mu rata-rata ${ni(A.cadAvgNZ)} rpm, masih terasa “berat”. Pindah ke gigi yang lebih ringan dan kayuh lebih cepat, targetkan 80–90 rpm supaya lutut lebih awet dan tenaga lebih hemat.`);
-    else if (A.ride && A.cadAvgNZ > 100) tips.push(`Cadence ${ni(A.cadAvgNZ)} rpm cukup tinggi. Coba naikkan satu gigi agar tiap kayuhan lebih bertenaga, kisaran 85–95 rpm sudah ideal.`);
-    else if (!A.ride && A.cadAvgNZ < 160) tips.push(`Langkahmu ${ni(A.cadAvgNZ)} langkah/menit. Coba langkah sedikit lebih pendek dan lebih cepat, targetkan 165–175 langkah/menit untuk mengurangi hentakan di lutut.`);
-    else if (A.ride) tips.push(`Cadence ${ni(A.cadAvgNZ)} rpm sudah di zona efisien. Pertahankan kebiasaan ini.`);
+    if (A.ride && A.cadAvgNZ < 70) tips.push(`Rata-rata <i>cadence</i>-mu ${ni(A.cadAvgNZ)} rpm, masih terasa “berat”. Pindahlah ke gigi yang lebih ringan dan kayuh lebih cepat. Targetkan 80–90 rpm agar lutut lebih awet dan tenaga lebih hemat.`);
+    else if (A.ride && A.cadAvgNZ > 100) tips.push(`<i>Cadence</i> ${ni(A.cadAvgNZ)} rpm tergolong tinggi. Cobalah naik satu gigi agar setiap kayuhan lebih bertenaga; kisaran 85–95 rpm sudah ideal.`);
+    else if (!A.ride && A.cadAvgNZ < 160) tips.push(`Frekuensi langkahmu ${ni(A.cadAvgNZ)} langkah/menit. Cobalah melangkah sedikit lebih pendek dan lebih cepat dengan target 165–175 langkah/menit untuk mengurangi hentakan pada lutut.`);
+    else if (A.ride) tips.push(`<i>Cadence</i> ${ni(A.cadAvgNZ)} rpm sudah berada di zona efisien. Pertahankan kebiasaan baik ini.`);
   }
-  if (!A.hasHr) tips.push("Belum ada data detak jantung. Pakai sensor dada atau jam bersensor supaya saya bisa membaca intensitasmu dengan tepat.");
+  if (!A.hasHr) tips.push("Belum ada data detak jantung. Gunakan sensor dada atau jam bersensor agar saya dapat membaca intensitas latihanmu dengan tepat.");
   else if (easy > 0.8) tips.push(A.ride
-      ? "Intensitas hari ini ringan, pondasi yang bagus. Sesi berikutnya, selipkan 3 × 1 menit kayuhan lebih cepat (sampai napas agak berat) dengan 2 menit santai di antaranya."
-      : "Intensitas hari ini ringan, pondasi yang bagus. Sesi berikutnya, tambahkan 4 × 30 detik lari lebih cepat dengan 90 detik jalan/jogging di antaranya.");
-  else if (hard > 0.3) tips.push("Kamu banyak bermain di zona berat. Luar biasa, tapi beri tubuh 1–2 hari ringan setelah ini agar ototnya pulih dan makin kuat.");
-  if (A.totalTime > 0 && A.stopped / A.totalTime > 0.3) tips.push(`Sekitar ${ni(A.stopped / A.totalTime * 100)}% waktumu habis untuk berhenti. Kalau bisa, pilih rute dengan lebih sedikit persimpangan supaya ritme dan detak jantungmu tetap terjaga.`);
-  if (A.cv > 0.35) tips.push(`Kecepatanmu cukup naik-turun. Latih menjaga ${A.ride ? `kecepatan stabil di sekitar ${ni(A.avgMov * 3.6)} km/j` : `pace stabil di sekitar ${pace(A.avgMov)} /km`} selama 5 menit tanpa putus.`);
-  if (A.tempAvg != null && A.tempAvg >= 28) tips.push(`Suhu ${ni(A.tempAvg)} °C cukup panas. Minum segelas air sebelum mulai dan teguk sedikit tiap 15–20 menit.`);
+      ? "Intensitas hari ini ringan dan menjadi fondasi yang bagus. Pada sesi berikutnya, selipkan 3 × 1 menit kayuhan lebih cepat (hingga napas agak berat) dengan jeda 2 menit santai di antaranya."
+      : "Intensitas hari ini ringan dan menjadi fondasi yang bagus. Pada sesi berikutnya, tambahkan 4 × 30 detik lari lebih cepat dengan jeda 90 detik jalan atau lari pelan di antaranya.");
+  else if (hard > 0.3) tips.push("Kamu banyak berlatih di zona berat. Luar biasa, tetapi berikan tubuhmu 1–2 hari latihan ringan setelah ini agar otot pulih dan makin kuat.");
+  if (A.totalTime > 0 && A.stopped / A.totalTime > 0.3) tips.push(`Sekitar ${ni(A.stopped / A.totalTime * 100)}% waktumu habis untuk berhenti. Jika memungkinkan, pilih rute dengan lebih sedikit persimpangan agar ritme dan detak jantungmu tetap terjaga.`);
+  if (A.cv > 0.35) tips.push(`Kecepatanmu cukup naik turun. Latihlah menjaga ${A.ride ? `kecepatan tetap stabil di sekitar ${ni(A.avgMov * 3.6)} km/jam` : `<i>pace</i> tetap stabil di sekitar ${pace(A.avgMov)}/km`} selama 5 menit tanpa putus.`);
+  if (A.tempAvg != null && A.tempAvg >= 28) tips.push(`Suhu ${ni(A.tempAvg)} °C cukup panas. Minumlah segelas air sebelum mulai, lalu teguk sedikit setiap 15–20 menit.`);
   const pick = tips.slice(0, 3);
-  const tgt = nextTarget(km, A.ride);
-  pick.push(`Target berikutnya: <b>${nf(tgt, tgt % 1 ? 1 : 0)} km</b> dengan ritme yang sama. Naik pelan-pelan sekitar 10% per minggu itu kuncinya.`);
+  const tgt = nextTarget(km);
+  pick.push(`Target berikutnya: <b>${nf(tgt, tgt % 1 ? 1 : 0)} km</b> dengan ritme yang sama. Kuncinya adalah menambah jarak secara perlahan, sekitar 10% per minggu.`);
   const mots = nm
-    ? [`Saya bangga sama progresmu, ${nm}. Sampai ketemu di sesi berikutnya!`, `Konsisten itu kuncinya, ${nm}. Kamu sudah di jalur yang benar!`, `Terus gas, ${nm}! Versi terbaikmu tinggal beberapa sesi lagi.`]
-    : ["Saya bangga sama progresmu. Sampai ketemu di sesi berikutnya!", "Konsisten itu kuncinya. Kamu sudah di jalur yang benar!", "Terus gas! Versi terbaikmu tinggal beberapa sesi lagi."];
+    ? [`Saya bangga dengan kemajuanmu, ${nm}. Sampai jumpa di sesi berikutnya!`, `Konsistensi adalah kuncinya, ${nm}. Kamu sudah berada di jalur yang benar!`, `Terus semangat, ${nm}! Versi terbaikmu tinggal beberapa sesi lagi.`]
+    : ["Saya bangga dengan kemajuanmu. Sampai jumpa di sesi berikutnya!", "Konsistensi adalah kuncinya. Kamu sudah berada di jalur yang benar!", "Terus semangat! Versi terbaikmu tinggal beberapa sesi lagi."];
   const mot = mots[Math.floor(A.totalDist) % mots.length];
-  return `<h3>Catatan dari Coach</h3><p>${esc(praise)}</p><ul>${pick.map((x) => `<li>${x.includes("<b>") ? x : esc(x)}</li>`).join("")}</ul><p class="mot">${esc(mot)}</p>`;
+  return `<h3>Catatan dari Pelatih</h3><p>${praise}</p><ul>${pick.map((x) => `<li>${x}</li>`).join("")}</ul><p class="mot">${mot}</p>`;
 }
 
 /* ---------------- Grafik SVG ---------------- */
@@ -798,32 +817,33 @@ let map = null, mapLayers = [];
 const BOLT = '<svg viewBox="0 0 24 24" fill="#0D2633" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
 function drawMap(A) {
   const el = $("#map");
-  if (!A.route.length) { el.innerHTML = '<div style="display:flex;height:100%;align-items:center;justify-content:center;color:#55646C;padding:20px;text-align:center">File ini tidak memiliki data GPS, jadi peta tidak bisa ditampilkan.</div>'; return; }
+  if (!A.route.length) { el.innerHTML = '<div style="display:flex;height:100%;align-items:center;justify-content:center;color:#55646C;padding:20px;text-align:center">Berkas ini tidak memiliki data GPS sehingga peta tidak dapat ditampilkan.</div>'; return; }
   if (typeof L === "undefined") { fallbackMap(A, el); return; }
   if (!map) {
-    map = L.map(el, { zoomControl: false, scrollWheelZoom: false, attributionControl: true });
-    L.control.zoom({ position: "topright" }).addTo(map);
+    // Peta statis seperti gambar: tidak bisa digeser, diperbesar, atau diklik.
+    map = L.map(el, { zoomControl: false, dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, tap: false, attributionControl: true, zoomSnap: 0.25 });
     L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
-    L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
-      maxZoom: 17, subdomains: "abc", crossOrigin: true,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM · gaya © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
+    // Peta dasar polos (CARTO Positron). Untuk tanpa nama tempat, ganti "light_all" menjadi "light_nolabels".
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      maxZoom: 19, subdomains: "abcd", crossOrigin: true,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>',
     }).addTo(map);
   }
   mapLayers.forEach((l) => map.removeLayer(l)); mapLayers = [];
   const add = (l) => { l.addTo(map); mapLayers.push(l); return l; };
-  add(L.polyline(A.route, { color: "#fff", weight: 9, opacity: 0.95, lineJoin: "round" }));
-  const line = add(L.polyline(A.route, { color: "#D6006F", weight: 5, lineJoin: "round" }));
+  add(L.polyline(A.route, { color: "#fff", weight: 9, opacity: 0.95, lineJoin: "round", interactive: false }));
+  const line = add(L.polyline(A.route, { color: "#D6006F", weight: 5, lineJoin: "round", interactive: false }));
   // penanda km
   const rd = A.routeD, kmEvery = A.totalDist > 40000 ? 10 : A.totalDist > 15000 ? 5 : A.totalDist > 5000 ? 1 : 0.5;
   for (let k = kmEvery; k * 1000 < A.totalDist; k += kmEvery) {
     const i = rd.findIndex((x) => x >= k * 1000); if (i < 0) break;
     add(L.marker(A.route[i], { icon: L.divIcon({ className: "", html: `<div class="km-ic">${nf(k, k % 1 ? 1 : 0)}</div>`, iconSize: [24, 24], iconAnchor: [12, 12] }), keyboard: false, interactive: false }));
   }
-  add(L.marker(A.route[0], { icon: L.divIcon({ className: "", html: '<div class="se-ic" style="background:#2B8A3E"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: "Start" })).bindTooltip("Start", { direction: "left" });
-  add(L.marker(A.route[A.route.length - 1], { icon: L.divIcon({ className: "", html: '<div class="se-ic" style="background:#0D2633;border-radius:4px"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: "Finish" })).bindTooltip("Finish", { direction: "right" });
+  add(L.marker(A.route[0], { icon: L.divIcon({ className: "", html: '<div class="se-ic" style="background:#2B8A3E"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), interactive: false, keyboard: false }));
+  add(L.marker(A.route[A.route.length - 1], { icon: L.divIcon({ className: "", html: '<div class="se-ic" style="background:#0D2633;border-radius:4px"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), interactive: false, keyboard: false }));
   if (A.maxPt && A.maxPt.lat != null) {
-    add(L.marker([A.maxPt.lat, A.maxPt.lon], { zIndexOffset: 1000, icon: L.divIcon({ className: "", html: `<div class="max-ic">${BOLT}Tercepat ${fmtSpeed(A, A.maxSpd)}</div>`, iconSize: null, iconAnchor: [10, 30] }) }));
-    add(L.circleMarker([A.maxPt.lat, A.maxPt.lon], { radius: 6, color: "#0D2633", weight: 2, fillColor: "#FFD43B", fillOpacity: 1 }));
+    add(L.marker([A.maxPt.lat, A.maxPt.lon], { zIndexOffset: 1000, interactive: false, keyboard: false, icon: L.divIcon({ className: "", html: `<div class="max-ic">${BOLT}Tercepat ${fmtSpeed(A, A.maxSpd)}</div>`, iconSize: null, iconAnchor: [10, 30] }) }));
+    add(L.circleMarker([A.maxPt.lat, A.maxPt.lon], { interactive: false, radius: 6, color: "#0D2633", weight: 2, fillColor: "#FFD43B", fillOpacity: 1 }));
   }
   const sm = window.innerWidth < 640;
   map.fitBounds(line.getBounds(), { paddingTopLeft: [sm ? 20 : 60, sm ? 120 : 110], paddingBottomRight: [sm ? 20 : 60, sm ? 30 : 40] });
@@ -876,7 +896,7 @@ function renderText() {
   const dt = new Date(A.start);
   const tf = (x) => x.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
   $("#ovKick").textContent = `${A.ride ? "Bersepeda" : "Berlari"} · ${dt.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "short", year: "numeric" })} · ${tf(dt)}–${tf(new Date(A.end))}`;
-  $("#summary").innerHTML = `<b>Ringkasan:</b> ${esc(buildSummary(A, getName()))}`;
+  $("#summary").innerHTML = `<b>Ringkasan:</b> ${buildSummary(A, getName())}`;
   $("#coach").innerHTML = buildCoach(A, getName());
   renderData();
 }
@@ -886,60 +906,60 @@ function renderAll() {
   // animasi & label
   $("#animRide").classList.toggle("hidden", !A.ride);
   $("#animRun").classList.toggle("hidden", A.ride);
-  $("#thrTxt").textContent = A.ride ? "3,6 km/j" : "2,2 km/j";
+  $("#thrTxt").textContent = A.ride ? "3,6 km/jam" : "2,2 km/jam";
   $("#cadZeroTxt").textContent = A.ride ? "meluncur" : "berhenti";
 
   // KPI
   const k = [];
   const track = Math.round(A.totalDist / 400);
-  k.push(kpi("Jarak", nf(km, 2), "km", track >= 1 && km < 10 ? `± ${track} putaran lintasan atletik` : `${nf(km / (A.moving / 3600 || 1), 1)} km per jam bergerak`));
+  k.push(kpi("Jarak", nf(km, 2), "km", track >= 1 ? `± ${ni(track)} putaran lintasan atletik` : "kurang dari satu putaran lintasan atletik"));
   k.push(kpi("Waktu bergerak", dur(A.moving), "", `total ${dur(A.totalTime)} · berhenti ${dur(A.stopped)}`));
-  if (A.ride) k.push(kpi("Kecepatan rata-rata", nf(A.avgMov * 3.6), "km/j", `saat bergerak · maks ${nf(A.maxSpd * 3.6)} km/j`));
-  else k.push(kpi("Pace rata-rata", pace(A.avgMov), "/km", `terbaik ${pace(A.maxSpd)} /km · ${nf(A.avgMov * 3.6)} km/j`));
-  if (A.hasHr) k.push(kpi("Detak jantung", ni(A.hrAvg), "bpm", `rata-rata · maks ${ni(A.hrMaxObs)} bpm`));
+  if (A.ride) k.push(kpi("Kecepatan rata-rata", nf(A.avgMov * 3.6), "km/jam", `saat bergerak · maks. ${nf(A.maxSpd * 3.6)} km/jam`));
+  else k.push(kpi("<i>Pace</i> rata-rata", pace(A.avgMov), "/km", `terbaik ${pace(A.maxSpd)}/km · ${nf(A.avgMov * 3.6)} km/jam`));
+  if (A.hasHr) k.push(kpi("Detak jantung", ni(A.hrAvg), "bpm", `rata-rata · maks. ${ni(A.hrMaxObs)} bpm`));
   if (A.hasCad && A.cadAvgNZ) {
     const strokes = A.cadAvgAll * A.moving / 60;
-    k.push(kpi(A.ride ? "Cadence" : "Langkah/menit", ni(A.cadAvgNZ), A.ride ? "rpm" : "spm", `± ${ni(strokes)} ${A.ride ? "kali kayuhan pedal" : "langkah total"}`));
+    k.push(kpi(A.ride ? "<i>Cadence</i>" : "Langkah per menit", ni(A.cadAvgNZ), A.ride ? "rpm" : "spm", `± ${ni(strokes)} ${A.ride ? "kali kayuhan pedal" : "langkah secara total"}`));
   }
-  const kc = A.kcal; const food = kc < 150 ? `≈ ${nf(kc / 90, 1)} buah pisang` : `≈ ${nf(kc / 200, 1)} piring nasi putih`;
+  const kc = A.kcal; const food = kc < 150 ? `setara ± ${nf(kc / 90, 1)} buah pisang` : `setara ± ${nf(kc / 200, 1)} piring nasi putih`;
   k.push(kpi("Kalori", ni(kc), "kkal", `${A.kcalSrc} · ${food}`));
   if (A.hasEle) k.push(kpi("Elevasi naik", ni(A.gain), "m", `turun ${ni(A.loss)} m · ${ni(A.eMin)}–${ni(A.eMax)} m dpl`));
-  if (A.tempAvg != null) k.push(kpi("Suhu", ni(A.tempAvg), "°C", `rata-rata · maks ${ni(A.tempMax)} °C`));
+  if (A.tempAvg != null) k.push(kpi("Suhu", ni(A.tempAvg), "°C", `rata-rata · maks. ${ni(A.tempMax)} °C`));
   $("#kpis").innerHTML = k.join("");
 
   // Lap
   const bestI = A.splits.reduce((b, s, i) => (s.spd && s.len >= 900 && (b < 0 || s.spd > A.splits[b].spd)) ? i : b, -1);
-  $("#lapTbl").innerHTML = `<thead><tr><th>Km</th><th class="n">Jarak</th><th class="n">Waktu</th><th class="n">${A.ride ? "Kecepatan" : "Pace"}</th>${A.hasHr ? '<th class="n">HR rata²</th>' : ""}${A.hasEle ? '<th class="n">Naik/turun</th>' : ""}</tr></thead><tbody>` +
+  $("#lapTbl").innerHTML = `<thead><tr><th>Km</th><th class="n">Jarak</th><th class="n">Waktu</th><th class="n">${A.ride ? "Kecepatan" : "<i>Pace</i>"}</th>${A.hasHr ? '<th class="n">Detak jantung</th>' : ""}${A.hasEle ? '<th class="n">Naik/turun</th>' : ""}</tr></thead><tbody>` +
     A.splits.map((s, i) => `<tr class="${i === bestI && A.splits.length > 1 ? "best" : ""}"><td>${s.k}${i === bestI && A.splits.length > 1 ? " ⭑" : ""}</td><td class="n">${nf(s.len / 1000, 2)} km</td><td class="n">${dur(s.mov)}</td><td class="n">${s.spd ? fmtSpeed(A, s.spd) : "–"}</td>${A.hasHr ? `<td class="n">${s.hr ? ni(s.hr) + " bpm" : "–"}</td>` : ""}${A.hasEle ? `<td class="n">${s.de != null ? (Math.round(s.de) > 0 ? "+" : "") + ni(Math.round(s.de) || 0) + " m" : "–"}</td>` : ""}</tr>`).join("") + "</tbody>";
-  $("#lapNote").textContent = A.splits.length > 1 ? "Baris berwarna (⭑) adalah km tercepat. Waktu lap dihitung dari waktu bergerak saja." : "Waktu lap dihitung dari waktu bergerak saja.";
+  $("#lapNote").textContent = A.splits.length > 1 ? "Baris berwarna (⭑) adalah kilometer tercepat. Waktu setiap lap dihitung dari waktu bergerak saja." : "Waktu setiap lap dihitung dari waktu bergerak saja.";
 
   // Grafik
   const S = A.ser, cards = [];
-  const cSpd = chart(S.x, S.spd, { color: "#087A88", zero: true, minRange: 5, avg: A.avgMov * 3.6, avgLbl: `${nf(A.avgMov * 3.6)} km/j`, mark: A.maxKm, label: "Grafik kecepatan sepanjang rute" });
-  if (cSpd) cards.push(chartCard("Kecepatan", "#087A88", A.ride ? `maks <b>${nf(A.maxSpd * 3.6)}</b> · rata² <b>${nf(A.avgMov * 3.6)}</b> km/j` : `pace rata² <b>${pace(A.avgMov)}</b> · terbaik <b>${pace(A.maxSpd)}</b> /km`, cSpd,
-    `garis naik-turun menunjukkan saat kamu melambat atau berhenti (persimpangan, belokan, tanjakan). Titik kuning adalah momen tercepat di km ${nf(A.maxKm)}.`));
+  const cSpd = chart(S.x, S.spd, { color: "#087A88", zero: true, minRange: 5, avg: A.avgMov * 3.6, avgLbl: `${nf(A.avgMov * 3.6)} km/jam`, mark: A.maxKm, label: "Grafik kecepatan sepanjang rute" });
+  if (cSpd) cards.push(chartCard("Kecepatan", "#087A88", A.ride ? `maks. <b>${nf(A.maxSpd * 3.6)}</b> · rata-rata <b>${nf(A.avgMov * 3.6)}</b> km/jam` : `<i>pace</i> rata-rata <b>${pace(A.avgMov)}</b> · terbaik <b>${pace(A.maxSpd)}</b>/km`, cSpd,
+    `garis yang naik turun menunjukkan saat Anda melambat atau berhenti, misalnya di persimpangan, belokan, atau tanjakan. Titik kuning menandai momen tercepat pada km ${nf(A.maxKm)}.`));
   if (A.hasHr) { const c = chart(S.x, S.hr, { color: "#E03131", minRange: 10, avg: A.hrAvg, avgLbl: `${ni(A.hrAvg)} bpm`, label: "Grafik detak jantung" });
-    if (c) cards.push(chartCard("Detak jantung", "#E03131", `maks <b>${ni(A.hrMaxObs)}</b> · rata² <b>${ni(A.hrAvg)}</b> bpm`, c, `makin tinggi garisnya, makin keras jantung bekerja. Kisaran hari ini ${ni(Math.min(...A.P.filter(q => q.hr).map(q => q.hr)))}–${ni(A.hrMaxObs)} bpm.`)); }
+    if (c) cards.push(chartCard("Detak jantung", "#E03131", `maks. <b>${ni(A.hrMaxObs)}</b> · rata-rata <b>${ni(A.hrAvg)}</b> bpm`, c, `makin tinggi garisnya, makin keras jantung bekerja. Kisaran hari ini ${ni(Math.min(...A.P.filter(q => q.hr).map(q => q.hr)))}–${ni(A.hrMaxObs)} bpm.`)); }
   if (A.hasCad) { const c = chart(S.x, S.cad, { color: "#3B5BDB", zero: true, minRange: 20, avg: A.cadAvgNZ, avgLbl: `${ni(A.cadAvgNZ)} ${A.ride ? "rpm" : "spm"}`, label: "Grafik cadence" });
-    if (c) cards.push(chartCard(A.ride ? "Cadence (putaran pedal)" : "Cadence (langkah/menit)", "#3B5BDB", `maks <b>${ni(A.cadMax)}</b> · rata² <b>${ni(A.cadAvgNZ)}</b> ${A.ride ? "rpm" : "spm"}`, c,
-      A.ride ? "jumlah putaran pedal per menit. Nilai 0 berarti meluncur tanpa mengayuh. Pesepeda santai umumnya 60–80 rpm, pesepeda terlatih 80–95 rpm." : "jumlah langkah per menit. Pelari rekreasi umumnya 150–170, pelari terlatih 170–185 langkah/menit.")); }
+    if (c) cards.push(chartCard(A.ride ? "<i>Cadence</i> (putaran pedal)" : "<i>Cadence</i> (langkah per menit)", "#3B5BDB", `maks. <b>${ni(A.cadMax)}</b> · rata-rata <b>${ni(A.cadAvgNZ)}</b> ${A.ride ? "rpm" : "spm"}`, c,
+      A.ride ? "jumlah putaran pedal per menit. Nilai 0 berarti sepeda meluncur tanpa dikayuh. Pesepeda santai umumnya berada di kisaran 60–80 rpm, sedangkan pesepeda terlatih 80–95 rpm." : "jumlah langkah per menit. Pelari rekreasi umumnya berada di kisaran 150–170 langkah/menit, sedangkan pelari terlatih 170–185 langkah/menit.")); }
   if (A.hasEle) { const c = chart(S.x, S.ele, { color: "#868E96", minRange: 10, label: "Grafik ketinggian" });
-    if (c) cards.push(chartCard("Ketinggian", "#868E96", `naik <b>${ni(A.gain)} m</b> · turun <b>${ni(A.loss)} m</b>`, c, `${A.eMax - A.eMin < 15 ? "rute hampir datar, jadi tanjakan tidak banyak memengaruhi kecepatan." : `selisih titik tertinggi dan terendah ${ni(A.eMax - A.eMin)} m. Bagian yang menanjak biasanya membuat kecepatan turun dan detak jantung naik.`}`)); }
+    if (c) cards.push(chartCard("Ketinggian", "#868E96", `naik <b>${ni(A.gain)} m</b> · turun <b>${ni(A.loss)} m</b>`, c, `${A.eMax - A.eMin < 15 ? "rute hampir datar sehingga tanjakan tidak banyak memengaruhi kecepatan." : `selisih antara titik tertinggi dan terendah ${ni(A.eMax - A.eMin)} m. Bagian yang menanjak biasanya membuat kecepatan turun dan detak jantung naik.`}`)); }
   if (A.tempAvg != null) { const c = chart(S.x, S.temp, { color: "#E8590C", minRange: 4, avg: A.tempAvg, avgLbl: `${ni(A.tempAvg)} °C`, label: "Grafik suhu" });
-    if (c) cards.push(chartCard("Suhu", "#E8590C", `maks <b>${ni(A.tempMax)}</b> · rata² <b>${ni(A.tempAvg)}</b> °C`, c, "suhu yang terbaca oleh perangkat. Perangkat di pergelangan tangan bisa sedikit lebih hangat dari suhu udara.")); }
+    if (c) cards.push(chartCard("Suhu", "#E8590C", `maks. <b>${ni(A.tempMax)}</b> · rata-rata <b>${ni(A.tempAvg)}</b> °C`, c, "suhu yang terbaca oleh perangkat. Perangkat di pergelangan tangan dapat terbaca sedikit lebih hangat daripada suhu udara.")); }
   $("#charts").innerHTML = cards.join("");
 
   // Zona HR
   $("#zoneCard").classList.toggle("hidden", !A.hasHr);
   if (A.hasHr) {
     const tot = A.zt.reduce((a, b) => a + b, 0) || 1, M = A.hrMax;
-    const Z = [["Z5", "Sprint · anaerobik", .9, 1, "#C92A2A"], ["Z4", "Berat · ambang", .8, .9, "#E8590C"], ["Z3", "Sedang · aerobik", .7, .8, "#F08C00"], ["Z2", "Ringan · daya tahan", .6, .7, "#1971C2"], ["Z1", "Sangat ringan · pemulihan", 0, .6, "#868E96"]];
+    const Z = [["Z5", "Maksimal · anaerobik", .9, 1, "#C92A2A"], ["Z4", "Berat · ambang", .8, .9, "#E8590C"], ["Z3", "Sedang · aerobik", .7, .8, "#F08C00"], ["Z2", "Ringan · daya tahan", .6, .7, "#1971C2"], ["Z1", "Sangat ringan · pemulihan", 0, .6, "#868E96"]];
     $("#zones").innerHTML = Z.map((z, i) => { const sec = A.zt[4 - i], pc = sec / tot * 100;
       const rng = z[2] === 0 ? `< ${Math.round(M * .6)} bpm` : z[3] === 1 ? `≥ ${Math.round(M * .9)} bpm` : `${Math.round(M * z[2])}–${Math.round(M * z[3]) - 1} bpm`;
       return `<div class="zr"><b style="color:${z[4]}">${z[0]}</b><span>${z[1]}<small>${rng}</small></span><div class="bar"><i style="width:${pc.toFixed(1)}%;background:${z[4]}"></i></div><span class="t">${dur(sec)}</span><span class="p">${nf(pc, 1)}%</span></div>`; }).join("");
-    $("#zoneBasis").textContent = `HR maks ${M} bpm${A.hrMaxUser ? "" : " (perkiraan)"}`;
+    $("#zoneBasis").textContent = `Detak jantung maks. ${M} bpm${A.hrMaxUser ? "" : " (perkiraan)"}`;
     const easy = (A.zt[0] + A.zt[1]) / tot, hard = (A.zt[3] + A.zt[4]) / tot;
-    $("#zoneMean").innerHTML = `<b>Artinya:</b> ${easy > 0.8 ? "sebagian besar waktu di zona ringan, bagus untuk pemulihan dan membangun pondasi. Untuk melatih daya tahan, perbanyak waktu di Zona 2." : hard > 0.3 ? "banyak waktu di zona berat. Bagus untuk melatih kecepatan, tapi butuh pemulihan yang cukup." : "campuran zona ringan dan sedang, porsi yang sehat untuk melatih daya tahan."}${A.hrMaxUser ? "" : " Isi detak jantung maksimum di Pengaturan lanjutan agar zona lebih tepat."}`;
+    $("#zoneMean").innerHTML = `<b>Artinya:</b> ${easy > 0.8 ? "sebagian besar waktu berada di zona ringan yang baik untuk pemulihan dan membangun fondasi. Untuk melatih daya tahan, perbanyak waktu di Zona 2." : hard > 0.3 ? "banyak waktu berada di zona berat. Hal ini baik untuk melatih kecepatan, tetapi membutuhkan pemulihan yang cukup." : "waktu terbagi antara zona ringan dan sedang, porsi yang sehat untuk melatih daya tahan."}${A.hrMaxUser ? "" : " Isi detak jantung maksimum pada Pengaturan Lanjutan agar zona lebih tepat."}`;
   }
   renderText();
 }
@@ -949,17 +969,17 @@ function renderData() {
   if (getName()) rows.push(["Nama", esc(getName())]);
   rows.push(["Judul", esc(heading())], ["Jenis aktivitas", A.ride ? "Bersepeda" : "Berlari"],
     ["Tanggal", dt.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })],
-    ["Mulai – selesai", `${tf(dt)} – ${tf(new Date(A.end))}`]);
+    ["Mulai–selesai", `${tf(dt)}–${tf(new Date(A.end))}`]);
   if (regionTxt) rows.push(["Lokasi start", esc(regionTxt)]);
   rows.push(["Jarak", `${nf(A.totalDist / 1000, 2)} km`], ["Waktu bergerak", dur(A.moving)], ["Waktu total", dur(A.totalTime)], ["Waktu berhenti", dur(A.stopped)],
-    ["Kecepatan rata-rata saat bergerak", `${nf(A.avgMov * 3.6, 2)} km/j`], ["Kecepatan rata-rata keseluruhan", `${nf(A.avgAll * 3.6, 2)} km/j`], ["Kecepatan maksimum", `${nf(A.maxSpd * 3.6, 2)} km/j (km ${nf(A.maxKm, 2)})`]);
-  if (!A.ride) rows.push(["Pace rata-rata / terbaik", `${pace(A.avgMov)} / ${pace(A.maxSpd)} per km`]);
-  if (A.hasCad) rows.push([A.ride ? "Cadence rata-rata (mengayuh) / termasuk 0 / maks" : "Langkah/menit rata-rata / termasuk 0 / maks", `${ni(A.cadAvgNZ)} / ${ni(A.cadAvgAll)} / ${ni(A.cadMax)} ${A.ride ? "rpm" : "spm"}`]);
-  if (A.hasHr) rows.push(["Detak jantung rata-rata / maks", `${ni(A.hrAvg)} / ${ni(A.hrMaxObs)} bpm`]);
-  if (A.hasEle) rows.push(["Elevasi naik / turun", `${ni(A.gain)} / ${ni(A.loss)} m`], ["Ketinggian min – maks", `${ni(A.eMin)} – ${ni(A.eMax)} m dpl`]);
-  if (A.tempAvg != null) rows.push(["Suhu rata-rata / maks", `${ni(A.tempAvg)} / ${ni(A.tempMax)} °C`]);
-  if (A.powAvg != null) rows.push(["Power rata-rata / maks", `${ni(A.powAvg)} / ${ni(A.powMax)} W`]);
-  rows.push(["Kalori", `${ni(A.kcal)} kkal (${A.kcalSrc})`], ["Jumlah titik data", ni(A.n)], ["File", esc(fileName)]);
+    ["Kecepatan rata-rata saat bergerak", `${nf(A.avgMov * 3.6, 2)} km/jam`], ["Kecepatan rata-rata keseluruhan", `${nf(A.avgAll * 3.6, 2)} km/jam`], ["Kecepatan maksimum", `${nf(A.maxSpd * 3.6, 2)} km/jam (km ${nf(A.maxKm, 2)})`]);
+  if (!A.ride) rows.push(["<i>Pace</i> rata-rata/terbaik", `${pace(A.avgMov)}/${pace(A.maxSpd)} per km`]);
+  if (A.hasCad) rows.push([A.ride ? "<i>Cadence</i> rata-rata saat mengayuh/termasuk nilai 0/maks." : "Langkah per menit rata-rata/termasuk nilai 0/maks.", `${ni(A.cadAvgNZ)}/${ni(A.cadAvgAll)}/${ni(A.cadMax)} ${A.ride ? "rpm" : "spm"}`]);
+  if (A.hasHr) rows.push(["Detak jantung rata-rata/maks.", `${ni(A.hrAvg)}/${ni(A.hrMaxObs)} bpm`]);
+  if (A.hasEle) rows.push(["Elevasi naik/turun", `${ni(A.gain)}/${ni(A.loss)} m`], ["Ketinggian min.–maks.", `${ni(A.eMin)}–${ni(A.eMax)} m dpl`]);
+  if (A.tempAvg != null) rows.push(["Suhu rata-rata/maks.", `${ni(A.tempAvg)}/${ni(A.tempMax)} °C`]);
+  if (A.powAvg != null) rows.push(["Daya (<i>power</i>) rata-rata/maks.", `${ni(A.powAvg)}/${ni(A.powMax)} W`]);
+  rows.push(["Kalori", `${ni(A.kcal)} kkal (${A.kcalSrc})`], ["Jumlah titik data", ni(A.n)], ["Berkas", esc(fileName)]);
   $("#dataTbl").innerHTML = `<tbody>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody>`;
 }
 
@@ -974,25 +994,25 @@ function run() {
 async function handleFile(f) {
   if (!f) return;
   const err = $("#err"); err.classList.add("hidden");
-  if (f.size > 50 * 1024 * 1024) { showErr("File terlalu besar (maks. 50 MB)."); return; }
+  if (f.size > 50 * 1024 * 1024) { showErr("Berkas terlalu besar (maks. 50 MB)."); return; }
   const ext = (f.name.split(".").pop() || "").toLowerCase();
-  if (ext !== "fit" && ext !== "gpx") { showErr("Format belum didukung. Gunakan file .gpx atau .fit."); return; }
+  if (ext !== "fit" && ext !== "gpx") { showErr("Format belum didukung. Gunakan berkas .gpx atau .fit."); return; }
   $("#loading").classList.remove("hidden");
   await new Promise((r) => setTimeout(r, 20));
   try {
     RAW = ext === "fit" ? parseFIT(await f.arrayBuffer()) : parseGPX(await f.text());
-    if (!RAW.points.length) throw new Error("Tidak ada titik rekaman di dalam file ini.");
+    if (!RAW.points.length) throw new Error("Tidak ada titik rekaman dalam berkas ini.");
     fileName = f.name;
-    if (RAW.sport) { document.querySelector(`input[name="act"][value="${RAW.sport}"]`).checked = true; $("#actHint").textContent = `Terdeteksi otomatis: ${RAW.sport === "ride" ? "Bersepeda" : "Berlari"}. Bisa diubah bila keliru.`; }
-    else $("#actHint").textContent = "Jenis aktivitas tidak tercantum di file. Pastikan pilihan di atas sudah benar.";
+    if (RAW.sport) { document.querySelector(`input[name="act"][value="${RAW.sport}"]`).checked = true; $("#actHint").textContent = `Terdeteksi otomatis: ${RAW.sport === "ride" ? "bersepeda" : "berlari"}. Ubah jika keliru.`; }
+    else $("#actHint").textContent = "Jenis aktivitas tidak tercantum dalam berkas. Pastikan pilihan di atas sudah benar.";
     $("#fName").textContent = f.name;
     $("#result").classList.remove("hidden");
-    regionTxt = ""; $("#ovReg").textContent = "Mencari nama daerah…";
+    regionTxt = ""; $("#ovReg").textContent = "Mencari nama daerah …";
     run();
     const tok = ++runToken; lookupRegion(A, tok).then(() => { if (tok === runToken) renderData(); });
     $("#result").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (e) {
-    RAW = null; showErr(e.message || "File tidak bisa dibaca.");
+    RAW = null; showErr(e.message || "Berkas tidak dapat dibaca.");
   } finally {
     $("#loading").classList.add("hidden");
     $("#file").value = "";
@@ -1012,7 +1032,7 @@ document.querySelectorAll('input[name="act"]').forEach((r) => r.addEventListener
 ["#inHrMax", "#inWeight"].forEach((s) => $(s).addEventListener("change", () => { if (RAW) run(); }));
 
 $("#btnPdf").addEventListener("click", () => {
-  toast("Pilih “Simpan sebagai PDF” di jendela cetak.");
+  toast("Pilih “Simpan sebagai PDF” pada jendela cetak.");
   setTimeout(() => window.print(), 300);
 });
 // Tombol Bagikan: dikembangkan berikutnya
@@ -1022,20 +1042,21 @@ $("#btnReset").addEventListener("click", () => {
   if (map) { mapLayers.forEach((l) => map.removeLayer(l)); mapLayers = []; }
   ["#kpis", "#summary", "#coach", "#lapTbl", "#charts", "#zones", "#dataTbl"].forEach((s) => $(s).innerHTML = "");
   $("#result").classList.add("hidden");
-  $("#actHint").textContent = "Terdeteksi otomatis dari file jika tersedia. Bisa diubah kapan saja.";
-  document.title = "Analisa Aktivitas Bersepeda/Berlari — Cirrus Sport";
+  $("#actHint").textContent = "Terdeteksi otomatis dari berkas jika tersedia dan dapat diubah kapan saja.";
+  document.title = "Analisis Aktivitas Bersepeda/Berlari — Cirrus Sport";
   window.scrollTo({ top: 0, behavior: "smooth" });
   toast("Data dihapus dari memori.");
 });
 window.addEventListener("beforeprint", () => { if (map && A && A.route.length) { map.invalidateSize(); map.fitBounds(L.polyline(A.route).getBounds(), { padding: [50, 30] }); } });
-window.addEventListener("afterprint", () => { if (map) setTimeout(() => map.invalidateSize(), 50); });
+window.addEventListener("afterprint", () => { if (map && A) setTimeout(() => drawMap(A), 50); });
+let rzT; window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { if (map && A && A.route.length) drawMap(A); }, 250); });
 
 // navigasi aktif
 const links = [...document.querySelectorAll(".secnav a")];
 const obs = "IntersectionObserver" in window ? new IntersectionObserver((ents) => {
   ents.forEach((en) => { if (en.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id)); });
 }, { rootMargin: "-45% 0px -50% 0px" }) : null;
-if (obs) ["ringkasan", "lap", "grafik", "data"].forEach((id) => obs.observe(document.getElementById(id)));
+if (obs) ["ringkasan", "grafik", "data", "lap"].forEach((id) => obs.observe(document.getElementById(id)));
 
 // untuk pengujian
 window.__cirrus = { parseFIT, parseGPX, analyze, handleFile };

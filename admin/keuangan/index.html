@@ -1030,7 +1030,8 @@ function renderKas() {
     '<div class="kc-grid">' + kotak + '<div class="kc-box tot"><span>Total Kas Cirrus</span><b' + (total < 0 ? ' class="minus"' : '') + '>' + rp(total) + '</b></div></div>' +
     '<div class="ka" style="display:flex;flex-wrap:wrap;gap:8px">' +
       '<button class="btn pri" type="button" id="btnPindah">⇄ Pindahkan Dana</button>' +
-      '<button class="btn" type="button" id="btnSinkron">⟲ Sinkronkan dengan dana BLU-Cirrus</button>' +
+      '<button class="btn" type="button" data-sinkron="' + esc(KAS_BISNIS) + '">⟲ Sinkronkan Dana Bisnis</button>' +
+      '<button class="btn" type="button" data-sinkron="' + esc(KAS_BLU) + '">⟲ Sinkronkan Dana BLU</button>' +
     '</div></div>';
   var warna = ['m', 'k'];
   $('kasPribadi').innerHTML = S.data.pilihan.kas.filter(function (n) { return KAS_CIRRUS.indexOf(n) < 0; }).sort().map(function (n, i) {
@@ -1121,7 +1122,7 @@ $('kasPribadi').addEventListener('click', function (e) {
 
 $('kasCirrus').addEventListener('click', function (e) {
   if (e.target.closest('#btnPindah')) return mPindah();
-  if (e.target.closest('#btnSinkron')) return mSinkron();
+  var sb = e.target.closest('[data-sinkron]'); if (sb) return mSinkron(sb.dataset.sinkron);
 });
 
 /* ---------- pindah dana antar kantong Kas Cirrus ---------- */
@@ -1154,24 +1155,24 @@ function mPindah() {
   $('pdSemua').onclick = function () { kirim(Math.max(0, pos[$('pdDari').value].saldo)); };
 }
 
-/* ---------- sinkron Dana BLU dengan saldo rekening BLU-Cirrus ---------- */
-function mSinkron() {
-  var now = posisiKas()[KAS_BLU].saldo;
-  modal('Sinkronkan dengan Dana BLU-Cirrus',
-    '<p style="margin:0 0 10px">Saldo <b>Dana BLU</b> di catatan: <b>' + rp(now) + '</b></p>' +
-    '<div class="fgrid"><label class="f"><span>Saldo BLU-Cirrus saat ini (Rp)</span><input class="in rp-in" inputmode="numeric" id="snSaldo" placeholder="Lihat di aplikasi BLU"></label>' +
+/* ---------- sinkron saldo kantong (Dana Bisnis / Dana BLU) dengan saldo nyata ---------- */
+function mSinkron(kantong) {
+  var nm = nmKantong(kantong), now = posisiKas()[kantong].saldo, blu = kantong === KAS_BLU;
+  modal('Sinkronkan ' + esc(nm),
+    '<p style="margin:0 0 10px">Saldo <b>' + esc(nm) + '</b> di catatan: <b>' + rp(now) + '</b></p>' +
+    '<div class="fgrid"><label class="f"><span>Saldo ' + esc(nm) + ' saat ini (Rp)</span><input class="in rp-in" inputmode="numeric" id="snSaldo" placeholder="' + (blu ? 'Lihat di aplikasi BLU' : 'Saldo nyata Dana Bisnis') + '"></label>' +
     '<label class="f"><span>Tanggal</span><input class="in" type="date" id="snTgl" value="' + hariIni() + '"></label></div>' +
     '<div class="alasan" id="snAlasan">' +
-      '<label><input type="radio" name="snA" value="bunga" checked><span>Bunga Tabungan<small>Selisih lebih karena bunga BLU</small></span></label>' +
-      '<label><input type="radio" name="snA" value="sesuai"><span>Penyesuaian Saldo<small>Koreksi / biaya / transaksi terlewat</small></span></label>' +
+      '<label><input type="radio" name="snA" value="bunga"' + (blu ? ' checked' : '') + '><span>Bunga Tabungan<small>Selisih lebih karena bunga</small></span></label>' +
+      '<label><input type="radio" name="snA" value="sesuai"' + (blu ? '' : ' checked') + '><span>Penyesuaian Saldo<small>Saldo awal / koreksi / transaksi terlewat</small></span></label>' +
     '</div>' +
-    '<label class="f"><span>Keterangan (opsional)</span><input class="in" id="snKet" placeholder="mis. Bunga bulan November"></label>' +
-    '<div class="pratinjau" id="snPrev" style="margin-top:12px">Isi saldo BLU-Cirrus untuk melihat selisihnya.</div>',
+    '<label class="f"><span>Keterangan (opsional)</span><input class="in" id="snKet" placeholder="' + (blu ? 'mis. Bunga bulan November' : 'mis. Saldo awal Dana Bisnis') + '"></label>' +
+    '<div class="pratinjau" id="snPrev" style="margin-top:12px">Isi saldo ' + esc(nm) + ' untuk melihat selisihnya.</div>',
     '<button class="btn" onclick="tutup()">Batal</button><button class="btn pri" id="snOk" disabled>Sinkronkan</button>');
   setTimeout(function () { $('snSaldo').focus(); }, 50);
   function prev() {
     var v = $('snSaldo').value.replace(/\D/g, ''), btn = $('snOk');
-    if (v === '') { $('snPrev').textContent = 'Isi saldo BLU-Cirrus untuk melihat selisihnya.'; btn.disabled = true; return; }
+    if (v === '') { $('snPrev').textContent = 'Isi saldo ' + nm + ' untuk melihat selisihnya.'; btn.disabled = true; return; }
     var beda = Number(v) - now, rb = document.querySelector('input[name=snA][value=bunga]');
     rb.disabled = beda < 0; rb.closest('label').style.opacity = beda < 0 ? '.45' : '';
     if (beda < 0 && rb.checked) document.querySelector('input[name=snA][value=sesuai]').checked = true;
@@ -1179,17 +1180,17 @@ function mSinkron() {
     if (!beda) { $('snPrev').innerHTML = '<b class="plus">✓ Sudah sama.</b> Tidak ada yang perlu dicatat.'; btn.disabled = true; return; }
     btn.disabled = false;
     $('snPrev').innerHTML = (beda > 0
-      ? 'Selisih <b class="plus">+' + rp(beda) + '</b> → dicatat sebagai <b>Pemasukan</b> Dana BLU (' + (bunga ? 'Bunga Tabungan' : 'Penyesuaian Saldo') + ').'
-      : 'Selisih <b class="minus">' + rp(beda) + '</b> → dicatat sebagai <b>Pengeluaran</b> Dana BLU (Penyesuaian Saldo).') +
-      '<br><span class="muted">Saldo Dana BLU menjadi ' + rp(Number(v)) + '.</span>';
+      ? 'Selisih <b class="plus">+' + rp(beda) + '</b> → dicatat sebagai <b>Pemasukan</b> ' + esc(nm) + ' (' + (bunga ? 'Bunga Tabungan' : 'Penyesuaian Saldo') + ').'
+      : 'Selisih <b class="minus">' + rp(beda) + '</b> → dicatat sebagai <b>Pengeluaran</b> ' + esc(nm) + ' (Penyesuaian Saldo).') +
+      '<br><span class="muted">Saldo ' + esc(nm) + ' menjadi ' + rp(Number(v)) + '.</span>';
   }
   $('snSaldo').addEventListener('input', prev);
   $('snAlasan').addEventListener('change', prev);
   $('snOk').onclick = function () {
     var v = $('snSaldo').value.replace(/\D/g, '');
     this.disabled = true;
-    aksi('sinkronBlu', { saldo: Number(v), alasan: document.querySelector('input[name=snA]:checked').value, tanggal: $('snTgl').value, keterangan: $('snKet').value.trim() },
-      'Dana BLU disamakan dengan BLU-Cirrus: ' + rp(Number(v)))
+    aksi('sinkronDana', { kantong: kantong, saldo: Number(v), alasan: document.querySelector('input[name=snA]:checked').value, tanggal: $('snTgl').value, keterangan: $('snKet').value.trim() },
+      nm + ' disamakan: ' + rp(Number(v)))
       .catch(function () { $('snOk').disabled = false; });
   };
 }

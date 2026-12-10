@@ -209,6 +209,13 @@ table.rekap tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-weight
 .alasan label small{display:block;font-weight:600;color:var(--mute);font-size:12px}
 .alasan label:has(input:checked){border-color:var(--ok);background:var(--okbg)}
 .pratinjau{background:#f7f8fb;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.kc-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}
+.kc-box{background:#f7f8fb;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kc-box span{display:block;font-size:12.5px;font-weight:700;color:var(--mute)}
+.kc-box b{display:block;font-size:20px;margin-top:2px;white-space:nowrap}
+.kc-box.tot{background:var(--ink);border-color:var(--ink)}
+.kc-box.tot span{color:#aeb3c5}.kc-box.tot b{color:#fff;font-size:22px}
+@media(max-width:600px){.kc-grid{grid-template-columns:1fr 1fr}.kc-box.tot{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -290,7 +297,7 @@ table.rekap tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-weight
         <div class="fgrid">
           <label class="f"><span>Tanggal</span><input class="in" type="date" id="oVTgl"></label>
           <label class="f"><span>Jumlah dibayar (Rp)</span><input class="in rp-in" inputmode="numeric" id="oVJml" placeholder="0"></label>
-          <label class="f"><span>Dibayarkan menggunakan</span><select class="in" id="oVKas"><option>Kas Cirrus</option><option>Kas Nicky</option><option>Kas Jerri</option></select></label>
+          <label class="f"><span>Dibayarkan menggunakan</span><select class="in" id="oVKas"><option>Kas Cirrus - Dana Bisnis</option><option>Kas Cirrus - Dana BLU</option><option>Kas Nicky</option><option>Kas Jerri</option></select></label>
           <label class="f"><span>Keterangan</span><input class="in" id="oVKet" placeholder="mis. Cetak banner di vendor X"></label>
         </div>
         <div class="total-bar"><span class="muted" style="font-weight:700">Total</span><b id="oTot">Rp 0</b>
@@ -327,7 +334,7 @@ table.rekap tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-weight
 
       <div class="card pad">
         <div class="row-head"><h2>Kas Keluar Masuk</h2><span class="muted" style="font-size:13px">Posisi semua waktu</span></div>
-        <p class="muted" style="margin:0 0 14px;font-size:13px">Uang pribadi yang dipakai untuk usaha dicatat sebagai <b>modal</b> di Kas Nicky / Kas Jerri. Pengembalian modal <b>selalu diambil dari Kas Cirrus</b> dan otomatis mengurangi saldo Kas Cirrus.</p>
+        <p class="muted" style="margin:0 0 14px;font-size:13px">Uang pribadi yang dipakai untuk usaha dicatat sebagai <b>modal</b> di Kas Nicky / Kas Jerri. Pengembalian modal diambil dari <b>Dana Bisnis</b> atau <b>Dana BLU</b> (keduanya Kas Cirrus) dan otomatis mengurangi saldo kantong tersebut.</p>
         <div id="kasCirrus"></div>
         <div class="kas-grid" id="kasPribadi"></div>
       </div>
@@ -517,10 +524,10 @@ function siapkanPilihan() {
   if (!$('fKat').options.length) {
     $('fKat').innerHTML = p.kategori.filter(function (s) { return KAT_OTOMATIS.indexOf(s) < 0; }).map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('');
     $('fKas').innerHTML = p.kas.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('');
-    $('fKas').value = p.kas[p.kas.length - 1];
+    $('fKas').value = p.kas.indexOf(KAS_BISNIS) >= 0 ? KAS_BISNIS : p.kas[0];
     var vk = $('oVKas').value;
     $('oVKas').innerHTML = p.kas.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('');
-    $('oVKas').value = p.kas.indexOf(vk) >= 0 ? vk : p.kas[p.kas.length - 1];
+    $('oVKas').value = p.kas.indexOf(vk) >= 0 ? vk : KAS_BISNIS;
   }
   // pilihan periode: Semua waktu + bulan-bulan yang ada datanya
   var bln = {}, now = hariIni().slice(0, 7), pilih = $('kPeriode').value || now;
@@ -646,26 +653,26 @@ $('prosesBody').addEventListener('click', function (e) {
   }
   // ----- pembayaran: Belum -----
   if (d.bayar === '0') {
-    if (!confirm('Batalkan konfirmasi pembayaran order ' + kode + '?\nPelanggan akan melihat status "Belum Terkonfirmasi".\nPemasukan order ini di Kas Cirrus juga akan dihapus.')) return;
+    if (!confirm('Batalkan konfirmasi pembayaran order ' + kode + '?\nPelanggan akan melihat status "Belum Terkonfirmasi".\nPemasukan order ini di Kas Cirrus (Dana Bisnis) juga akan dihapus.')) return;
     aksi('konfirmasiBayar', { kode: kode, ok: false }, kode + ' → pembayaran Belum');
     return;
   }
   // ----- pembayaran: OK -----
   if (d.bayar === '1') {
-    if (!x.sisa) { aksi('konfirmasiBayar', { kode: kode, ok: true }, kode + ' → pembayaran OK · masuk Kas Cirrus'); return; }
+    if (!x.sisa) { aksi('konfirmasiBayar', { kode: kode, ok: true }, kode + ' → pembayaran OK · masuk Dana Bisnis'); return; }
     modal('Konfirmasi Pembayaran — ' + kode,
       '<p style="margin:0 0 12px">' + esc(x.nama) + ' · Total ' + rp(x.total) + ' · Sisa <b class="minus">' + rp(x.sisa) + '</b></p>' +
       '<p style="margin:0 0 12px">Order ini masih ada sisa tagihan di Sheet. Catat juga uang yang masuk?</p>' +
-      '<p class="muted" style="margin:0 0 12px;font-size:12.5px">Setelah OK, total uang yang sudah dibayar pelanggan otomatis masuk <b>Kas Cirrus</b> (Pemasukan · Pembayaran Order).</p>' +
+      '<p class="muted" style="margin:0 0 12px;font-size:12.5px">Setelah OK, total uang yang sudah dibayar pelanggan otomatis masuk <b>Kas Cirrus · Dana Bisnis</b> (Pemasukan · Pembayaran Order).</p>' +
       '<label class="f"><span>Nominal diterima (Rp)</span><input class="in rp-in" inputmode="numeric" id="kfNom" value="' + ribu(x.sisa) + '"></label>',
       '<button class="btn" onclick="tutup()">Batal</button><button class="btn" id="kfSaja">OK saja</button><button class="btn pink" id="kfCatat">OK + catat pembayaran</button>');
-    $('kfSaja').onclick = function () { this.disabled = true; aksi('konfirmasiBayar', { kode: kode, ok: true }, kode + ' → pembayaran OK · masuk Kas Cirrus').catch(function () {}); };
+    $('kfSaja').onclick = function () { this.disabled = true; aksi('konfirmasiBayar', { kode: kode, ok: true }, kode + ' → pembayaran OK · masuk Dana Bisnis').catch(function () {}); };
     $('kfCatat').onclick = function () {
       var nom = num($('kfNom').value);
       if (!nom) return toast('Isi nominal yang diterima', true);
       this.disabled = true;
       api('bayar', { kode: kode, nominal: nom })
-        .then(function () { return aksi('konfirmasiBayar', { kode: kode, ok: true }, kode + ' → pembayaran OK & masuk Kas Cirrus'); })
+        .then(function () { return aksi('konfirmasiBayar', { kode: kode, ok: true }, kode + ' → pembayaran OK & masuk Dana Bisnis'); })
         .catch(function (e) { toast(e.message, true); $('kfCatat').disabled = false; });
     };
   }
@@ -886,7 +893,7 @@ $('oNama').addEventListener('input', function () {
 function resetManual() {
   HP_OTOMATIS = '';
   $('oNama').value = ''; $('oHp').value = ''; $('oTgl').value = hariIni(); $('oDl').value = ''; $('oCat').value = '';
-  $('oVTgl').value = hariIni(); $('oVJml').value = ''; $('oVKet').value = ''; $('oVKas').value = 'Kas Cirrus';
+  $('oVTgl').value = hariIni(); $('oVJml').value = ''; $('oVKet').value = ''; $('oVKas').value = KAS_BISNIS;
   $('oItems').innerHTML = ''; tambahItemManual(); totalManual();
 }
 $('oReset').addEventListener('click', resetManual);
@@ -952,8 +959,10 @@ $('omSukses').addEventListener('click', function (e) {
    ================================================================= */
 var KEU_JENIS = 'Pengeluaran';
 // kategori yang dicatat otomatis oleh tombol (tidak muncul di form Catat Keuangan)
-var KAT_OTOMATIS = ['Pembayaran Order', 'Pengembalian Modal', 'Bunga Tabungan', 'Penyesuaian Saldo'];
-var KAS_UTAMA = 'Kas Cirrus';
+var KAT_OTOMATIS = ['Pembayaran Order', 'Pengembalian Modal', 'Bunga Tabungan', 'Penyesuaian Saldo', 'Pindah Dana'];
+// kategori perpindahan uang antar kas sendiri (tidak dihitung sebagai pemasukan/pengeluaran usaha di Ringkasan)
+var KAT_INTERNAL = ['Pengembalian Modal', 'Pindah Dana'];
+var KAS_BISNIS = 'Kas Cirrus - Dana Bisnis', KAS_BLU = 'Kas Cirrus - Dana BLU', KAS_CIRRUS = [KAS_BISNIS, KAS_BLU];
 function setJenis(j) {
   KEU_JENIS = j;
   Array.prototype.forEach.call($('fJenis').children, function (b) { b.classList.toggle('on', b.dataset.jenis === j); });
@@ -991,29 +1000,40 @@ function renderKeuangan() {
 }
 
 /* ---------- Kas Keluar Masuk: posisi semua waktu ---------- */
+function nmKantong(k) { return String(k).replace('Kas Cirrus - ', ''); }
 function posisiKas() {
   var pos = {};
-  S.data.pilihan.kas.forEach(function (k) { pos[k] = { masuk: 0, keluar: 0 }; });
+  S.data.pilihan.kas.forEach(function (k) { pos[k] = { masuk: 0, keluar: 0, pindahMasuk: 0, pindahKeluar: 0, kembali: 0, masukLain: 0, keluarLain: 0 }; });
   S.data.keuangan.forEach(function (k) {
     var x = pos[k['Kas']]; if (!x) return;
-    if (k['Jenis'] === 'Pemasukan') x.masuk += num(k['Jumlah']); else x.keluar += num(k['Jumlah']);
+    var j = num(k['Jumlah']), kat = k['Kategori'];
+    if (k['Jenis'] === 'Pemasukan') {
+      x.masuk += j;
+      if (kat === 'Pindah Dana') x.pindahMasuk += j; else x.masukLain += j;
+    } else {
+      x.keluar += j;
+      if (kat === 'Pindah Dana') x.pindahKeluar += j; else if (kat === 'Pengembalian Modal') x.kembali += j; else x.keluarLain += j;
+    }
   });
   Object.keys(pos).forEach(function (n) { var x = pos[n]; x.saldo = x.masuk - x.keluar; x.belum = Math.max(0, x.keluar - x.masuk); });
-  var c = pos[KAS_UTAMA] || { saldo: 0 };
-  Object.keys(pos).forEach(function (n) { if (n !== KAS_UTAMA) pos[n].siap = Math.max(0, Math.min(pos[n].belum, c.saldo)); });
+  var cir = KAS_CIRRUS.reduce(function (s, k) { return s + Math.max(0, (pos[k] || { saldo: 0 }).saldo); }, 0);
+  Object.keys(pos).forEach(function (n) { if (KAS_CIRRUS.indexOf(n) < 0) pos[n].siap = Math.max(0, Math.min(pos[n].belum, cir)); });
   return pos;
 }
 function renderKas() {
-  var pos = posisiKas(), c = pos[KAS_UTAMA] || { masuk: 0, keluar: 0, saldo: 0 };
-  $('kasCirrus').innerHTML = '<div class="kas-card"><div class="kh"><h3>KAS CIRRUS</h3><span class="muted" style="font-size:12.5px">Rekening BLU-Cirrus</span></div>' +
-    '<div class="kas-cirrus">' +
-      '<div class="kr"><span class="muted">Total pemasukan</span><b class="plus">' + rp(c.masuk) + '</b></div>' +
-      '<div class="kr"><span class="muted">Total pengeluaran</span><b class="minus">' + rp(c.keluar) + '</b></div>' +
-      '<div class="kr big"><span class="muted">Saldo Kas Cirrus</span><b class="' + (c.saldo < 0 ? 'minus' : '') + '">' + rp(c.saldo) + '</b></div>' +
-      '<button class="btn pri" type="button" id="btnSinkron">⟲ Sinkronkan dengan dana BLU-Cirrus</button>' +
+  var pos = posisiKas(), total = 0;
+  var kotak = KAS_CIRRUS.map(function (k) {
+    var sal = pos[k] ? pos[k].saldo : 0; total += sal;
+    return '<div class="kc-box"><span>' + esc(nmKantong(k)) + '</span><b' + (sal < 0 ? ' class="minus"' : '') + '>' + rp(sal) + '</b></div>';
+  }).join('');
+  $('kasCirrus').innerHTML = '<div class="kas-card"><div class="kh"><h3>KAS CIRRUS</h3></div>' +
+    '<div class="kc-grid">' + kotak + '<div class="kc-box tot"><span>Total Kas Cirrus</span><b' + (total < 0 ? ' class="minus"' : '') + '>' + rp(total) + '</b></div></div>' +
+    '<div class="ka" style="display:flex;flex-wrap:wrap;gap:8px">' +
+      '<button class="btn pri" type="button" id="btnPindah">⇄ Pindahkan Dana</button>' +
+      '<button class="btn" type="button" id="btnSinkron">⟲ Sinkronkan dengan dana BLU-Cirrus</button>' +
     '</div></div>';
   var warna = ['m', 'k'];
-  $('kasPribadi').innerHTML = S.data.pilihan.kas.filter(function (n) { return n !== KAS_UTAMA; }).sort().map(function (n, i) {
+  $('kasPribadi').innerHTML = S.data.pilihan.kas.filter(function (n) { return KAS_CIRRUS.indexOf(n) < 0; }).sort().map(function (n, i) {
     var x = pos[n], nm = esc(n);
     return '<div class="kas-card ' + warna[i % 2] + '"><div class="kh"><h3>' + esc(n.replace(/^Kas /, '').toUpperCase()) + '</h3>' +
         '<button class="btn sm ghost r" type="button" data-catat-modal="' + nm + '">+ Catat Modal</button></div>' +
@@ -1023,15 +1043,31 @@ function renderKas() {
       '<div class="kr" style="border-bottom:0"><span>Siap dikembalikan sekarang</span><b>' + rp(x.siap) + '</b></div>' +
       (x.belum > x.siap ? '<div class="muted" style="font-size:12px">Saldo Kas Cirrus belum cukup untuk mengembalikan semuanya.</div>' : '') +
       '<div class="ka">' +
-        '<button class="btn pri" type="button" data-kembali-semua="' + nm + '"' + (x.siap ? '' : ' disabled') + '>Kembalikan Semua (' + rp(x.siap) + ')</button>' +
+        '<button class="btn pri" type="button" data-kembali-semua="' + nm + '"' + (x.siap ? '' : ' disabled') + '>Kembalikan Semua</button>' +
         '<button class="btn" type="button" data-kembali-sebagian="' + nm + '"' + (x.siap ? '' : ' disabled') + '>Kembalikan Sebagian</button>' +
       '</div></div>';
   }).join('');
 }
+
+// pilihan sumber dana (Dana Bisnis / Dana BLU) untuk pengembalian modal
+function htmlSumber(pos, belum, pilih) {
+  return '<div class="alasan" id="kbSumber">' + KAS_CIRRUS.map(function (k) {
+    var sal = pos[k] ? pos[k].saldo : 0, bisa = Math.max(0, Math.min(belum, sal));
+    return '<label' + (bisa ? '' : ' style="opacity:.45"') + '><input type="radio" name="kbS" value="' + esc(k) + '"' + (k === pilih ? ' checked' : '') + (bisa ? '' : ' disabled') + '>' +
+      '<span>Kas Cirrus · ' + esc(nmKantong(k)) + '<small>Saldo ' + rp(sal) + (bisa ? ' · bisa ' + rp(bisa) : ' · tidak cukup') + '</small></span></label>';
+  }).join('') + '</div>';
+}
+function sumberAwal(pos, belum) {
+  // pilih kantong yang bisa mengembalikan paling banyak (Dana Bisnis kalau sama)
+  var a = Math.min(belum, Math.max(0, pos[KAS_BISNIS].saldo)), b = Math.min(belum, Math.max(0, pos[KAS_BLU].saldo));
+  return b > a ? KAS_BLU : KAS_BISNIS;
+}
+function sumberDipilih() { var r = document.querySelector('input[name=kbS]:checked'); return r ? r.value : ''; }
+
 $('kasPribadi').addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
   var d = b.dataset, kas = d.catatModal || d.kembaliSemua || d.kembaliSebagian; if (!kas) return;
-  var x = posisiKas()[kas], nama = kas.replace(/^Kas /, '').toUpperCase();
+  var pos = posisiKas(), x = pos[kas], nama = kas.replace(/^Kas /, '').toUpperCase();
   if (d.catatModal) {
     setJenis('Pengeluaran'); $('fKas').value = kas; $('fTgl').value = hariIni();
     $('fKeu').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1039,40 +1075,90 @@ $('kasPribadi').addEventListener('click', function (e) {
     toast('Isi pengeluaran yang dibayar pakai ' + kas);
     return;
   }
+  var awal = sumberAwal(pos, x.belum);
+  function maks() { var s = sumberDipilih(); return s ? Math.max(0, Math.min(x.belum, pos[s].saldo)) : 0; }
+
   if (d.kembaliSemua) {
-    modal('Kembalikan Semua',
-      '<p style="margin:0 0 8px;font-size:15px">Kembalikan modal <b>' + rp(x.siap) + '</b> ke <b>' + esc(nama) + '</b>? Kas Cirrus akan berkurang.</p>' +
-      '<p class="muted" style="margin:0;font-size:13px">Tercatat otomatis di Keuangan: Pengeluaran Kas Cirrus &amp; Pemasukan ' + esc(kas) + ' (kategori Pengembalian Modal).' +
-      (x.belum > x.siap ? ' Sisa ' + rp(x.belum - x.siap) + ' bisa dikembalikan setelah saldo Kas Cirrus cukup.' : '') + '</p>',
+    modal('Kembalikan Semua — ' + esc(nama),
+      '<p style="margin:0 0 4px">Belum dikembalikan ke <b>' + esc(nama) + '</b>: <b class="minus">' + rp(x.belum) + '</b></p>' +
+      '<p class="muted" style="margin:0;font-size:13px">Ambil dari kantong Kas Cirrus:</p>' + htmlSumber(pos, x.belum, awal) +
+      '<div class="pratinjau" id="kbPrev"></div>',
       '<button class="btn" onclick="tutup()">Batal</button><button class="btn pri" id="kbOk">Ya, lanjutkan</button>');
+    var prev = function () {
+      var s = sumberDipilih(), m = maks();
+      $('kbPrev').innerHTML = 'Kembalikan modal <b>' + rp(m) + '</b> ke <b>' + esc(nama) + '</b>? <b>' + esc(nmKantong(s)) + '</b> akan berkurang.' +
+        (x.belum > m ? '<br><span class="muted">Sisa ' + rp(x.belum - m) + ' bisa dikembalikan dari kantong lain atau nanti.</span>' : '');
+      $('kbOk').disabled = !m;
+    };
+    $('kbSumber').addEventListener('change', prev); prev();
     $('kbOk').onclick = function () {
+      var s = sumberDipilih(), m = maks(); if (!m) return;
       this.disabled = true;
-      aksi('kembalikanModal', { kas: kas, jumlah: x.siap, tanggal: hariIni() }, 'Modal ' + rp(x.siap) + ' dikembalikan ke ' + nama)
+      aksi('kembalikanModal', { kas: kas, sumber: s, jumlah: m, tanggal: hariIni() }, 'Modal ' + rp(m) + ' dikembalikan ke ' + nama + ' dari ' + nmKantong(s))
         .catch(function () { $('kbOk').disabled = false; });
     };
     return;
   }
   modal('Kembalikan Sebagian — ' + esc(nama),
-    '<div class="pratinjau" style="margin-bottom:12px">Belum dikembalikan <b class="minus">' + rp(x.belum) + '</b> · Maksimal sekarang <b>' + rp(x.siap) + '</b> (saldo Kas Cirrus ' + rp(posisiKas()[KAS_UTAMA].saldo) + ')</div>' +
+    '<p style="margin:0 0 4px">Belum dikembalikan ke <b>' + esc(nama) + '</b>: <b class="minus">' + rp(x.belum) + '</b></p>' +
+    '<p class="muted" style="margin:0;font-size:13px">Ambil dari kantong Kas Cirrus:</p>' + htmlSumber(pos, x.belum, awal) +
     '<div class="fgrid"><label class="f"><span>Nominal dikembalikan (Rp)</span><input class="in rp-in" inputmode="numeric" id="kbNom" placeholder="0"></label>' +
     '<label class="f"><span>Tanggal</span><input class="in" type="date" id="kbTgl" value="' + hariIni() + '"></label></div>' +
-    '<p class="muted" style="margin:10px 0 0;font-size:12.5px">Kas Cirrus berkurang sebesar nominal ini.</p>',
+    '<p class="muted" style="margin:10px 0 0;font-size:12.5px" id="kbMaks"></p>',
     '<button class="btn" onclick="tutup()">Batal</button><button class="btn pri" id="kbOk">Kembalikan</button>');
+  var info = function () { $('kbMaks').innerHTML = 'Maksimal dari ' + esc(nmKantong(sumberDipilih())) + ': <b>' + rp(maks()) + '</b>. Kantong ini berkurang sebesar nominal yang dikembalikan.'; };
+  $('kbSumber').addEventListener('change', info); info();
   setTimeout(function () { $('kbNom').focus(); }, 50);
   $('kbOk').onclick = function () {
-    var nom = num($('kbNom').value);
+    var nom = num($('kbNom').value), s = sumberDipilih();
     if (!nom) return toast('Isi nominal pengembalian', true);
-    if (nom > x.siap) return toast('Maksimal ' + rp(x.siap), true);
+    if (nom > maks()) return toast('Maksimal ' + rp(maks()) + ' dari ' + nmKantong(s), true);
     this.disabled = true;
-    aksi('kembalikanModal', { kas: kas, jumlah: nom, tanggal: $('kbTgl').value }, 'Modal ' + rp(nom) + ' dikembalikan ke ' + nama)
+    aksi('kembalikanModal', { kas: kas, sumber: s, jumlah: nom, tanggal: $('kbTgl').value }, 'Modal ' + rp(nom) + ' dikembalikan ke ' + nama + ' dari ' + nmKantong(s))
       .catch(function () { $('kbOk').disabled = false; });
   };
 });
+
 $('kasCirrus').addEventListener('click', function (e) {
-  if (!e.target.closest('#btnSinkron')) return;
-  var now = posisiKas()[KAS_UTAMA].saldo;
+  if (e.target.closest('#btnPindah')) return mPindah();
+  if (e.target.closest('#btnSinkron')) return mSinkron();
+});
+
+/* ---------- pindah dana antar kantong Kas Cirrus ---------- */
+function mPindah() {
+  var pos = posisiKas();
+  modal('Pindahkan Dana Kas Cirrus',
+    '<div class="fgrid">' +
+      '<label class="f"><span>Dari</span><select class="in" id="pdDari">' + KAS_CIRRUS.map(function (k) { return '<option value="' + esc(k) + '">' + esc(nmKantong(k)) + ' (saldo ' + rp(pos[k].saldo) + ')</option>'; }).join('') + '</select></label>' +
+      '<label class="f"><span>Ke</span><input class="in" id="pdKe" readonly></label>' +
+      '<label class="f"><span>Nominal (Rp)</span><input class="in rp-in" inputmode="numeric" id="pdNom" placeholder="0"></label>' +
+      '<label class="f"><span>Tanggal</span><input class="in" type="date" id="pdTgl" value="' + hariIni() + '"></label>' +
+      '<label class="f full"><span>Keterangan (opsional)</span><input class="in" id="pdKet" placeholder="mis. Setor ke rekening BLU"></label>' +
+    '</div>' +
+    '<p class="muted" style="margin:10px 0 0;font-size:12.5px">Total Kas Cirrus tidak berubah, hanya berpindah kantong.</p>',
+    '<button class="btn" onclick="tutup()">Batal</button><button class="btn" id="pdSemua">Pindahkan Semua</button><button class="btn pri" id="pdOk">Pindahkan</button>');
+  function ke() { return KAS_CIRRUS.filter(function (k) { return k !== $('pdDari').value; })[0]; }
+  function seg() { $('pdKe').value = nmKantong(ke()); }
+  $('pdDari').addEventListener('change', seg); seg();
+  setTimeout(function () { $('pdNom').focus(); }, 50);
+  function kirim(nom) {
+    var dari = $('pdDari').value, saldo = pos[dari].saldo;
+    if (!nom) return toast('Isi nominal yang dipindahkan', true);
+    if (nom > saldo) return toast('Saldo ' + nmKantong(dari) + ' hanya ' + rp(saldo), true);
+    $('pdOk').disabled = $('pdSemua').disabled = true;
+    aksi('pindahDana', { dari: dari, ke: ke(), jumlah: nom, tanggal: $('pdTgl').value, keterangan: $('pdKet').value.trim() },
+      rp(nom) + ' dipindah dari ' + nmKantong(dari) + ' ke ' + nmKantong(ke()))
+      .catch(function () { $('pdOk').disabled = $('pdSemua').disabled = false; });
+  }
+  $('pdOk').onclick = function () { kirim(num($('pdNom').value)); };
+  $('pdSemua').onclick = function () { kirim(Math.max(0, pos[$('pdDari').value].saldo)); };
+}
+
+/* ---------- sinkron Dana BLU dengan saldo rekening BLU-Cirrus ---------- */
+function mSinkron() {
+  var now = posisiKas()[KAS_BLU].saldo;
   modal('Sinkronkan dengan Dana BLU-Cirrus',
-    '<p style="margin:0 0 10px">Saldo Kas Cirrus di catatan: <b>' + rp(now) + '</b></p>' +
+    '<p style="margin:0 0 10px">Saldo <b>Dana BLU</b> di catatan: <b>' + rp(now) + '</b></p>' +
     '<div class="fgrid"><label class="f"><span>Saldo BLU-Cirrus saat ini (Rp)</span><input class="in rp-in" inputmode="numeric" id="snSaldo" placeholder="Lihat di aplikasi BLU"></label>' +
     '<label class="f"><span>Tanggal</span><input class="in" type="date" id="snTgl" value="' + hariIni() + '"></label></div>' +
     '<div class="alasan" id="snAlasan">' +
@@ -1087,16 +1173,15 @@ $('kasCirrus').addEventListener('click', function (e) {
     var v = $('snSaldo').value.replace(/\D/g, ''), btn = $('snOk');
     if (v === '') { $('snPrev').textContent = 'Isi saldo BLU-Cirrus untuk melihat selisihnya.'; btn.disabled = true; return; }
     var beda = Number(v) - now, rb = document.querySelector('input[name=snA][value=bunga]');
-    // saldo BLU lebih kecil → bukan bunga, otomatis Penyesuaian Saldo
     rb.disabled = beda < 0; rb.closest('label').style.opacity = beda < 0 ? '.45' : '';
     if (beda < 0 && rb.checked) document.querySelector('input[name=snA][value=sesuai]').checked = true;
     var bunga = rb.checked;
     if (!beda) { $('snPrev').innerHTML = '<b class="plus">✓ Sudah sama.</b> Tidak ada yang perlu dicatat.'; btn.disabled = true; return; }
     btn.disabled = false;
     $('snPrev').innerHTML = (beda > 0
-      ? 'Selisih <b class="plus">+' + rp(beda) + '</b> → dicatat sebagai <b>Pemasukan</b> Kas Cirrus (' + (bunga ? 'Bunga Tabungan' : 'Penyesuaian Saldo') + ').'
-      : 'Selisih <b class="minus">' + rp(beda) + '</b> → dicatat sebagai <b>Pengeluaran</b> Kas Cirrus (Penyesuaian Saldo).') +
-      '<br><span class="muted">Saldo Kas Cirrus menjadi ' + rp(Number(v)) + '.</span>';
+      ? 'Selisih <b class="plus">+' + rp(beda) + '</b> → dicatat sebagai <b>Pemasukan</b> Dana BLU (' + (bunga ? 'Bunga Tabungan' : 'Penyesuaian Saldo') + ').'
+      : 'Selisih <b class="minus">' + rp(beda) + '</b> → dicatat sebagai <b>Pengeluaran</b> Dana BLU (Penyesuaian Saldo).') +
+      '<br><span class="muted">Saldo Dana BLU menjadi ' + rp(Number(v)) + '.</span>';
   }
   $('snSaldo').addEventListener('input', prev);
   $('snAlasan').addEventListener('change', prev);
@@ -1104,10 +1189,10 @@ $('kasCirrus').addEventListener('click', function (e) {
     var v = $('snSaldo').value.replace(/\D/g, '');
     this.disabled = true;
     aksi('sinkronBlu', { saldo: Number(v), alasan: document.querySelector('input[name=snA]:checked').value, tanggal: $('snTgl').value, keterangan: $('snKet').value.trim() },
-      'Kas Cirrus disamakan dengan BLU-Cirrus: ' + rp(Number(v)))
+      'Dana BLU disamakan dengan BLU-Cirrus: ' + rp(Number(v)))
       .catch(function () { $('snOk').disabled = false; });
   };
-});
+}
 $('keuBody').addEventListener('click', function (e) {
   var b = e.target.closest('[data-hapus-keu]'); if (!b) return;
   var k = S.data.keuangan.filter(function (x) { return String(x['ID']) === b.dataset.hapusKeu; })[0];
@@ -1117,6 +1202,7 @@ $('keuBody').addEventListener('click', function (e) {
     '<p style="margin:0 0 8px;font-size:18px"><b>' + rp(k['Jumlah']) + '</b></p>' +
     '<p class="muted" style="margin:0;font-size:13px">' + esc(k['Keterangan'] || '') + '</p>' +
     (/^RTN-/.test(String(k['ID'])) ? '<p style="margin:12px 0 0;font-size:13px">Ini catatan <b>Pengembalian Modal</b> — pasangannya (Kas Cirrus keluar &amp; kas pribadi masuk) ikut terhapus.</p>' : '') +
+    (/^PND-/.test(String(k['ID'])) ? '<p style="margin:12px 0 0;font-size:13px">Ini catatan <b>Pindah Dana</b> antar kantong — pasangannya ikut terhapus.</p>' : '') +
     '<p style="margin:12px 0 0;color:var(--bad);font-size:13px">Baris ini akan dihapus permanen dari tab KEUANGAN di Sheet.</p>',
     '<button class="btn" onclick="tutup()">Batal</button><button class="btn redfill" id="hkOk">Hapus Data</button>');
   $('hkOk').onclick = function () {
@@ -1230,7 +1316,7 @@ function renderRingkasan() {
   var bln = $('bulan').value, g = grupOrder(), keu = S.data.keuangan;
   var gB = g.filter(function (x) { return String(x.tanggal).slice(0, 7) === bln && !x.batal; });
   var kB = keu.filter(function (k) { return String(k['Tanggal']).slice(0, 7) === bln; });
-  var jumlah = function (arr, jenis) { return arr.filter(function (k) { return k['Jenis'] === jenis; }).reduce(function (s, k) { return s + num(k['Jumlah']); }, 0); };
+  var jumlah = function (arr, jenis, semua) { return arr.filter(function (k) { return k['Jenis'] === jenis && (semua || KAT_INTERNAL.indexOf(k['Kategori']) < 0); }).reduce(function (s, k) { return s + num(k['Jumlah']); }, 0); };
   var omzet = gB.reduce(function (s, x) { return s + x.total; }, 0);
   var dibayar = gB.reduce(function (s, x) { return s + x.dibayar; }, 0);
   var hpp = gB.reduce(function (s, x) { return s + x.modal; }, 0);
@@ -1240,8 +1326,8 @@ function renderRingkasan() {
   var piutang = g.reduce(function (s, x) { return s + x.sisa; }, 0);
   $('statNow').innerHTML = S.data.pilihan.kas.map(function (nama) {
     var a = keu.filter(function (k) { return k['Kas'] === nama; });
-    return stat('Selisih ' + nama, rp(jumlah(a, 'Pemasukan') - jumlah(a, 'Pengeluaran')));
-  }).join('') + stat('Piutang pelanggan', rp(piutang)) +
+    return stat((KAS_CIRRUS.indexOf(nama) >= 0 ? 'Saldo ' : 'Selisih ') + nama, rp(jumlah(a, 'Pemasukan', true) - jumlah(a, 'Pengeluaran', true)));
+  }).join('') + stat('Total Kas Cirrus', rp(keu.filter(function (k) { return KAS_CIRRUS.indexOf(k['Kas']) >= 0; }).reduce(function (s, k) { return s + (k['Jenis'] === 'Pemasukan' ? 1 : -1) * num(k['Jumlah']); }, 0)), true) + stat('Piutang pelanggan', rp(piutang)) +
     stat('Order belum selesai', g.filter(function (x) { return x.status !== 'Selesai' && !x.batal; }).length);
   $('statStatus').innerHTML = S.data.pilihan.status.map(function (s) {
     return '<span class="chip">' + esc(s) + ': ' + g.filter(function (x) { return x.status === s; }).length + '</span>';

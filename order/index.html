@@ -550,10 +550,11 @@ function bukaCheckout() {
     '<div style="margin-top:16px;background:#f7f8fb;border-radius:12px;padding:12px 14px">' +
       S.cart.map(function (c, i) { return '<div class="sum-line"><span>' + (i + 1) + '. ' + esc(c.bahan) + ' ' + c.p + '×' + c.l + ' cm ×' + c.qty + '</span><b>' + rp(c.total) + '</b></div>'; }).join('') +
       '<div class="sum-line" style="font-size:16px"><b>Total</b><b style="color:var(--m)">' + rp(tot) + '</b></div></div>' +
+    '<p class="hide" id="ketOngkir" style="font-size:13px;margin:12px 0 0;background:#fff4dc;border-radius:12px;padding:10px 14px"><b>Ongkir dihitung admin.</b> Total tagihan muncul di halaman pembayaran setelah ongkir diisi, jadi mohon jangan transfer dulu.</p>' +
     '<p class="muted" style="font-size:12.5px;margin:12px 0 0">Setelah klik <b>Lanjutkan Pembayaran</b>, pesanan & file desain tersimpan dan Anda diarahkan ke halaman pembayaran.</p>',
     '<button class="btn" onclick="tutup()">Kembali</button><button class="btn pink" id="btnKirim">' + ikon('i-card') + 'Lanjutkan Pembayaran</button>');
   Array.prototype.forEach.call(document.querySelectorAll('input[name=kirim]'), function (r) {
-    r.addEventListener('change', function () { $('alamatWrap').classList.toggle('hide', this.value !== 'Dikirim' || !this.checked); });
+    r.addEventListener('change', function () { var kirim = this.value === 'Dikirim' && this.checked; $('alamatWrap').classList.toggle('hide', !kirim); $('ketOngkir').classList.toggle('hide', !kirim); });
   });
   $('btnKirim').onclick = kirimPesanan;
 }
@@ -578,6 +579,9 @@ function kirimKeServer(p) {
   $('ov').replaceWith($('ov').cloneNode(true));   // tidak bisa ditutup selama proses
 
   var items = S.cart.map(function (c) { var x = Object.assign({}, c); delete x.fileObj; return x; });
+  // isi pesanan yang sama = ID yang sama, supaya klik ulang saat koneksi putus tidak membuat order dobel
+  var sidik = JSON.stringify([p, items]);
+  if (S.sidik !== sidik) { S.sidik = sidik; S.reqId = Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
   var butuhUpload = S.cart.filter(function (c) { return c.fileObj; });
   Promise.all(butuhUpload.map(function (c) {
     return new Promise(function (res, rej) {
@@ -588,7 +592,7 @@ function kirimKeServer(p) {
     });
   })).then(function (files) {
     return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ name: 'orderWeb', args: { pemesan: p, items: items, files: files } }) })
+      body: JSON.stringify({ name: 'orderWeb', args: { reqId: S.reqId, pemesan: p, items: items, files: files } }) })
       .then(function (r) { return r.json(); }, function () { throw new Error('Tidak bisa terhubung. Periksa internet lalu coba lagi.'); });
   }).then(function (r) {
     if (!r.ok) throw new Error(r.error || 'Gagal menyimpan pesanan');

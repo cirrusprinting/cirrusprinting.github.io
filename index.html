@@ -259,6 +259,8 @@ header{position:relative;z-index:60}
 .menu-panel b{display:block;font-size:15px;line-height:1.25}
 .menu-panel small{display:block;font-size:12.5px;color:var(--mute);font-weight:600}
 @media(max-width:420px){.menu-btn{padding:8px 12px;font-size:13px}}
+.kunci{background:#fff4dc;border:1px solid #f0cf85;border-radius:16px;padding:20px;display:grid;gap:10px}
+.kunci b{font-size:18px}.kunci .hitung{font-size:40px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -676,14 +678,37 @@ function alertSalah(pesan){
 }
 function loadingBox(){return '<div class="card pad loadbox"><span class="spin"></span>Mencari pesanan…</div>'}
 
+/* ---------- batas percobaan: 5x gagal → kunci 5 menit (dijaga juga oleh server) ---------- */
+var KUNCI_KEY='cirrus_kunci',DEV_KEY='cirrus_perangkat',KUNCI_JAM=null,KUNCI_MEM=0;
+function simpanLokal(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function bacaLokal(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+var PERANGKAT=bacaLokal(DEV_KEY)||(Date.now().toString(36)+Math.random().toString(36).slice(2,12));
+simpanLokal(DEV_KEY,PERANGKAT);
+function sisaKunci(){return Math.max(0,Math.ceil((Math.max(KUNCI_MEM,Number(bacaLokal(KUNCI_KEY))||0)-Date.now())/1000))}
+function menit(d){return Math.floor(d/60)+':'+('0'+d%60).slice(-2)}
+function tampilKunci(hasil){
+  var html='<div class="kunci" role="alert"><b>Anda sudah gagal 5 kali</b><div>Silakan hubungi admin untuk menanyakan kode order Anda, atau coba lagi setelah waktu habis.</div><div class="hitung" data-hitung>'+menit(sisaKunci())+'</div><a class="btn wa block" target="_blank" rel="noopener" href="'+waLink('Hallo Admin Cirrus, saya gagal melacak pesanan. Mohon bantu cek kode order saya.')+'">Hubungi WhatsApp Admin</a></div>';
+  ['lHasil','cHasil','bHasil'].forEach(function(i){if(i===hasil||!$(i).innerHTML||$(i).querySelector('.alert'))$(i).innerHTML=html});
+  clearInterval(KUNCI_JAM);
+  var tik=function(){
+    var d=sisaKunci();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hitung]'),function(x){x.textContent=menit(d)});
+    ['fLacak','fCek','fBayar'].forEach(function(f){$(f).querySelector('button').disabled=d>0});
+    if(!d){clearInterval(KUNCI_JAM);KUNCI_MEM=0;Array.prototype.forEach.call(document.querySelectorAll('.kunci'),function(x){x.remove()})}
+  };
+  tik();KUNCI_JAM=setInterval(tik,1000);
+}
+
 // ambil data order dari Sheet lewat Apps Script
 function cariOrder(kode,hp){
   return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({name:'lacak',args:{kode:kode,hp:hp}})})
+    body:JSON.stringify({name:'lacak',args:{kode:kode,hp:hp,perangkat:PERANGKAT}})})
     .then(function(r){return r.json()},function(){throw new Error('Tidak bisa terhubung. Periksa koneksi internet Anda.')})
     .then(function(r){
       if(!r.ok){
-        var m=r.error||'';
+        var m=r.error||'',c=/^(TERKUNCI|SALAH):(\d+)/.exec(m);
+        if(c&&c[1]==='TERKUNCI'){KUNCI_MEM=Date.now()+Number(c[2])*1000;simpanLokal(KUNCI_KEY,String(KUNCI_MEM));throw new Error('TERKUNCI')}
+        if(c)throw new Error('Maaf kode atau no HP salah. Sisa percobaan: '+c[2]+' kali.');
         throw new Error(/tidak ditemukan|Isi 4 digit/i.test(m)?'Maaf kode atau no HP salah':m);
       }
       return JSON.parse(r.data);
@@ -693,10 +718,11 @@ function cariOrder(kode,hp){
 function jalankan(form,kode,hp,hasil,tampilkan){
   var k=$(kode).value.trim(),h=$(hp).value.trim(),btn=$(form).querySelector('button');
   if(k.length!==4||h.length!==2){$(hasil).innerHTML=alertSalah();return}
+  if(sisaKunci()){tampilKunci(hasil);return}
   btn.disabled=true;$(hasil).innerHTML=loadingBox();
   cariOrder(k,h).then(function(o){$(hasil).innerHTML=tampilkan(o)})
-    .catch(function(e){$(hasil).innerHTML=alertSalah(e.message)})
-    .then(function(){btn.disabled=false});
+    .catch(function(e){if(e.message==='TERKUNCI'){tampilKunci(hasil);return}$(hasil).innerHTML=alertSalah(e.message)})
+    .then(function(){btn.disabled=sisaKunci()>0});
 }
 
 function htmlLacak(o){
@@ -714,8 +740,9 @@ function htmlLacak(o){
     '<h3 style="margin:14px 0 4px">Halo '+esc(o.nama)+'! 👋</h3><p class="muted" style="margin:0">'+esc(STATUS_PESAN[o.status]||'')+'</p>'+steps+
     items+
     '<div class="line"><span class="muted">Tanggal order</span><b>'+tglId(o.tanggal)+'</b></div>'+
-    (o.deadline?'<div class="line"><span class="muted">Estimasi selesai</span><b>'+tglId(o.deadline)+'</b></div>':'')+
-    '<div class="line"><span class="muted">Pembayaran</span><b>'+esc(o.statusBayar)+'</b></div>'+riw+'</div>';
+    (o.refund?'<div class="line"><span class="muted">Dana dikembalikan</span><b>'+rp(o.refund)+'</b></div>':'')+
+    (o.deadline&&!batal?'<div class="line"><span class="muted">Estimasi selesai</span><b>'+tglId(o.deadline)+'</b></div>':'')+
+    '<div class="line"><span class="muted">Pembayaran</span><b>'+esc(batal?'Dibatalkan':o.ongkirMenunggu?'Menunggu ongkir':o.statusBayar)+'</b></div>'+riw+'</div>';
 }
 
 /* ---------- PEMBAYARAN: sub-tab ---------- */
@@ -742,6 +769,13 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupPopup()
 /* ---------- CEK PEMBAYARAN → popup (+ invoice jika sudah OK) ---------- */
 var ORDER_OK=null;   // data order terakhir yang sudah terkonfirmasi (untuk invoice)
 function cekPembayaran(o){
+  if(o.status==='Dibatalkan'||o.ongkirMenunggu){
+    var bt=o.status==='Dibatalkan';
+    popup('<div class="big wait">'+IKON_WAIT+'</div><h3>'+(bt?'Pesanan Dibatalkan':'Ongkir Sedang Dihitung')+'</h3><p>'+
+      (bt?'Order <span class="code">#'+esc(o.kode)+'</span> dibatalkan.'+(o.refund?' Dana '+rp(o.refund)+' sudah dikembalikan.':' Hubungi admin jika ada pertanyaan.'):'Mohon jangan transfer dulu. Total tagihan order <span class="code">#'+esc(o.kode)+'</span> muncul setelah admin mengisi ongkir.')+
+      '</p><div class="acts"><a class="btn wa block" target="_blank" rel="noopener" href="'+waLink('Hallo Admin Cirrus, saya mau tanya order '+o.kode+' a.n. '+o.nama+'.')+'">Hubungi WhatsApp Admin</a><button class="btn block" data-tutup>Tutup</button></div>');
+    return '';
+  }
   if(o.konfirmasi){
     ORDER_OK=o;
     popup('<div class="big ok">'+IKON_OK+'</div><h3 style="color:var(--ok)">PEMBAYARAN DITERIMA</h3>'+
@@ -762,17 +796,19 @@ function cekPembayaran(o){
 /* ---------- PROSES PEMBAYARAN → kode order, no HP & nominal yang harus dibayar ---------- */
 function htmlBayar(o){
   var h2=$('bHp').value.trim();
-  if(o.konfirmasi){
+  if(o.konfirmasi&&o.status!=='Dibatalkan'){
     return '<div class="info-ok"><span class="ic">✓</span><div>Kode ini tidak memiliki tagihan, silahkan lacak pesanan.'+
       '<div class="muted" style="font-weight:500;font-size:13px;margin-top:2px">Pembayaran order #'+esc(o.kode)+' sudah terkonfirmasi. Invoice bisa diunduh di menu Cek Pembayaran.</div></div>'+
       '<button class="btn pri sm" type="button" data-lacak="'+esc(o.kode)+'" data-hp="'+esc(h2)+'">Lacak Pesanan</button></div>';
   }
-  $('bWa').href=waLink('Hallo Cirrus, saya mau kirim bukti bayar untuk kode order '+o.kode+' a.n. '+o.nama+' sebesar '+rp(o.sisa)+'.');
+  if(!o.ongkirMenunggu&&o.status!=='Dibatalkan')$('bWa').href=waLink('Hallo Cirrus, saya mau kirim bukti bayar untuk kode order '+o.kode+' a.n. '+o.nama+' sebesar '+rp(o.sisa)+'.');
   var items=o.items.map(function(x){
     return '<div class="line"><span>'+esc(x.produk)+'<br><span class="muted" style="font-size:13px">'+esc(x.ukuran)+' × '+esc(x.qty)+'</span></span><b>'+rp(x.total)+'</b></div>';
   }).join('');
   var atas;
-  if(o.statusBayar==='BATAL'){
+  if(o.ongkirMenunggu){
+    atas='<div class="kunci" style="margin-top:14px"><b>Ongkir sedang dihitung admin</b><div>Mohon jangan transfer dulu. Total tagihan muncul di sini setelah ongkir diisi. Simpan kode order Anda, lalu cek lagi beberapa saat kemudian.</div></div>';
+  }else if(o.statusBayar==='BATAL'||o.status==='Dibatalkan'){
     atas='<p style="margin:14px 0 0"><span class="pill p-mute">Dibatalkan</span> <span class="muted" style="font-size:13.5px">Pesanan ini dibatalkan, tidak ada tagihan.</span></p>';
   }else if(!o.sisa){
     atas='<p style="margin:14px 0 0"><span class="pill p-ok">Lunas</span> <span class="muted" style="font-size:13.5px">Tidak ada tagihan yang perlu dibayar. Terima kasih!</span></p>';
@@ -786,7 +822,7 @@ function htmlBayar(o){
     '<div class="inv"><div><small>Kode Order</small><b>#'+esc(o.kode)+'</b></div><div><small>No. HP</small><b>'+esc(hpSamar(h2))+'</b></div></div>'+
     atas+
     '<div style="margin-top:12px">'+items+'</div>'+
-    '<div class="line"><span><b>Total pesanan</b></span><b>'+rp(o.total)+'</b></div>'+
+    '<div class="line"><span><b>'+(o.ongkirMenunggu?'Total barang (belum termasuk ongkir)':'Total pesanan')+'</b></span><b>'+rp(o.total)+'</b></div>'+
     (o.dibayar?'<div class="line"><span>Sudah dibayar</span><b style="color:var(--ok)">'+rp(o.dibayar)+'</b></div>':'')+
     '</div>';
 }
@@ -798,7 +834,7 @@ $('bHasil').addEventListener('click',function(e){
 
 /* ---------- INVOICE (hanya untuk pembayaran yang sudah terkonfirmasi) ---------- */
 function bukaInvoice(o,h2){
-  if(!o||!o.konfirmasi)return toast('Invoice hanya tersedia jika pembayaran sudah terkonfirmasi');
+  if(!o||!o.konfirmasi||o.status==='Dibatalkan')return toast('Invoice hanya tersedia jika pembayaran sudah terkonfirmasi');
   var base=location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'');
   var noInv='INV-'+String(o.tanggal||'').replace(/-/g,'')+'-'+o.kode;
   var baris=o.items.map(function(x,i){
@@ -837,6 +873,7 @@ function bukaInvoice(o,h2){
   setTimeout(function(){URL.revokeObjectURL(url)},60000);
 }
 
+if(sisaKunci())tampilKunci('lHasil');
 $('fLacak').addEventListener('submit',function(e){e.preventDefault();jalankan('fLacak','lKode','lHp','lHasil',htmlLacak)});
 $('fCek').addEventListener('submit',function(e){e.preventDefault();jalankan('fCek','cKode','cHp','cHasil',cekPembayaran)});
 $('fBayar').addEventListener('submit',function(e){e.preventDefault();jalankan('fBayar','bKode','bHp','bHasil',htmlBayar)});

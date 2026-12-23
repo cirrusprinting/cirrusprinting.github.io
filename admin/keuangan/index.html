@@ -231,6 +231,18 @@ table.rekap tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-weight
 #tblProses .utama .aksi{min-width:262px}
 .pegang{background:var(--warnbg);border-radius:10px;padding:9px 12px!important;border-bottom:0!important;margin-bottom:6px}
 .kas-card.y{border-top-color:var(--y)}
+.ring{max-width:760px;margin:0 auto;display:grid;gap:24px}
+.ring h3{margin:0 0 8px;font-size:17px}
+.ring table{border-collapse:separate;border-spacing:0;overflow:hidden;background:#fff;border:1px solid #d9dce6;border-radius:14px;font-size:15px}
+.ring th,.ring td{padding:13px 18px;border:0;border-top:1px solid var(--line);vertical-align:middle;font-size:15px;color:var(--ink)}
+.ring th{text-align:left;font-weight:600;white-space:normal}
+.ring th small{display:block;font-weight:400;font-size:13px;color:#5f667d;line-height:1.4}
+.ring td{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ring tbody tr:first-child>*{border-top:0}
+.ring tfoot>tr>*{border-top:2px solid var(--ink);background:#f4f5f9;font-weight:800;font-size:17px}
+.ring tfoot td{font-size:20px}
+.ring td.plus{color:#0d5f3e}.ring td.minus{color:#a81c3a}.ring td.awas{color:#7d4b00}
+@media(max-width:520px){.ring th,.ring td{padding:12px}.ring tfoot td{font-size:18px}}
 #barOrder{background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:700}
 #barOrder button{margin-left:auto}
 </style>
@@ -388,13 +400,10 @@ table.rekap tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-weight
 
     <!-- ===================== RINGKASAN ===================== -->
     <section data-p="ringkasan" class="hide">
-      <div class="row-head"><h2>Ringkasan Bulan</h2><div class="r"><input type="month" class="in" id="bulan" style="width:auto"></div></div>
-      <div class="stats" id="statBulan"></div>
-      <p class="muted" id="ketLaba" style="font-size:13px"></p>
-      <div class="row-head" style="margin-top:24px"><h2>Posisi Saat Ini</h2></div>
-      <div class="stats" id="statNow"></div>
-      <div class="row-head" style="margin-top:24px"><h2>Order per Status</h2></div>
-      <div class="chips" id="statStatus"></div>
+      <div class="ring">
+        <div class="row-head" style="margin:0"><h2 style="font-size:22px">Ringkasan</h2><label class="r" style="align-items:center;font-weight:600">Bulan <input type="month" class="in" id="bulan" style="width:auto"></label></div>
+        <div id="ringIsi" style="display:grid;gap:24px"></div>
+      </div>
     </section>
   </main>
 </div>
@@ -1552,20 +1561,38 @@ function renderRingkasan() {
   var omzet = gB.reduce(function (s, x) { return s + x.total; }, 0);
   var hpp = gB.reduce(function (s, x) { return s + x.modal; }, 0);
   var kat = function (nama, jenis) { return kB.filter(function (k) { return k['Kategori'] === nama && (!jenis || k['Jenis'] === jenis); }).reduce(function (s, k) { return s + num(k['Jumlah']); }, 0); };
-  var orderMasuk = kat('Pembayaran Order', 'Pemasukan'), refund = kat('Refund Order', 'Pengeluaran'), sesuai = kat('Penyesuaian Saldo', 'Pemasukan') - kat('Penyesuaian Saldo', 'Pengeluaran');
+  var orderMasuk = kat('Pembayaran Order', 'Pemasukan'), refund = kat('Refund Order', 'Pengeluaran');
   var keluar = jumlah(kB, 'Pengeluaran') - refund - kat('Penyesuaian Saldo', 'Pengeluaran'), lain = jumlah(kB, 'Pemasukan') - orderMasuk - kat('Penyesuaian Saldo', 'Pemasukan');
   var tanpaModal = gB.filter(function (x) { return x.konfirmasi && !keu.some(function (k) { return k['Jenis'] === 'Pengeluaran' && k['Kategori'] !== 'Refund Order' && new RegExp('(^|\D)' + x.kode + '(\D|$)').test(String(k['ID']) + ' ' + k['Keterangan']); }); }).length;
-  $('statBulan').innerHTML = stat('Uang order masuk', rp(orderMasuk)) + stat('Refund', rp(refund)) + stat('Pemasukan lain', rp(lain)) + stat('Pengeluaran usaha', rp(keluar)) +
-    stat('Laba bersih', rp(orderMasuk - refund + lain - keluar), true) + stat('Omzet (nilai order)', rp(omzet)) + stat('Modal / HPP order', rp(hpp)) + stat('Laba kotor order', rp(omzet - hpp)) + stat('Jumlah order', gB.length) + stat('Penyesuaian saldo (tidak dihitung)', rp(sesuai));
-  $('ketLaba').innerHTML = 'Laba bersih = uang order masuk − refund + pemasukan lain − pengeluaran usaha, berdasarkan tanggal uangnya. Pindah dana, pengembalian modal, dan penyesuaian saldo tidak dihitung.' +
-    (tanpaModal ? '<br><b style="color:var(--warn)">' + tanpaModal + ' order lunas belum dicatat modalnya, jadi laba bersih bisa terlihat terlalu besar.</b>' : '');
   var piutang = g.reduce(function (s, x) { return s + x.sisa; }, 0);
   var pos = posisiKas();
-  $('statNow').innerHTML = KAS_CIRRUS.map(function (n) { return stat('Saldo ' + nmKantong(n), rp(pos[n] ? pos[n].saldo : 0)); }).join('') + stat('Total Kas Cirrus', rp(keu.filter(function (k) { return KAS_CIRRUS.indexOf(k['Kas']) >= 0; }).reduce(function (s, k) { return s + (k['Jenis'] === 'Pemasukan' ? 1 : -1) * num(k['Jumlah']); }, 0)), true) + KAS_PRIBADI.map(function (n) { return pos[n] ? stat('Uang order di ' + n, rp(pos[n].pegang)) + stat('Modal ' + n + ' belum kembali', rp(pos[n].belum)) : ''; }).join('') + stat('Belum dibayar pelanggan', rp(piutang)) +
-    stat('Order belum selesai', g.filter(function (x) { return x.status !== 'Selesai' && !x.batal; }).length);
-  $('statStatus').innerHTML = S.data.pilihan.status.map(function (s) {
-    return '<span class="chip">' + esc(s) + ': ' + g.filter(function (x) { return x.status === s; }).length + '</span>';
-  }).join('');
+  var laba = orderMasuk - refund + lain - keluar, saldo = function (n) { return pos[n] ? pos[n].saldo : 0; };
+  var tanda = function (n, t) { return n ? (t > 0 ? '+ ' : '− ') + rp(n) : rp(0); };
+  var pribadi = KAS_PRIBADI.filter(function (n) { return pos[n]; }), nm = function (n) { return n.replace(/^Kas /, ''); };
+  $('ringIsi').innerHTML =
+    tabelRing('Uang bulan ini', [
+      ['Uang order masuk', '', tanda(orderMasuk, 1), orderMasuk ? 'plus' : ''],
+      ['Pemasukan lain', 'Semua pemasukan di luar order', tanda(lain, 1), lain ? 'plus' : ''],
+      ['Refund ke pelanggan', '', tanda(refund, -1), refund ? 'minus' : ''],
+      ['Pengeluaran usaha', 'Modal order, iklan, operasional', tanda(keluar, -1), keluar ? 'minus' : '']], ['Laba bersih', laba]) +
+    tabelRing('Saldo sekarang', KAS_CIRRUS.map(function (n) { return [nmKantong(n), '', rp(saldo(n)), saldo(n) < 0 ? 'minus' : '']; }),
+      ['Total Kas Cirrus', KAS_CIRRUS.reduce(function (s, n) { return s + saldo(n); }, 0)]) +
+    tabelRing('Jerri dan Nicky', pribadi.map(function (n) { return ['Uang order di ' + nm(n), 'Belum dipindah ke Kas Cirrus', rp(pos[n].pegang), pos[n].pegang ? 'awas' : '']; })
+      .concat(pribadi.map(function (n) { return ['Modal ' + nm(n) + ' belum kembali', '', rp(pos[n].belum), pos[n].belum ? 'minus' : '']; }))) +
+    tabelRing('Order bulan ini', [
+      ['Jumlah order', '', gB.length, ''],
+      ['Nilai semua order', 'Termasuk yang belum dibayar', rp(omzet), ''],
+      ['Modal order', '', rp(hpp), '']], ['Laba kotor order', omzet - hpp]) +
+    tabelRing('Perlu ditindak', [
+      ['Belum dibayar pelanggan', '', rp(piutang), piutang ? 'minus' : ''],
+      ['Order belum selesai', '', g.filter(function (x) { return x.status !== 'Selesai' && !x.batal; }).length + ' order', ''],
+      ['Order lunas belum dicatat modalnya', tanpaModal ? 'Laba bersih bisa terlihat terlalu besar' : '', tanpaModal + ' order', tanpaModal ? 'awas' : '']]);
+}
+// baris: [nama, keterangan, nilai, warna] · total: [nama, angka]
+function tabelRing(judul, baris, total) {
+  return '<section><h3>' + judul + '</h3><table><tbody>' + baris.map(function (b) {
+    return '<tr><th scope="row">' + esc(b[0]) + (b[1] ? '<small>' + esc(b[1]) + '</small>' : '') + '</th><td class="' + b[3] + '">' + b[2] + '</td></tr>';
+  }).join('') + '</tbody>' + (total ? '<tfoot><tr><th scope="row">' + total[0] + '</th><td class="' + (total[1] < 0 ? 'minus' : '') + '">' + rp(total[1]) + '</td></tr></tfoot>' : '') + '</table></section>';
 }
 
 /* ---------- jendela pop-up (modal) ---------- */

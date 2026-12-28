@@ -3,901 +3,724 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cirrus Digital Printing</title>
-<meta name="description" content="Cirrus Digital Printing: Ide Jadi Nyata, Solusi Percetakan Kualitas Terbaik">
+<title>Cirrus Digital Printing: cetak banner, stiker, dan kartu nama di Tangerang</title>
+<meta name="description" content="Cetak banner, stiker, dan kartu nama di Kabupaten Tangerang. Hitung harga banner online, kirim desain, bayar QRIS atau DANA, lalu cek pesanan dengan kode order.">
 <link rel="icon" type="image/png" href="/logo1-1.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f4f5f9; --card:#fff; --ink:#151827; --ink2:#4a5068; --mute:#8a90a6; --line:#e4e7ef;
-  --c:#04d2e6; --m:#ff0e82; --y:#ffcc00; --k:#151827;
-  --ok:#14915f; --okbg:#e5f6ee; --warn:#b26a00; --warnbg:#fff4dc; --bad:#d03050;
-  --r:16px; --sh:0 1px 2px rgba(20,24,39,.05),0 8px 28px rgba(20,24,39,.07);
-}
-*{box-sizing:border-box}
+:root{--bg:#ffffff;--s2:#f5f6fa;--ln:rgba(13,15,26,.1);--ln2:rgba(13,15,26,.18);--tx:#0d0f1a;--mu:#5b6178;--c:#0e7490;--m:#d10f72;--y:#ffd21f;--g:#4ee3a1;--ok:#0f8a5a;--wr:#b45309}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-button,input{font:inherit;color:inherit}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-.hide{display:none!important}
+body{margin:0;background:#fff}
+a{color:#0e7490}a:hover{color:#d10f72}
+[hidden]{display:none!important}
+.cr{font:400 16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--tx);background-color:var(--bg);
+ background-image:linear-gradient(rgba(13,15,26,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(13,15,26,.028) 1px,transparent 1px);background-size:56px 56px;overflow-x:clip;min-height:100vh}
+.cr *{box-sizing:border-box;min-width:0}
+.cr h1,.cr h2,.cr h3,.cr p{margin:0;text-wrap:pretty}
+.cr h1,.cr h2,.cr h3{font-family:"Space Grotesk","Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em}
+.cr button,.cr input{font-family:inherit}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ln2);background:rgba(13,15,26,.04);color:var(--tx);font:700 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:border-color .2s,box-shadow .2s,transform .2s,filter .2s}
+.bt:hover{color:#0d0f1a;border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset,0 0 26px -4px rgba(46,230,255,.45)}
+.bt.p{background:linear-gradient(100deg,#d10f72,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 10px 34px -10px rgba(255,46,147,.75)}
+.bt.p:hover{color:#fff;filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 14px 40px -10px rgba(255,46,147,.9)}
+.bt:disabled{opacity:.55;cursor:default;transform:none;filter:none}
+.cr :focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.mo{font:700 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.gt{background:linear-gradient(92deg,#0891b2 0%,#d10f72 55%,#7c3aed 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gl{background:#fff;border:1px solid var(--ln);border-radius:20px;box-shadow:0 1px 2px rgba(13,15,26,.04),0 14px 36px -20px rgba(13,15,26,.22)}
+.in{height:50px;border:1px solid var(--ln2);border-radius:12px;padding:0 14px;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--tx);background:var(--s2);width:100%;transition:border-color .2s,box-shadow .2s}
+.in::placeholder{color:#767c93}.in:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(46,230,255,.25);outline:none}
+.in.kd{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em}
+.cm{display:flex;height:4px;border-radius:4px;overflow:hidden}.cm i{flex:1}
+.wr{max-width:1200px;margin:0 auto;padding-inline:24px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;background:#0d0f1a;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px;color:#fff}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* header */
-header{background:var(--card);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:12px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none}
-.logo{height:40px;width:auto;display:block}
-footer .logo{height:46px;margin-bottom:8px}
-@media(max-width:420px){.logo{height:34px}}
-
-/* hero */
-.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.hero .wrap{padding:46px 18px 92px;position:relative;z-index:1}
-.hero h1{font-size:38px;line-height:1.12;letter-spacing:-.03em;margin:14px 0 10px;max-width:640px}
-.hero p{color:#c3c7d6;font-size:16px;margin:0;max-width:560px}
-.hero .cmyk{height:6px;width:120px;border-radius:6px;background:linear-gradient(90deg,var(--c) 0 25%,var(--m) 25% 50%,var(--y) 50% 75%,#fff 75%)}
-.hero .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.9}
-.hero .b1{width:220px;height:220px;background:var(--c);right:-60px;top:-70px;opacity:.55}
-.hero .b2{width:160px;height:160px;background:var(--m);right:120px;bottom:-80px;opacity:.5}
-.hero .b3{width:90px;height:90px;background:var(--y);right:40px;bottom:40px;opacity:.75}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.badges span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
-@media(max-width:600px){.hero h1{font-size:28px}.hero .wrap{padding:34px 18px 84px}.hero .b2,.hero .b3{display:none}}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px;align-items:start}
-@media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:26px}}
-
-/* galeri foto & review pelanggan */
-.rev{background:#fff;color:var(--ink);border-radius:18px;padding:12px 12px 10px;box-shadow:0 18px 40px rgba(0,0,0,.35);position:relative;
-  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.rev::before{content:"";position:absolute;inset:-3px;border-radius:21px;z-index:-1;background:linear-gradient(135deg,var(--c),var(--m),var(--y))}
-.rev-head{display:flex;align-items:center;gap:8px;padding:2px 4px 10px}
-.rev-head .ic{width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center;flex:none}
-.rev-head .ic svg{width:17px;height:17px}
-.rev-head b{display:block;font-size:13.5px;line-height:1.2;letter-spacing:-.01em}
-.rev-score{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ink2)}
-.stars{color:#fbbc04;letter-spacing:1px;font-size:13px;line-height:1}
-.rev-frame{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#eef0f5;border:1px solid var(--line)}
-.rev-track{display:flex;height:100%;transition:transform .6s cubic-bezier(.65,0,.35,1)}
-.rev-slide{flex:0 0 100%;height:100%;position:relative}
-.rev-slide img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
-.rev-cap{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(10,12,20,.82));color:#fff}
-.rev-cap .stars{font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.rev-cap p{margin:3px 0 0;font-size:12px;font-weight:600;line-height:1.35}
-.rev-cap small{display:block;font-size:11px;font-weight:700;color:#d5d8e3;margin-top:2px}
-.rev-shield{position:absolute;inset:0;z-index:2}
-.rev-dots{display:flex;justify-content:center;gap:5px;padding:9px 0 1px}
-.rev-dots i{width:6px;height:6px;border-radius:6px;background:#d6dae4;transition:width .3s,background .3s}
-.rev-dots i.on{width:16px;background:var(--m)}
-.rev-kosong{display:grid;place-items:center;height:100%;text-align:center;color:var(--mute);font-size:13px;font-weight:600;padding:14px}
-@media(max-width:820px){.rev{max-width:340px}}
-@media(prefers-reduced-motion:reduce){.rev-track{transition:none}}
-
-/* tabs */
-.tabs-wrap{position:sticky;top:0;z-index:20;margin-top:-34px}
-.tabs{display:flex;gap:4px;background:var(--card);padding:6px;border-radius:14px;box-shadow:var(--sh);border:1px solid var(--line)}
-.tabs button{flex:1;border:0;background:none;padding:11px 10px;border-radius:10px;font-weight:700;color:var(--ink2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .15s,color .15s}
-.tabs button .dot{width:9px;height:9px;border-radius:50%}
-.tabs button.on{background:var(--ink);color:#fff}
-@media(max-width:560px){.tabs button{font-size:13px;padding:10px 6px;gap:6px}.tabs button .dot{display:none}}
-
-main{padding:34px 0 60px}
-.sec-head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.sec-head h2{margin:0;font-size:24px;letter-spacing:-.02em}
-.sec-head p{margin:4px 0 0;color:var(--mute)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
-.pad{padding:22px}
-.muted{color:var(--mute)}
-.grid{display:grid;gap:16px}
-.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-@media(max-width:820px){.two{grid-template-columns:1fr}}
-
-.btn{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink);white-space:nowrap}
-.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn.wa{background:#1fa855;border-color:#1fa855;color:#fff}
-.btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
-.btn.block{width:100%}
-.btn:disabled{opacity:.6;cursor:default}
-
-/* produk */
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
-.chips button{border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:999px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--ink2)}
-.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.products{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.prod{display:flex;flex-direction:column;overflow:hidden}
-.prod .thumb{aspect-ratio:4/3;display:grid;place-items:center;position:relative;overflow:hidden}
-.prod .thumb.foto{background:#eef0f5}
-.prod .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-.prod:hover .thumb img{transform:scale(1.04)}
-.prod .thumb svg{width:64px;height:64px}
-.prod .thumb .tag{z-index:1;box-shadow:0 1px 4px rgba(0,0,0,.15);position:absolute;left:12px;top:12px;background:#fff;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;color:var(--ink2)}
-.prod .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.prod h3{margin:0;font-size:16.5px}
-.prod .desc{color:var(--mute);font-size:13.5px;flex:1}
-.prod .price{font-size:21px;font-weight:800;letter-spacing:-.02em}
-.prod .price small{font-size:13px;font-weight:600;color:var(--mute)}
-.prod .old{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
-.prod .old s{font-weight:600}
-.prod .disk{background:var(--m);color:#fff;font-weight:800;font-size:11.5px;padding:2px 7px;border-radius:6px}
-.prod .thumb .tag.promo{background:var(--m);color:#fff}
-.prod .price.tanya{font-size:16px;color:var(--ink2)}
-.prod.skel .thumb{background:linear-gradient(90deg,#eceef4,#f6f7fa,#eceef4);background-size:200% 100%;animation:sk 1.2s linear infinite}
-.prod.skel .body i{display:block;height:12px;border-radius:6px;background:#eceef4;margin:4px 0}
+/* beranda */
+.hd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--ln)}
+.nv a{color:var(--mu);text-decoration:none;font-weight:600;font-size:15px;padding:12px 2px;transition:color .2s}.nv a:hover{color:#0d0f1a}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(78,227,161,.18),0 0 14px var(--g);display:inline-block}
+.rg{position:absolute;width:34px;height:34px;color:rgba(13,15,26,.55)}
+.tag{position:absolute;padding:14px 16px;display:flex;flex-direction:column;gap:2px;border-radius:16px;box-shadow:0 24px 60px -20px rgba(13,15,26,.2)}
+.sp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ln);border-radius:16px;overflow:hidden;margin:8px 0 0}
+.sp3>div{padding:14px 16px;display:flex;flex-direction:column;gap:4px}.sp3>div+div{border-left:1px solid var(--ln)}
+.sp3 dt{color:#5b6178;font-size:11px}.sp3 dd{margin:0;font-weight:700}
+.mq{border-block:1px solid var(--ln);background:rgba(13,15,26,.02);overflow:hidden;white-space:nowrap}
+.mq div{display:inline-flex;gap:34px;padding:18px 0;animation:jalan 38s linear infinite;font:700 26px/1 "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.mq span{color:transparent;-webkit-text-stroke:1px rgba(13,15,26,.45)}.mq b{color:var(--c);font-weight:700}
+@keyframes jalan{to{transform:translateX(-50%)}}
+.sh{display:flex;flex-direction:column;gap:10px}.sh h2{font-size:42px;line-height:1.05;font-weight:700}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(13,15,26,.17);background:rgba(13,15,26,.04);color:#0d0f1a;font:600 14.5px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:#0d0f1a;background:#0d0f1a;color:#fff}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.kd{padding:12px 12px 18px;display:flex;flex-direction:column;gap:14px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.kd:hover{border-color:rgba(46,230,255,.45);transform:translateY(-3px);box-shadow:0 20px 50px -24px rgba(46,230,255,.45)}
+.kd .ft{position:relative;border-radius:14px;overflow:hidden;background:#f1f2f6;aspect-ratio:4/3}
+.kd .ft img{display:block;width:100%;height:100%;object-fit:contain}
+.kd .ft .ph{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;font:700 18px/1.2 "Space Grotesk",sans-serif;color:#5b6178;background:linear-gradient(135deg,rgba(46,230,255,.18),rgba(255,46,147,.14),rgba(255,225,77,.2))}
+.kd h3{font-size:18px;font-weight:700;line-height:1.25}
+.kd .ket{font-size:14.5px;line-height:1.45;color:#5b6178}
+.kd .hg{font:700 22px/1.25 "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.kd .hg span{font:500 13.5px "Plus Jakarta Sans",sans-serif;color:#5b6178;letter-spacing:0}
+.kd.sk .ft,.kd.sk i{background:linear-gradient(90deg,#eceef4,#f6f7fa,#eceef4);background-size:200% 100%;animation:sk 1.2s linear infinite}
+.kd.sk i{display:block;height:14px;border-radius:7px}
 @keyframes sk{to{background-position:-200% 0}}
-.note{background:#f7f8fb;border:1px dashed #d6dae4;border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink2)}
+.lb{position:absolute;left:10px;top:10px;background:var(--y);color:#07080d;font:700 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px}
+.st{padding:24px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.st .no{font:700 44px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.st h3{font-size:20px;font-weight:700}.st p{color:#5b6178}
+.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.gal figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.gal figure:first-child{grid-column:span 2}
+.gal img{width:100%;height:260px;object-fit:cover;border-radius:18px;display:block;border:1px solid var(--ln);transition:transform .35s,filter .35s;filter:saturate(1.05)}
+.gal figure:hover img{transform:scale(1.02);filter:saturate(1.25)}
+.gal figcaption{color:#5b6178;font-size:11px}
+.gb{position:relative;border-radius:24px;padding:1px;background:linear-gradient(110deg,rgba(46,230,255,.7),rgba(255,46,147,.7) 50%,rgba(255,225,77,.6))}
+.gb>div{border-radius:23px;background:#fff}
+.fl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+footer h3.mo{font:700 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em}
+@media(max-width:1020px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.hr{grid-template-columns:minmax(0,1fr)!important}.hr h1{font-size:46px!important}.nv{display:none!important}}
+@media(max-width:640px){.pg{gap:14px}.kd{padding:8px 8px 14px}.pg .bt{padding:0 10px;font-size:13.5px;white-space:normal;text-align:center}.tb{display:none!important}.hr h1{font-size:36px!important}.wr{padding-inline:18px}.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gal figure{grid-column:auto!important}.gal figure:first-child,.gal figure:last-child{grid-column:1/-1!important}.gal img{height:190px}.hb .bt{flex:1 1 100%}.sp3{grid-template-columns:minmax(0,1fr)}.sp3>div+div{border-left:0;border-top:1px solid var(--ln)}.tag{display:none!important}.mq div{font-size:20px}.sh h2{font-size:34px}.hd .bt{padding:0 16px}}
 
-/* form */
-label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2)}
-label.f span{display:block;margin-bottom:6px}
-.in{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;outline:none;font-size:20px;font-weight:700;letter-spacing:.2em}
-.in:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(4,210,230,.25)}
-.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;background:#f1f3f8;padding:2px 8px;border-radius:6px}
-.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
-.p-prod{background:#fde6f2;color:#b8005f}.p-ok{background:var(--okbg);color:var(--ok)}.p-warn{background:var(--warnbg);color:var(--warn)}
-.p-bad{background:#fde9ee;color:var(--bad)}.p-mute{background:#eceef4;color:var(--mute)}
-
-/* steps */
-.steps{display:flex;margin:20px 0 6px}
-.step{flex:1;text-align:center;position:relative;font-size:12px;font-weight:600;color:var(--mute)}
-.step .d{width:28px;height:28px;border-radius:50%;margin:0 auto 7px;display:grid;place-items:center;background:#eceef4;font-weight:800;font-size:12px;position:relative;z-index:1;border:3px solid #fff}
-.step::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:#eceef4}
-.step:first-child::before{display:none}
-.step.done .d{background:var(--ink);color:#fff}.step.done::before,.step.cur::before{background:var(--ink)}
-.step.cur .d{background:var(--c);color:var(--ink);box-shadow:0 0 0 5px rgba(4,210,230,.25)}
-.step.done,.step.cur{color:var(--ink)}
-@media(max-width:560px){.step .lbl{display:none}.step.cur .lbl{display:block;white-space:nowrap}}
-
-.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
-.line:last-child{border-bottom:0}
-.riw{font-size:13px;border-left:3px solid var(--c);padding-left:12px;margin-top:6px}
-.riw div{padding:2px 0;color:var(--ink2)}
-
-/* notifikasi salah & loading */
-.alert{display:flex;align-items:center;gap:12px;background:#fff4c2;border:1px solid #f3d65a;border-radius:var(--r);padding:16px 18px;font-weight:700;color:var(--ink)}
-.alert .ic{width:34px;height:34px;flex:none;border-radius:50%;background:var(--bad);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800;line-height:1}
-.alert small{display:block;font-weight:500;color:var(--ink2);margin-top:2px}
-.loadbox{display:flex;align-items:center;gap:10px;color:var(--mute);font-weight:600}
-.spin{width:20px;height:20px;border:3px solid #e4e7ef;border-top-color:var(--m);border-radius:50%;animation:sp .8s linear infinite}
+/* cek pesanan */
+.ck .in{height:54px;font:700 22px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.2em}
+.ck .wr{max-width:1120px}
+.br{display:flex;justify-content:space-between;gap:20px;padding-block:13px;border-bottom:1px solid var(--ln);font-variant-numeric:tabular-nums}
+.br strong{flex:none;text-align:right}
+.br .sub{display:block;font-size:14.5px;color:#5b6178}
+.th{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.th li{position:relative;padding-top:16px;font-weight:600;color:var(--mu);line-height:1.3}
+.th li::before{content:"";position:absolute;inset:0 0 auto;height:6px;border-radius:6px;background:rgba(13,15,26,.1)}
+.th li.s{color:var(--tx)}.th li.s::before{background:var(--c);box-shadow:0 0 14px -2px var(--c)}
+.th li.k{color:#0d0f1a;font-weight:800}.th li.k::before{background:linear-gradient(90deg,#ff2e93,#7c3aed);box-shadow:0 0 18px -2px var(--m)}
+.th li .tg{display:block;font-size:14px;font-weight:500;color:#5b6178}
+.pn{border:1px solid var(--ln);border-radius:20px;padding:26px;display:flex;flex-direction:column;background:#fff;box-shadow:0 1px 2px rgba(13,15,26,.04),0 14px 36px -20px rgba(13,15,26,.22)}
+.pn .bt{white-space:normal;text-align:center}
+.pn-ok{background:#f2fcf7;border-color:rgba(15,138,90,.4);gap:14px}
+.pn-wr{background:#fffbea;border-color:rgba(214,160,0,.5);gap:12px}
+.pn-mu{background:#f6f7fb;gap:12px}
+.pn h2{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.al{border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:8px}
+.al-sl{background:#fff0f6;border:1px solid rgba(209,15,114,.45)}
+.al-kc{background:#fffbea;border:1px solid rgba(214,160,0,.5);flex-direction:row;flex-wrap:wrap;align-items:center;gap:20px 36px}
+.al h2{font-size:24px;font-weight:800;line-height:1.2}
+.hitung{font:700 56px/1 "JetBrains Mono",monospace;letter-spacing:-.02em;color:#8a5a00;font-variant-numeric:tabular-nums}
+.ok-baru{background:#f2fcf7;border:1px solid rgba(15,138,90,.4);border-radius:16px;padding:16px 20px}
+.ok-baru b.kode{font:700 22px "JetBrains Mono",monospace;letter-spacing:.1em}
+.ld{display:flex;align-items:center;gap:12px;color:#5b6178;font-weight:600}
+.spin{width:22px;height:22px;border:3px solid #e4e7ef;border-top-color:var(--m);border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+.ck details summary{cursor:pointer;font-weight:700;padding:10px 0}
+.ck details p{font-size:15px;color:#4a5068}
+@media(max-width:860px){.ck .gr{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:640px){.th li{font-size:13.5px}.ck h1{font-size:34px!important}.hitung{font-size:44px}.ck .wr{padding-inline:16px}}
 
-/* sub-tab pembayaran */
-.subtabs{display:flex;gap:6px;background:#eceef4;padding:5px;border-radius:13px;margin-bottom:18px;max-width:520px}
-.subtabs button{flex:1;border:0;background:none;padding:11px 10px;border-radius:9px;font-weight:700;color:var(--ink2);cursor:pointer;white-space:nowrap}
-.subtabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
-.nominal{background:#fff0f7;border:1px solid #ffc2df;border-radius:14px;padding:16px 18px;margin:14px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.nominal small{display:block;font-size:13px;font-weight:700;color:var(--ink2)}
-.nominal b{display:block;font-size:30px;letter-spacing:-.02em;color:var(--m);line-height:1.15}
-.inv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
-.inv>div{background:#f7f8fb;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.inv small{display:block;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
-.inv b{display:block;font-size:20px;letter-spacing:.06em;margin-top:2px;font-variant-numeric:tabular-nums}
-.sukses{background:var(--okbg);border:1px solid #bfe6d2;border-radius:var(--r);padding:16px 18px}
-.sukses b{color:var(--ok);font-size:16px}
-.info-ok{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#e0f9fc;border:1px solid #a8eef5;border-radius:var(--r);padding:16px 18px}
-.info-ok .ic{width:34px;height:34px;flex:none;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:800}
-.info-ok div{flex:1;min-width:200px;font-weight:700}
-
-/* running text */
-.marquee{overflow:hidden;background:var(--ink);color:var(--y);border-radius:12px;padding:10px 0;margin-bottom:16px;white-space:nowrap;font-weight:700;font-size:14px}
-.marquee span{display:inline-block;animation:mq 26s linear infinite}
-.marquee i{font-style:normal;padding:0 40px}
-.marquee:hover span{animation-play-state:paused}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.marquee span{animation:none}}
-
-/* popup */
-.pop-ov{position:fixed;inset:0;background:rgba(15,18,30,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;animation:fd .2s}
-.pop{background:#fff;border-radius:22px;max-width:400px;width:100%;padding:30px 24px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:up .25s}
-.pop .big{width:110px;height:110px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center}
-.pop .big svg{width:62px;height:62px}
-.pop .big.ok{background:var(--ok);box-shadow:0 0 0 10px var(--okbg)}
-.pop .big.wait{background:#f5a400;box-shadow:0 0 0 10px #fff4dc}
-.pop h3{margin:0 0 6px;font-size:21px;letter-spacing:-.01em}
-.pop p{margin:0;color:var(--ink2)}
-.pop .acts{display:grid;gap:8px;margin-top:20px}
-@keyframes fd{from{opacity:0}}
-@keyframes up{from{transform:translateY(16px) scale(.97);opacity:0}}
-
-/* pembayaran */
-.pay{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
-.pay:last-child{border-bottom:0}
-.bank{min-width:62px;text-align:center;font-weight:800;font-size:13px;padding:8px;border-radius:10px;color:#fff}
-.how{counter-reset:s;list-style:none;padding:0;margin:0}
-.how li{counter-increment:s;position:relative;padding:0 0 14px 40px}
-.how li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--y);color:var(--ink);font-weight:800;display:grid;place-items:center;font-size:13px}
-
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;z-index:95;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-
-footer{background:var(--ink);color:#fff;position:relative}
-footer::before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--c) 0 25%,var(--m) 25% 50%,var(--y) 50% 75%,#fff 75%)}
-footer .wrap{padding:40px 18px 30px;display:grid;gap:30px;grid-template-columns:1.25fr 1fr 1fr 1fr;font-size:15px}
-footer .logo-box{background:#fff;display:inline-block;padding:10px 14px;border-radius:12px;margin-bottom:14px}
-footer .logo-box .logo{height:42px;margin:0}
-footer .tag{margin:0;color:#fff;font-weight:700;font-size:15.5px;line-height:1.45;max-width:280px}
-footer h4{margin:0 0 14px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--y)}
-footer .it{display:flex;gap:11px;align-items:flex-start;margin:0 0 12px;color:#fff;font-weight:600;line-height:1.45;text-decoration:none}
-footer a.it:hover b{color:var(--c)}
-footer .it svg{width:20px;height:20px;flex:none;margin-top:1px;stroke:var(--c)}
-footer .it b{display:block;font-weight:800;font-size:16px;letter-spacing:.01em;transition:color .15s}
-footer .it small{display:block;color:#aeb3c5;font-weight:600;font-size:12.5px}
-.copy{border-top:1px solid rgba(255,255,255,.12);text-align:center;color:#aeb3c5;font-size:13px;font-weight:600;padding:16px 18px 90px;background:var(--ink)}
-@media(max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){footer .wrap{grid-template-columns:1fr;gap:24px}}
-
-/* tombol melayang WhatsApp & Instagram */
-.float-sos{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;gap:10px;align-items:center}
-.float-sos a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:transform .15s}
-.float-sos a:hover{transform:translateY(-3px) scale(1.05)}
-.float-sos svg{width:30px;height:30px}
-.float-sos .f-wa{background:#25d366}
-.float-sos .f-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
-.float-sos .f-wa::before{content:"";position:absolute;width:56px;height:56px;border-radius:50%;background:#25d366;opacity:.5;animation:pulse 2s infinite;z-index:-1}
-.float-sos .f-wa{position:relative}
-@keyframes pulse{to{transform:scale(1.5);opacity:0}}
-@media(max-width:560px){.float-sos{right:12px;bottom:12px}.float-sos a{width:50px;height:50px}.float-sos svg{width:27px;height:27px}}
-@media(prefers-reduced-motion:reduce){.float-sos .f-wa::before{animation:none}}
-
-/* menu garis tiga */
-header{position:relative;z-index:60}
-.menu-wrap{margin-left:auto;position:relative}
-.menu-btn{display:inline-flex;align-items:center;gap:9px;border:0;background:#f1f3f8;color:var(--ink);padding:9px 14px;border-radius:11px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}
-.menu-btn:hover,.menu-btn[aria-expanded="true"]{background:var(--ink);color:#fff}
-.burger{width:18px;height:14px;position:relative;display:inline-block}
-.burger i{position:absolute;left:0;right:0;height:2.4px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s,top .25s}
-.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:5.8px}.burger i:nth-child(3){top:11.6px}
-.menu-btn[aria-expanded="true"] .burger i:nth-child(1){top:5.8px;transform:rotate(45deg)}
-.menu-btn[aria-expanded="true"] .burger i:nth-child(2){opacity:0}
-.menu-btn[aria-expanded="true"] .burger i:nth-child(3){top:5.8px;transform:rotate(-45deg)}
-.menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:290px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 44px rgba(20,24,39,.18);padding:8px;z-index:70;animation:up .18s}
-.menu-panel::before{content:"";display:block;height:4px;border-radius:4px;margin:2px 6px 8px;background:linear-gradient(90deg,var(--c) 0 25%,var(--m) 25% 50%,var(--y) 50% 75%,var(--ink) 75%)}
-.menu-panel[hidden]{display:none}
-.menu-panel a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:11px;text-decoration:none;color:var(--ink)}
-.menu-panel a:hover,.menu-panel a:focus-visible{background:#f4f5f9;outline:none}
-.menu-panel .mi{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none}
-.menu-panel .mi svg{width:19px;height:19px}
-.menu-panel b{display:block;font-size:15px;line-height:1.25}
-.menu-panel small{display:block;font-size:12.5px;color:var(--mute);font-weight:600}
-@media(max-width:420px){.menu-btn{padding:8px 12px;font-size:13px}}
-.kunci{background:#fff4dc;border:1px solid #f0cf85;border-radius:16px;padding:20px;display:grid;gap:10px}
-.kunci b{font-size:18px}.kunci .hitung{font-size:40px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0d0f1a;color:#fff;padding:11px 18px;border-radius:12px;font:600 15px "Plus Jakarta Sans",sans-serif;z-index:95;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cr *{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<div class="cr">
+<a class="skip" href="#isi">Lewati ke isi</a>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="#produk" aria-label="Cirrus Digital Printing"><img class="logo" src="logo.png" alt="Cirrus Digital Printing"></a>
-    <div class="menu-wrap">
-      <button class="menu-btn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menuPanel">
-        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span>
-      </button>
-      <nav class="menu-panel" id="menuPanel" hidden>
-        <a href="/admin/"><span class="mi" style="background:#151827;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Admin</b><small>Khusus admin Cirrus</small></span></a>
-      </nav>
-    </div>
-  </div>
-</header>
+<!-- ======================= BERANDA ======================= -->
+<div id="vBeranda">
+<div class="tb" style="font-size:13.5px;color:#5b6178;border-bottom:1px solid rgba(13,15,26,.06)"><div class="wr" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:9px"><span style="display:inline-flex;align-items:center;gap:10px"><i class="dot" aria-hidden="true"></i><span class="mo" style="color:#0f7a50">Buka hari ini</span><span data-info="alamat"></span></span><span>WhatsApp <a data-wa href="#" target="_blank" rel="noopener" style="font-weight:700;color:#0d0f1a;text-decoration:none" data-info="waNo"></a></span></div></div>
 
-<section class="hero">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-  <div class="wrap hero-grid">
-    <div>
-      <div class="cmyk"></div>
-      <h1 id="hTitle"></h1>
-      <p id="hSub"></p>
-      <div class="badges" id="hBadges"></div>
-    </div>
-    <!-- galeri foto & review pelanggan -->
-    <aside class="rev" aria-label="Foto & Review Pelanggan" oncontextmenu="return false">
-      <div class="rev-head">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="1.8"/><path d="M21 16l-5.5-5.5L7 19"/></svg></span>
-        <div><b>Foto &amp; Review Pelanggan</b><span class="rev-score"><span class="stars">★★★★★</span>5.0</span></div>
-      </div>
-      <div class="rev-frame"><div class="rev-track" id="revTrack"></div><div class="rev-shield"></div></div>
-      <div class="rev-dots" id="revDots"></div>
-    </aside>
-  </div>
+<header class="hd" id="beranda"><div class="wr" style="display:flex;align-items:center;gap:32px;min-height:76px">
+<a href="#beranda" aria-label="Beranda Cirrus Digital Printing" style="display:flex"><img src="logo.png" alt="Cirrus Digital Printing" width="118" height="42" style="height:42px;width:auto;display:block"></a>
+<nav class="nv" aria-label="Menu utama" style="display:flex;gap:30px;margin-left:16px"><a href="#produk">Produk</a><a href="#cara">Cara pesan</a><a href="#hasil">Hasil cetak</a><a href="#cek">Cek pesanan</a></nav>
+<a class="bt p" data-order href="order/" style="margin-left:auto">Pesan banner</a>
+</div></header>
+
+<main id="isi" tabindex="-1">
+<section style="position:relative;overflow:hidden" aria-labelledby="hJudul">
+<div class="blob" aria-hidden="true" style="width:520px;height:520px;right:-60px;top:-80px;background:rgba(255,46,147,.16)"></div>
+<div class="blob" aria-hidden="true" style="width:460px;height:460px;right:360px;top:220px;background:rgba(46,230,255,.18)"></div>
+<div class="wr hr" style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:48px;align-items:center;padding-block:64px 72px">
+<div style="display:flex;flex-direction:column;gap:24px">
+<p class="mo">// Digital printing · Tangerang</p>
+<h1 id="hJudul" style="font-size:64px;line-height:1.0;letter-spacing:-.04em;font-weight:700;text-wrap:balance">Cetak <span class="gt">banner</span>, stiker, dan kartu nama. Cepat dan tajam.</h1>
+<p style="font-size:18px;color:#5b6178;max-width:46ch">Banner outdoor mulai <span data-mulai>Rp25.000</span> per m². Masukkan ukurannya, harga langsung terhitung. Desain bisa dikirim sekarang atau menyusul.</p>
+<div class="hb" style="display:flex;flex-wrap:wrap;gap:12px"><a class="bt p" data-order href="order/" style="min-height:54px;padding-inline:28px;font-size:16px">Hitung harga banner <span aria-hidden="true">→</span></a><a class="bt" href="#cek" style="min-height:54px;padding-inline:26px;font-size:16px">Cek pesanan saya</a></div>
+<dl class="sp3 gl">
+<div><dt class="mo">Pengerjaan</dt><dd>2–3 hari kerja</dd></div>
+<div><dt class="mo">Finishing</dt><dd>Gratis</dd></div>
+<div><dt class="mo">Bayar</dt><dd>QRIS &amp; transfer</dd></div>
+</dl>
+</div>
+<div style="position:relative;padding:36px 8px">
+<svg class="rg" aria-hidden="true" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.2" style="left:-6px;top:0"><circle cx="17" cy="17" r="8"></circle><path d="M17 0v34M0 17h34"></path></svg>
+<svg class="rg" aria-hidden="true" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.2" style="right:-6px;bottom:0"><circle cx="17" cy="17" r="8"></circle><path d="M17 0v34M0 17h34"></path></svg>
+<img src="foto/hero-banner.png" width="880" height="586" alt="Banner Cirrus Digital Printing terpasang di rangka besi" style="position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(13,15,26,.2))">
+<div class="tag gl" style="left:-18px;bottom:26px"><span class="mo" style="font-size:11px">Banner outdoor</span><strong style="font:700 24px/1.1 'Space Grotesk',sans-serif"><span data-mulai>Rp25.000</span><span style="font-size:14px;color:#5b6178;font-weight:500"> / m²</span></strong></div>
+<div class="tag gl" style="right:-10px;top:10px;flex-direction:row;align-items:center;gap:12px"><div class="cm" aria-hidden="true" style="width:56px;height:8px"><i style="background:#2ee6ff"></i><i style="background:#ff2e93"></i><i style="background:#ffe14d"></i><i style="background:#0d0f1a"></i></div><span class="mo" style="color:#0d0f1a;font-size:11px">CMYK · 1440 DPI</span></div>
+</div>
+</div>
 </section>
 
-<div class="tabs-wrap"><div class="wrap">
-  <nav class="tabs" id="tabs">
-    <button data-t="produk" class="on"><i class="dot" style="background:var(--c)"></i>Produk &amp; Harga</button>
-    <button data-t="lacak"><i class="dot" style="background:var(--m)"></i>Lacak Pesanan</button>
-    <button data-t="bayar"><i class="dot" style="background:var(--y)"></i>Pembayaran</button>
-  </nav>
-</div></div>
+<div class="mq" aria-hidden="true"><div><span>Banner outdoor</span><b>✦</b><span>Stiker vinyl</span><b>✦</b><span>Kartu nama</span><b>✦</b><span>X-banner</span><b>✦</b><span>Roll up</span><b>✦</b><span>Print A3+</span><b>✦</b><span>Banner outdoor</span><b>✦</b><span>Stiker vinyl</span><b>✦</b><span>Kartu nama</span><b>✦</b><span>X-banner</span><b>✦</b><span>Roll up</span><b>✦</b><span>Print A3+</span><b>✦</b></div></div>
 
-<main class="wrap">
+<section id="produk" aria-labelledby="jProduk" style="padding-block:88px 80px;scroll-margin-top:80px"><div class="wr" style="display:flex;flex-direction:column;gap:34px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px">
+<div class="sh"><p class="mo">01 / Produk</p><h2 id="jProduk">Produk dan harga</h2><p style="color:#5b6178">Belum termasuk desain dan finishing khusus.</p></div>
+<div id="chips" role="group" aria-label="Saring kategori produk" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+</div>
+<div class="pg" id="prodList" aria-live="polite"></div>
+<div class="gl" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:22px 26px;border-radius:18px"><p style="flex:1 1 320px;font-size:17px"><strong>Butuh ukuran atau bahan lain?</strong> <span style="color:#5b6178">Kirim detailnya lewat WhatsApp, kami hitungkan harganya.</span></p><a class="bt" data-wa href="#" target="_blank" rel="noopener">Tanya harga</a></div>
+</div></section>
 
-  <!-- ============ PRODUK & HARGA ============ -->
-  <section id="produk">
-    <div class="sec-head">
-      <div><h2>Produk &amp; Harga</h2><p>Harga mulai dari, belum termasuk desain & finishing khusus.</p></div>
-      <div class="chips" id="chips"></div>
-    </div>
-    <div class="products" id="prodList"></div>
-    <div class="note" style="margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-      <span style="flex:1;min-width:220px">Butuh ukuran atau bahan lain? Kirim detail pesanan Anda lewat WhatsApp, kami bantu hitungkan harganya.</span>
-      <a class="btn wa sm" id="noteWa" target="_blank" rel="noopener">Hubungi Sekarang</a>
-    </div>
-  </section>
+<section id="cara" aria-labelledby="jCara" style="padding-block:40px 88px;scroll-margin-top:80px"><div class="wr" style="display:flex;flex-direction:column;gap:30px">
+<div class="sh"><p class="mo">02 / Alur</p><h2 id="jCara">Cara pesan banner</h2></div>
+<div class="cm" aria-hidden="true"><i style="background:#2ee6ff"></i><i style="background:#ff2e93"></i><i style="background:#ffe14d"></i><i style="background:#0d0f1a"></i></div>
+<ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px">
+<li class="st gl"><span class="no" style="color:#0e7490" aria-hidden="true">01</span><h3>Isi ukuran dan bahan</h3><p>Harga dihitung otomatis dari luas banner, minimal 1 m².</p></li>
+<li class="st gl"><span class="no" style="color:#d10f72" aria-hidden="true">02</span><h3>Kirim desain</h3><p>Unggah file sampai 25 MB, tempel link, atau kirim menyusul.</p></li>
+<li class="st gl"><span class="no" style="color:#8a5a00" aria-hidden="true">03</span><h3>Bayar</h3><p>Lewat QRIS atau DANA. Pesanan dikerjakan setelah pembayaran diterima.</p></li>
+<li class="st gl"><span class="no" style="color:#0d0f1a" aria-hidden="true">04</span><h3>Pantau dan ambil</h3><p>Cek statusnya dengan kode order. Bisa diambil atau dikirim.</p></li>
+</ol>
+</div></section>
 
-  <!-- ============ LACAK PESANAN ============ -->
-  <section id="lacak" class="hide">
-    <div class="sec-head"><div><h2>Lacak Pesanan</h2><p>Masukkan kode order dari nota dan 2 digit terakhir nomor HP Anda.</p></div></div>
-    <div class="two">
-      <form class="card pad grid" id="fLacak" autocomplete="off">
-        <label class="f"><span>Kode order (4 digit)</span><input class="in" id="lKode" inputmode="numeric" maxlength="4" placeholder="0000" required></label>
-        <label class="f"><span>2 digit terakhir nomor HP</span><input class="in" id="lHp" inputmode="numeric" maxlength="2" placeholder="00" required></label>
-        <button class="btn pri block" style="padding:13px">Lacak pesanan</button>
-        <p class="muted" style="margin:0;font-size:13px">Kode order tertera di nota atau pesan WhatsApp dari kami.</p>
-      </form>
-      <div id="lHasil"></div>
-    </div>
-  </section>
+<section id="hasil" aria-labelledby="jHasil" style="padding-block:20px 88px;scroll-margin-top:80px"><div class="wr" style="display:flex;flex-direction:column;gap:30px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px"><div class="sh"><p class="mo">03 / Hasil cetak</p><h2 id="jHasil">Hasil cetak pelanggan</h2></div><a data-ig href="#" target="_blank" rel="noopener" style="font-weight:700;padding:10px 0">Lihat lainnya di Instagram <span aria-hidden="true">↗</span></a></div>
+<div class="gal" id="galeri"></div>
+</div></section>
 
-  <!-- ============ PEMBAYARAN ============ -->
-  <section id="bayar" class="hide">
-    <div class="sec-head"><div><h2>Pembayaran</h2><p>Cek status pembayaran atau lakukan pembayaran pesanan Anda.</p></div></div>
-    <div class="marquee" role="note" aria-label="INVOICE hanya akan muncul jika Pembayaran sudah terkonfirmasi"><span aria-hidden="true"><i>📄 INVOICE hanya akan muncul jika Pembayaran sudah terkonfirmasi</i><i>📄 INVOICE hanya akan muncul jika Pembayaran sudah terkonfirmasi</i><i>📄 INVOICE hanya akan muncul jika Pembayaran sudah terkonfirmasi</i><i>📄 INVOICE hanya akan muncul jika Pembayaran sudah terkonfirmasi</i></span></div>
-    <nav class="subtabs" id="payTabs">
-      <button data-p="cek" class="on">Cek Pembayaran</button>
-      <button data-p="proses">Proses Pembayaran</button>
-    </nav>
-
-    <!-- CEK PEMBAYARAN -->
-    <div id="payCek">
-      <div class="two">
-        <div class="grid" style="align-content:start">
-          <form class="card pad grid" id="fCek" autocomplete="off">
-            <label class="f"><span>Kode order (4 digit)</span><input class="in" id="cKode" inputmode="numeric" maxlength="4" placeholder="0000" required></label>
-            <label class="f"><span>2 digit terakhir nomor HP</span><input class="in" id="cHp" inputmode="numeric" maxlength="2" placeholder="00" required></label>
-            <button class="btn pri block" style="padding:13px">Cek status pembayaran</button>
-          </form>
-          <div id="cHasil"></div>
-        </div>
-        <div class="card pad">
-          <h3 style="margin:0 0 14px">Sudah transfer?</h3>
-          <ol class="how">
-            <li>Kirim bukti transfer ke WhatsApp admin beserta kode order.</li>
-            <li>Admin memeriksa dan mengonfirmasi pembayaran Anda.</li>
-            <li>Cek di sini — jika sudah dikonfirmasi akan muncul <b>PEMBAYARAN DITERIMA</b>.</li>
-          </ol>
-          <a class="btn wa block" id="cWa" target="_blank" rel="noopener">Hubungi WhatsApp Admin</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- PROSES PEMBAYARAN -->
-    <div id="payProses" class="hide">
-      <div class="two">
-        <div class="grid" style="align-content:start">
-          <form class="card pad grid" id="fBayar" autocomplete="off">
-            <label class="f"><span>Kode order (4 digit)</span><input class="in" id="bKode" inputmode="numeric" maxlength="4" placeholder="0000" required></label>
-            <label class="f"><span>2 digit terakhir nomor HP</span><input class="in" id="bHp" inputmode="numeric" maxlength="2" placeholder="00" required></label>
-            <button class="btn pri block" style="padding:13px">Tampilkan tagihan</button>
-            <p class="muted" style="margin:0;font-size:13px">Kode order didapat saat checkout dan tertera di nota.</p>
-          </form>
-          <div id="bHasil"></div>
-        </div>
-        <div class="grid" style="align-content:start">
-          <div class="card pad">
-            <h3 style="margin:0 0 4px">Metode pembayaran</h3>
-            <p class="muted" style="margin:0 0 6px;font-size:13.5px">Transfer ke salah satu rekening berikut atau scan QRIS.</p>
-            <div id="rekList"></div>
-          </div>
-          <div class="card pad" style="text-align:center">
-            <h3 style="margin:0 0 12px">QRIS</h3>
-            <img src="foto/qris.jpg" alt="QRIS Cirrus Digital Printing" style="width:100%;max-width:280px;display:block;margin:0 auto;border-radius:12px;border:1px solid #e4e7ef">
-            <a class="btn sm" href="foto/qris.jpg" download="QRIS-Cirrus.jpg" style="margin-top:12px">Simpan gambar QRIS</a>
-            <p class="muted" style="font-size:13px;margin:12px 0 0">Bisa dibayar dengan semua e-wallet & m-banking.</p>
-          </div>
-          <div class="card pad">
-            <h3 style="margin:0 0 14px">Setelah membayar</h3>
-            <ol class="how">
-              <li>Simpan bukti transfer / screenshot pembayaran.</li>
-              <li>Kirim bukti ke WhatsApp kami beserta kode order.</li>
-              <li>Kami konfirmasi — cek statusnya di menu <b>Cek Pembayaran</b>.</li>
-            </ol>
-            <a class="btn wa block" id="bWa" target="_blank" rel="noopener">Kirim bukti bayar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section aria-labelledby="jLacak" style="padding-bottom:88px"><div class="wr"><div class="gb"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:28px 48px;padding:34px 36px">
+<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:8px"><p class="mo">Lacak pesanan</p><h2 id="jLacak" style="font-size:30px;line-height:1.15;font-weight:700">Sudah pesan? Cek di sini</h2><p style="color:#5b6178">Status, tagihan, dan invoice ada di satu halaman.</p></div>
+<form id="fBand" autocomplete="off" novalidate style="flex:1 1 520px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px">
+<label class="fl" style="flex:1 1 150px">Kode order (4 digit)<input class="in kd" id="bdKode" inputmode="numeric" maxlength="4" placeholder="1042" autocomplete="off"></label>
+<label class="fl" style="flex:1 1 150px">4 digit terakhir no. HP<input class="in kd" id="bdHp" inputmode="numeric" maxlength="4" placeholder="7801" autocomplete="off"></label>
+<button class="bt p" type="submit" style="min-height:50px;flex:0 1 auto">Cek pesanan</button>
+</form>
+</div></div></div></section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div>
-      <div class="logo-box"><img class="logo" src="logo.png" alt="Cirrus Digital Printing"></div>
-      <p class="tag" id="fTag"></p>
-    </div>
-    <div>
-      <h4>Alamat</h4>
-      <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="fAlamat"></span></div>
-    </div>
-    <div>
-      <h4>Jam Operasional</h4>
-      <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="fJam"></span></div>
-    </div>
-    <div>
-      <h4>Hubungi Kami</h4>
-      <a class="it" id="fWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg><span><small>WhatsApp</small><b id="fWaNo"></b></span></a>
-      <a class="it" id="fIgLink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg><span><small>Instagram</small><b>@cirrusdigitalprinting</b></span></a>
-    </div>
-  </div>
-  <div class="copy" id="fCopy"></div>
-</footer>
-
-<!-- tombol melayang WhatsApp & Instagram -->
-<div class="float-sos">
-  <a class="f-ig" id="fIg" target="_blank" rel="noopener" title="Instagram Cirrus" aria-label="Instagram Cirrus"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></a>
-  <a class="f-wa" id="fWaBtn" target="_blank" rel="noopener" title="Chat WhatsApp" aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zm-7.01 15.24c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18s-.22-.16-.47-.28z"/></svg></a>
+<footer style="border-top:1px solid rgba(13,15,26,.09);background:#f6f7fb"><div class="wr" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:36px;padding-block:56px 36px">
+<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start"><img src="logo.png" alt="Cirrus Digital Printing" width="124" height="44" style="height:44px;width:auto;display:block"><p style="color:#5b6178" data-info="tagline"></p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><h3 class="mo">Toko</h3><p style="color:#5b6178" data-info="alamat"></p><p style="color:#5b6178" data-info="jam"></p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><h3 class="mo">Hubungi</h3><a data-wa href="#" target="_blank" rel="noopener" style="color:#0d0f1a">WhatsApp <span data-info="waNo"></span></a><a data-ig href="#" target="_blank" rel="noopener" style="color:#0d0f1a">@cirrusdigitalprinting</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><h3 class="mo">Pembayaran</h3><p style="color:#5b6178">QRIS semua e-wallet dan bank</p><p style="color:#5b6178">DANA <span data-info="dana"></span><br>a.n. <span data-info="danaNama"></span></p></div>
 </div>
+<div class="wr" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(13,15,26,.07);padding-block:18px 28px;font-size:13.5px;color:#5b6178"><span class="mo" style="color:#5b6178;font-size:11px" data-info="copy"></span><a href="admin/" style="color:#5b6178">Masuk admin</a></div>
+</footer>
+</div>
+
+<!-- ======================= CEK PESANAN ======================= -->
+<div id="vCek" class="ck" hidden>
+<header style="border-bottom:1px solid var(--ln);background:rgba(255,255,255,.88);backdrop-filter:blur(14px)"><div class="wr" style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px"><a href="#beranda" aria-label="Kembali ke beranda" style="display:flex"><img src="logo.png" alt="Cirrus Digital Printing" width="113" height="40" style="height:40px;width:auto;display:block"></a><a class="bt" data-order href="order/">Pesan banner</a></div></header>
+
+<section style="position:relative;overflow:hidden;padding-block:48px 44px;border-bottom:1px solid rgba(13,15,26,.07)" aria-labelledby="ckJudul"><div class="blob" aria-hidden="true" style="width:420px;height:420px;left:-120px;top:-160px;background:rgba(46,230,255,.18)"></div><div class="blob" aria-hidden="true" style="width:380px;height:380px;right:-100px;top:-120px;background:rgba(255,46,147,.14)"></div><div class="wr" style="position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:22px 48px">
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:8px"><p class="mo">// Lacak pesanan</p><h1 id="ckJudul" tabindex="-1" style="font-size:48px;line-height:1.02;letter-spacing:-.035em;font-weight:700">Cek <span class="gt">pesanan</span></h1><p style="color:#5b6178">Status, tagihan, dan invoice.</p></div>
+<form id="fCek" autocomplete="off" novalidate style="flex:1 1 480px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px">
+<label class="fl" style="flex:1 1 130px;font-size:14.5px;font-weight:700">Kode order<input class="in" id="ckKode" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" aria-describedby="ckBantu"></label>
+<label class="fl" style="flex:1 1 130px;font-size:14.5px;font-weight:700">4 digit terakhir no. HP<input class="in" id="ckHp" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" aria-describedby="ckBantu"></label>
+<button class="bt p" id="ckBtn" type="submit" style="min-height:50px">Cek pesanan</button>
+<p id="ckBantu" style="flex:1 1 100%;font-size:14px;color:#5b6178">Kode order ada di nota atau pesan WhatsApp dari kami.</p>
+</form></div></section>
+
+<div class="wr" id="ckBaru" style="padding-top:28px" hidden></div>
+<div id="ckHasil" aria-live="polite"></div>
+</div>
+</div>
+
+<!-- Harga cadangan: SATU-SATUNYA sumber cadangan untuk beranda DAN halaman order (order/ membacanya dari file ini).
+     Dipakai hanya bila Sheet (admin → Daftar Produk) belum bisa dihubungi. Format sama dengan jawaban perintah "produk". -->
+<script type="application/json" id="produkCadangan">
+[
+ {"kategori":"Banner Outdoor","nama":"Banner Outdoor — Flexy China 280 gsm","satuan":"m²","jual":25000,"diskon":0,"akhir":25000,"ket":"Bahan tebal dan tahan cuaca untuk luar ruangan.","foto":"foto/banner-340.jpg","label":""},
+ {"kategori":"Banner Outdoor","nama":"Banner Outdoor — Flexy China 340 gsm","satuan":"m²","jual":35000,"diskon":0,"akhir":35000,"ket":"","foto":"","label":""},
+ {"kategori":"Banner Outdoor","nama":"Banner Outdoor — Flexy Korea 380 gsm","satuan":"m²","jual":55000,"diskon":0,"akhir":55000,"ket":"","foto":"","label":""},
+ {"kategori":"Banner Outdoor","nama":"Banner Outdoor — Flexy Korea 440 gsm","satuan":"m²","jual":60000,"diskon":0,"akhir":60000,"ket":"","foto":"","label":""},
+ {"kategori":"Banner Outdoor","nama":"Banner Outdoor — Flexy Jerman","satuan":"m²","jual":0,"diskon":0,"akhir":0,"ket":"","foto":"","label":""},
+ {"kategori":"Banner Indoor","nama":"Banner Indoor — Flexy China 280 gsm","satuan":"m²","jual":0,"diskon":0,"akhir":0,"ket":"Cetak tajam untuk dekorasi dan promo dalam ruangan.","foto":"foto/banner-280.jpg","label":"Terlaris"},
+ {"kategori":"Banner Indoor","nama":"Banner Indoor — Flexy China 340 gsm","satuan":"m²","jual":0,"diskon":0,"akhir":0,"ket":"","foto":"","label":""},
+ {"kategori":"Banner Indoor","nama":"Banner Indoor — Flexy Korea 380 gsm","satuan":"m²","jual":0,"diskon":0,"akhir":0,"ket":"","foto":"","label":""},
+ {"kategori":"Banner Indoor","nama":"Banner Indoor — Flexy Korea 440 gsm","satuan":"m²","jual":0,"diskon":0,"akhir":0,"ket":"","foto":"","label":""},
+ {"kategori":"Banner Indoor","nama":"Banner Indoor — Flexy Jerman","satuan":"m²","jual":0,"diskon":0,"akhir":0,"ket":"","foto":"","label":""},
+ {"kategori":"Stiker","nama":"Stiker Vinyl","satuan":"m²","jual":85000,"diskon":0,"akhir":85000,"ket":"Tahan air, untuk label dan branding.","foto":"foto/stiker-vinyl.jpg","label":""},
+ {"kategori":"Stiker","nama":"Stiker Cromo A3+","satuan":"lembar","jual":8000,"diskon":0,"akhir":8000,"ket":"Stiker kertas glossy, bisa cutting.","foto":"foto/stiker-cromo.jpg","label":""},
+ {"kategori":"Cetak Kertas","nama":"Print A3+ Art Carton","satuan":"lembar","jual":6000,"diskon":0,"akhir":6000,"ket":"Untuk poster, menu, dan brosur.","foto":"foto/a3-artcarton.jpg","label":""},
+ {"kategori":"Cetak Kertas","nama":"Kartu Nama","satuan":"box","jual":35000,"diskon":0,"akhir":35000,"ket":"Art carton 260 gr, isi 100 lembar.","foto":"foto/kartu-nama.jpg","label":"Promo"},
+ {"kategori":"Display","nama":"X-Banner + Rangka","satuan":"pcs","jual":95000,"diskon":0,"akhir":95000,"ket":"Ukuran 60 × 160 cm, siap pajang.","foto":"foto/x-banner.jpg","label":""},
+ {"kategori":"Display","nama":"Roll Up Banner","satuan":"pcs","jual":250000,"diskon":0,"akhir":250000,"ket":"Ukuran 80 × 200 cm, praktis dibawa.","foto":"foto/roll-up.jpg","label":""}
+]
+</script>
 
 <script>
 /* =================================================================
-   ✏️ UBAH ISI WEBSITE DI SINI SAJA
+   UBAH ISI WEBSITE DI SINI SAJA
    ================================================================= */
 var INFO = {
   nama:    'Cirrus Digital Printing',
-  tagline: 'Proses Cepat, Harga Bersaing, Kualitas Terbaik',
-  judul:   'Cirrus Digital Printing: Ide Jadi Nyata, Solusi Percetakan Kualitas Terbaik',
-  subjudul:'Pesan Mudah, Pantau Progress, Barang Siap Diambil/kirim.',
-  keunggulan: ['Proses Cepat', 'Bahan Terbaik', 'Pembayaran Transfer/QRIS'],
+  tagline: 'Proses cepat, harga bersaing, kualitas terbaik.',
   wa:      '0881080007701',              // nomor WhatsApp toko
-  alamat:  'Kabupaten Tangerang - Banten',
-  jam:     'Setiap Hari',
-  pesanWa: 'Hallo Cirrus, saya mau order..',  // pesan otomatis untuk semua tombol WhatsApp
+  alamat:  'Kabupaten Tangerang, Banten',
+  jam:     'Buka setiap hari',
+  pesanWa: 'Hallo Cirrus, saya mau order..',  // pesan otomatis tombol WhatsApp
   instagram: 'https://www.instagram.com/cirrusdigitalprinting/'
 };
+var REKENING = { bank: 'DANA', nomor: '0881080007701', nama: 'Cirrus Digital Printing' };
 
-// Daftar produk, harga & diskon diambil OTOMATIS dari Sheet (admin → Daftar Produk).
-// Daftar di bawah hanya CADANGAN kalau Sheet belum bisa dihubungi.
-// foto: nama file gambar di folder "foto" pada repository GitHub. Jika file tidak ada → tampil ikon berwarna.
-var KATEGORI = ['Semua', 'Banner', 'Stiker', 'Cetak Kertas', 'Display'];
-
-var PRODUK = [
-  { kat:'Banner',       nama:'Banner Indoor',        ket:'Cetak tajam untuk dekorasi & promo di dalam ruangan.', harga:25000, satuan:'m²', label:'Terlaris', foto:'foto/banner-280.jpg' },
-  { kat:'Banner',       nama:'Banner Outdoor',       ket:'Bahan tebal & tahan cuaca untuk dipasang di luar ruangan.', harga:35000, satuan:'m²',         foto:'foto/banner-340.jpg' },
-  { kat:'Stiker',       nama:'Stiker Vinyl',         ket:'Stiker tahan air untuk label & branding.',      harga:85000, satuan:'m²',                   foto:'foto/stiker-vinyl.jpg' },
-  { kat:'Stiker',       nama:'Stiker Cromo A3+',     ket:'Stiker kertas glossy, bisa cutting.',           harga:8000,  satuan:'lembar',               foto:'foto/stiker-cromo.jpg' },
-  { kat:'Cetak Kertas', nama:'Print A3+ Art Carton', ket:'Cocok untuk poster, menu, dan brosur.',         harga:6000,  satuan:'lembar',               foto:'foto/a3-artcarton.jpg' },
-  { kat:'Cetak Kertas', nama:'Kartu Nama',           ket:'Art carton 260gr, 1 box isi 100 lembar.',       harga:35000, satuan:'box', label:'Promo',   foto:'foto/kartu-nama.jpg' },
-  { kat:'Display',      nama:'X-Banner + Rangka',    ket:'Ukuran 60×160 cm, siap pajang.',                harga:95000, satuan:'pcs',                  foto:'foto/x-banner.jpg' },
-  { kat:'Display',      nama:'Roll Up Banner',       ket:'Ukuran 80×200 cm, praktis dibawa.',             harga:250000,satuan:'pcs',                  foto:'foto/roll-up.jpg' }
-];
-
-// Alamat halaman "Order Pesanan". Kosongkan ('') selama halamannya belum dibuat.
+// Alamat halaman order online
 var ORDER_URL = 'order/';
 
-// Link Apps Script (berakhiran /exec) — untuk Lacak Pesanan & Pembayaran
+// Link Apps Script (berakhiran /exec) — produk, cek pesanan
 var API_URL = 'https://script.google.com/macros/s/AKfycbwa6lJbvoLVHZXk_RHkzt3ln5Mpf14NIRJbJ2ZeGUEeJ0f078I97wxjutpIHY65lqW7/exec';
 
-// Galeri "Foto & Review Pelanggan" (pojok kanan atas). Upload foto ke folder "foto" di GitHub,
-// lalu tulis nama file-nya di sini. nama & ulasan boleh dikosongkan (''). Foto yang tidak ada otomatis dilewati.
+// Galeri hasil cetak pelanggan (file di folder foto). Foto yang gagal dimuat otomatis disembunyikan.
 var GALERI = [
-  { foto:'foto/review-1.jpg', nama:'', ulasan:'' },
-  { foto:'foto/review-2.jpg', nama:'', ulasan:'' },
-  { foto:'foto/review-3.jpg', nama:'', ulasan:'' },
-  { foto:'foto/review-4.jpg', nama:'', ulasan:'' },
-  { foto:'foto/review-5.jpg', nama:'', ulasan:'' }
-];
-var GALERI_DETIK = 3;   // foto bergeser setiap 3 detik
-
-var REKENING = [
-  { bank:'DANA',    nomor:'0881080007701',  nama:'Cirrus Digital Printing', warna:'#118ee9' }
+  { foto: 'foto/review-1.jpg', ket: 'Banner acara olahraga', alt: 'Banner acara olahraga berlatar merah' },
+  { foto: 'foto/review-2.jpg', ket: 'Poster promo kafe',     alt: 'Dua poster promo kafe di stan display' },
+  { foto: 'foto/review-4.jpg', ket: 'Kartu label produk',    alt: 'Tumpukan kartu label produk di tangan' },
+  { foto: 'foto/review-5.jpg', ket: 'Banner siap diambil',   alt: 'Banner terlipat dan terikat, siap diambil' }
 ];
 /* ================================================================= */
 
-// urutan status sama dengan dropdown Status Order di Sheet
-var STATUS = ['Diterima','Desain','Menunggu Approval','Produksi','Finishing','Siap Diambil','Selesai'];
-var STATUS_LABEL = {'Menunggu Approval':'Approval'};
-var STATUS_PESAN = {
-  'Diterima':'Pesanan Anda sudah kami terima dan segera diproses.',
-  'Desain':'Desain pesanan Anda sedang dikerjakan.',
-  'Menunggu Approval':'Desain sudah siap — mohon cek & setujui lewat WhatsApp.',
-  'Produksi':'Pesanan Anda sedang dicetak.',
-  'Finishing':'Pesanan Anda sedang tahap finishing.',
-  'Siap Diambil':'Pesanan Anda sudah siap diambil/dikirim! 🎉',
-  'Selesai':'Pesanan sudah selesai. Terima kasih sudah order di Cirrus! 🙏',
-  'Dibatalkan':'Pesanan ini dibatalkan. Hubungi kami jika ada pertanyaan.'
-};
-var THEME = ['var(--c)','var(--m)','var(--y)','var(--k)'];
-function $(id){return document.getElementById(id)}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function rp(n){return 'Rp'+Math.round(Number(n)||0).toLocaleString('id-ID')}
-function waNum(n){n=String(n).replace(/\D/g,'');return n.indexOf('0')===0?'62'+n.slice(1):n}
-function waLink(t){return 'https://wa.me/'+waNum(INFO.wa)+'?text='+encodeURIComponent(t)}
-function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
-function copy(t){try{navigator.clipboard.writeText(t).then(function(){toast('Disalin: '+t)},function(){toast('Salin manual: '+t)})}catch(e){toast('Salin manual: '+t)}}
+var PRODUK_KEY = 'cirrus_produk_v1';
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function rp(n) { return 'Rp' + Math.round(Number(n) || 0).toLocaleString('id-ID'); }
+function waNum(n) { n = String(n).replace(/\D/g, ''); return n.indexOf('0') === 0 ? '62' + n.slice(1) : n; }
+function waLink(t) { return 'https://wa.me/' + waNum(INFO.wa) + '?text=' + encodeURIComponent(t); }
+function toast(m) { var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+function copy(t) { try { navigator.clipboard.writeText(t).then(function () { toast('Disalin: ' + t); }, function () { toast('Salin manual: ' + t); }); } catch (e) { toast('Salin manual: ' + t); } }
+/* pembuat elemen: data selalu lewat textContent / setAttribute, tidak pernah innerHTML */
+function el(tag, at, kids) {
+  var e = document.createElement(tag);
+  if (at) Object.keys(at).forEach(function (k) {
+    var v = at[k]; if (v == null || v === false) return;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  });
+  (kids || []).forEach(function (c) { if (c == null || c === false) return; e.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c); });
+  return e;
+}
+function isi(node, kids) { node.textContent = ''; kids.forEach(function (c) { if (c) node.appendChild(c); }); }
+function bacaLokal(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function simpanLokal(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function api(name, args) {
+  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: name, args: args || {} }) })
+    .then(function (r) { return r.json(); }, function () { throw new Error('Tidak bisa terhubung. Periksa koneksi internet Anda.'); });
+}
 
 /* ---------- info toko ---------- */
-$('fTag').textContent=INFO.tagline;
-$('hTitle').textContent=INFO.judul; $('hSub').textContent=INFO.subjudul;
-$('hBadges').innerHTML=INFO.keunggulan.map(function(k){return '<span>✓ '+esc(k)+'</span>'}).join('');
-$('fAlamat').textContent=INFO.alamat; $('fJam').textContent=INFO.jam;
-$('fWaNo').textContent=String(INFO.wa).replace(/^(\d{4})(\d{4})(\d+)$/,'$1-$2-$3'); $('fWa').href=waLink(INFO.pesanWa);
-$('fCopy').textContent='© '+new Date().getFullYear()+' '+INFO.nama+'. All rights reserved.';
-$('fWaBtn').href=waLink(INFO.pesanWa);
-$('fIg').href=INFO.instagram; $('fIgLink').href=INFO.instagram;
-$('noteWa').href=waLink(INFO.pesanWa);
-$('bWa').href=waLink(INFO.pesanWa);
-$('cWa').href=waLink('Hallo Admin Cirrus, saya mau konfirmasi pembayaran.');
-
-/* ---------- menu garis tiga ---------- */
-(function(){
-  var btn=$('menuBtn'),pan=$('menuPanel');
-  function buka(v){pan.hidden=!v;btn.setAttribute('aria-expanded',v?'true':'false')}
-  btn.addEventListener('click',function(e){e.stopPropagation();buka(pan.hidden)});
-  document.addEventListener('click',function(e){if(!pan.hidden&&!e.target.closest('.menu-wrap'))buka(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pan.hidden){buka(false);btn.focus()}});
+(function () {
+  var waNo = String(INFO.wa).replace(/^(\d{4})(\d{4})(\d+)$/, '$1-$2-$3');
+  var v = { alamat: INFO.alamat, jam: INFO.jam, tagline: INFO.tagline, waNo: waNo, dana: REKENING.nomor, danaNama: REKENING.nama, copy: '© ' + new Date().getFullYear() + ' ' + INFO.nama };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-info]'), function (n) { n.textContent = v[n.getAttribute('data-info')] || ''; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-wa]'), function (a) { a.href = waLink(INFO.pesanWa); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ig]'), function (a) { a.href = INFO.instagram; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-order]'), function (a) { a.href = ORDER_URL; });
 })();
 
-/* ---------- galeri foto & review pelanggan ---------- */
-(function(){
-  var ok=[],sisa=GALERI.length,idx=0,timer=null;
-  if(!sisa)return tampil();
-  GALERI.forEach(function(g,i){
-    var im=new Image();
-    im.onload=function(){ok[i]=g;if(!--sisa)tampil()};
-    im.onerror=function(){if(!--sisa)tampil()};
-    im.src=g.foto;
+/* ---------- galeri ---------- */
+(function () {
+  var g = $('galeri');
+  GALERI.forEach(function (x) {
+    var img = el('img', { src: x.foto, alt: x.alt, loading: 'lazy', width: 800, height: 600 });
+    var f = el('figure', null, [img, el('figcaption', { class: 'mo', text: x.ket })]);
+    img.addEventListener('error', function () { f.remove(); });
+    g.appendChild(f);
   });
-  function tampil(){
-    var list=ok.filter(Boolean);
-    if(!list.length){$('revTrack').innerHTML='<div class="rev-kosong">Foto hasil cetak pelanggan segera hadir 📸</div>';return}
-    $('revTrack').innerHTML=list.map(function(g){
-      return '<div class="rev-slide"><img src="'+esc(g.foto)+'" alt="Foto pelanggan Cirrus" draggable="false">'+
-        '<div class="rev-cap"><span class="stars">★★★★★</span>'+(g.ulasan?'<p>"'+esc(g.ulasan)+'"</p>':'')+(g.nama?'<small>— '+esc(g.nama)+'</small>':'')+'</div></div>';
-    }).join('');
-    $('revDots').innerHTML=list.length>1?list.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join(''):'';
-    if(list.length<2)return;
-    timer=setInterval(function(){
-      idx=(idx+1)%list.length;
-      $('revTrack').style.transform='translateX(-'+(idx*100)+'%)';
-      Array.prototype.forEach.call($('revDots').children,function(d,i){d.classList.toggle('on',i===idx)});
-    },GALERI_DETIK*1000);
-  }
 })();
-
-/* ---------- tab ---------- */
-var TABS=['produk','lacak','bayar'];
-function show(t){
-  if(t==='cek'||t==='proses'){subBayar(t);t='bayar'}
-  if(TABS.indexOf(t)<0)t='produk';
-  TABS.forEach(function(x){$(x).classList.toggle('hide',x!==t)});
-  Array.prototype.forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.dataset.t===t)});
-}
-$('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;location.hash=b.dataset.t});
-window.addEventListener('hashchange',function(){show(location.hash.slice(1));$('tabs').scrollIntoView({block:'start'})});
-show(location.hash.slice(1));
 
 /* ---------- produk ---------- */
-var ICONS={
-  'Banner':'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"><rect x="8" y="16" width="48" height="28" rx="3"/><circle cx="12" cy="20" r="1.5" fill="#fff"/><circle cx="52" cy="20" r="1.5" fill="#fff"/><path d="M16 36l10-10 8 8 6-6 8 8"/></svg>',
-  'Stiker':'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"><path d="M12 12h40v26L38 52H12z"/><path d="M52 38H38v14"/></svg>',
-  'Cetak Kertas':'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"><path d="M18 8h20l10 10v38H18z"/><path d="M38 8v10h10M25 32h16M25 40h16"/></svg>',
-  'Display':'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"><rect x="20" y="6" width="24" height="42" rx="2"/><path d="M32 48v10M22 58l10-10 10 10"/></svg>'
-};
-var FILTER='Semua', KARTU=PRODUK, PRODUK_KEY='cirrus_produk_v1';
-function drawChips(){
-  $('chips').innerHTML=KATEGORI.map(function(k){return '<button data-k="'+esc(k)+'"'+(k===FILTER?' class="on"':'')+'>'+esc(k)+'</button>'}).join('');
-}
-$('chips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;FILTER=b.dataset.k;Array.prototype.forEach.call(this.children,function(c){c.classList.toggle('on',c===b)});drawProduk()});
-function ikonKat(kat){var ci=Math.max(0,KATEGORI.indexOf(kat)-1)%4;return {bg:THEME[ci],svg:(ICONS[kat]||ICONS['Cetak Kertas']).replace(/#fff/g,(ci===0||ci===2)?'#151827':'#fff')}}
-function hargaHtml(p){
-  if(!(p.harga>0))return '<div class="price tanya">Tanya harga <small>via WhatsApp</small></div>';
-  return (p.diskon>0?'<div class="old"><s>'+rp(p.jual)+'</s><span class="disk">-'+p.diskon+'%</span></div>':'')+
-    '<div class="price">'+(p.mulai?'<small>mulai</small> ':'')+rp(p.harga)+' <small>/ '+esc(p.satuan)+'</small></div>';
-}
-function drawProduk(){
-  $('prodList').innerHTML=KARTU.filter(function(p){return FILTER==='Semua'||p.kat===FILTER}).map(function(p){
-    var ik=ikonKat(p.kat), tag=p.label||(p.diskon>0?'Diskon '+p.diskon+'%':'');
-    var media=p.foto?'<img src="'+esc(p.foto)+'" alt="'+esc(p.nama)+'" loading="lazy" data-kat="'+esc(p.kat)+'">':ik.svg;
-    return '<article class="card prod"><div class="thumb'+(p.foto?' foto':'')+'" style="background:'+(p.foto?'#eef0f5':ik.bg)+'">'+(tag?'<span class="tag'+(p.diskon>0?' promo':'')+'">'+esc(tag)+'</span>':'')+media+'</div>'+
-      '<div class="body"><span class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">'+esc(p.kat)+'</span><h3>'+esc(p.nama)+'</h3><div class="desc">'+esc(p.ket)+'</div>'+
-      hargaHtml(p)+
-      '<a class="btn pri sm order-btn" style="margin-top:6px" href="'+(ORDER_URL?ORDER_URL+'?produk='+encodeURIComponent(p.nama):'#')+'" data-produk="'+esc(p.nama)+'">Order Sekarang</a></div></article>';
-  }).join('');
-  // foto belum diunggah / salah nama → kembali ke ikon berwarna
-  Array.prototype.forEach.call($('prodList').querySelectorAll('.thumb img'),function(img){
-    img.addEventListener('error',function(){
-      var ik=ikonKat(img.dataset.kat),t=img.parentNode;
-      t.classList.remove('foto');t.style.background=ik.bg;img.outerHTML=ik.svg;
-    });
-  });
-}
-function drawSkeleton(){
-  $('prodList').innerHTML=[1,2,3,4].map(function(){return '<article class="card prod skel"><div class="thumb"></div><div class="body"><i style="width:40%"></i><i style="width:70%;height:16px"></i><i></i><i style="width:55%;height:18px;margin-top:10px"></i></div></article>'}).join('');
-}
-/* data Sheet → kartu homepage. Kategori diawali "Banner" (satuan m²) digabung jadi 1 kartu per kategori dengan harga "mulai". */
-function isM2(s){return /m\s*(²|2)/i.test(String(s||''))}
-function kartuDariSheet(list){
-  var out=[],grup={};
-  list.forEach(function(p){
-    var banner=/^banner/i.test(p.kategori)&&isM2(p.satuan),c;
-    if(banner){
-      c=grup[p.kategori];
-      if(!c){c=grup[p.kategori]={kat:'Banner',nama:p.kategori,ket:'',foto:'',label:'',satuan:p.satuan,items:[]};out.push(c)}
-    } else { c={kat:p.kategori,nama:p.nama,ket:'',foto:'',label:'',satuan:p.satuan,items:[]};out.push(c) }
+var KATEGORI = ['Semua'], FILTER = 'Semua', KARTU = [];
+function isM2(s) { return /m\s*(²|2)/i.test(String(s || '')); }
+function isBanner(p) { return /^banner/i.test(p.kategori) && isM2(p.satuan); }
+/* Sheet → kartu. Kategori "Banner…" (satuan m²) digabung 1 kartu per kategori dengan harga "mulai". */
+function kartuDariSheet(list) {
+  var out = [], grup = {};
+  list.forEach(function (p) {
+    var c, banner = isBanner(p);
+    if (banner) {
+      c = grup[p.kategori];
+      if (!c) { c = grup[p.kategori] = { kat: 'Banner', nama: p.kategori, banner: true, ket: '', foto: '', label: '', satuan: p.satuan, items: [] }; out.push(c); }
+    } else { c = { kat: p.kategori, nama: p.nama, banner: false, ket: '', foto: '', label: '', satuan: p.satuan, items: [] }; out.push(c); }
     c.items.push(p);
-    if(!c.ket&&p.ket)c.ket=p.ket; if(!c.foto&&p.foto)c.foto=p.foto; if(!c.label&&p.label)c.label=p.label;
+    if (!c.ket && p.ket) c.ket = p.ket; if (!c.foto && p.foto) c.foto = p.foto; if (!c.label && p.label) c.label = p.label;
   });
-  out.forEach(function(c){
-    var aktif=c.items.filter(function(x){return Number(x.akhir)>0});
-    c.harga=0;
-    if(aktif.length){
-      var m=aktif.reduce(function(a,b){return Number(b.akhir)<Number(a.akhir)?b:a});
-      c.harga=Number(m.akhir);c.jual=Number(m.jual);c.diskon=Number(m.diskon)||0;c.mulai=aktif.length>1;
+  out.forEach(function (c) {
+    var aktif = c.items.filter(function (x) { return Number(x.akhir) > 0; });
+    c.harga = 0;
+    if (aktif.length) {
+      var m = aktif.reduce(function (a, b) { return Number(b.akhir) < Number(a.akhir) ? b : a; });
+      c.harga = Number(m.akhir); c.jual = Number(m.jual) || 0; c.diskon = Number(m.diskon) || 0; c.mulai = aktif.length > 1;
     }
+    c.online = c.banner && c.harga > 0;   // hanya banner berharga yang bisa dipesan online
   });
   return out;
 }
-function terapkanProduk(list){
-  if(!list||!list.length)return false;
-  KARTU=kartuDariSheet(list);
-  var k=['Semua'];KARTU.forEach(function(c){if(k.indexOf(c.kat)<0)k.push(c.kat)});
-  KATEGORI=k; if(KATEGORI.indexOf(FILTER)<0)FILTER='Semua';
-  drawChips();drawProduk();return true;
+function fotoAman(f) { f = String(f || '').trim(); return /^(foto\/[\w.\-]+|https:\/\/[^\s"'<>]+)$/i.test(f) ? f : ''; }
+function kartu(p) {
+  var label = p.label || (p.diskon > 0 ? 'Diskon ' + p.diskon + '%' : '');
+  var ft = el('div', { class: 'ft' }), foto = fotoAman(p.foto);
+  var ph = el('span', { class: 'ph', 'aria-hidden': 'true', text: p.nama });
+  if (foto) {
+    var img = el('img', { src: foto, alt: p.nama, loading: 'lazy', width: 800, height: 600 });
+    img.addEventListener('error', function () { img.replaceWith(ph); });
+    ft.appendChild(img);
+  } else ft.appendChild(ph);
+  if (label) ft.appendChild(el('span', { class: 'lb', text: label }));
+  var harga = el('div', { style: 'font-variant-numeric:tabular-nums;padding-inline:4px' });
+  if (p.harga > 0) {
+    if (p.diskon > 0 && p.jual > p.harga) harga.appendChild(el('s', { style: 'font-size:14px;color:#5b6178', text: rp(p.jual) }));
+    harga.appendChild(el('div', { class: 'hg' }, [rp(p.harga) + ' ', el('span', { text: 'per ' + p.satuan + (p.mulai ? ', harga mulai' : '') })]));
+  } else harga.appendChild(el('div', { class: 'hg' }, ['Tanya harga ', el('span', { text: 'via WhatsApp' })]));
+  var tombol = p.online
+    ? el('a', { class: 'bt p', href: ORDER_URL + '?produk=' + encodeURIComponent(p.nama), text: 'Pesan online' })
+    : el('a', { class: 'bt', href: waLink(INFO.pesanWa + ' (' + p.nama + ')'), target: '_blank', rel: 'noopener', text: 'Pesan via WhatsApp' });
+  tombol.setAttribute('aria-label', (p.online ? 'Pesan online ' : 'Pesan via WhatsApp ') + p.nama);
+  return el('article', { class: 'kd gl' }, [ft,
+    el('div', { style: 'display:flex;flex-direction:column;gap:4px;flex:1;padding-inline:4px' }, [el('h3', { text: p.nama }), p.ket ? el('p', { class: 'ket', text: p.ket }) : null]),
+    harga, tombol]);
 }
-(function(){
-  var cache=null; try{cache=JSON.parse(localStorage.getItem(PRODUK_KEY)||'null')}catch(e){}
+function drawChips() {
+  isi($('chips'), KATEGORI.map(function (k) {
+    return el('button', { type: 'button', class: 'chip', 'aria-pressed': k === FILTER ? 'true' : 'false', text: k, onclick: function () { FILTER = k; drawChips(); drawProduk(); } });
+  }));
+}
+function drawProduk() { isi($('prodList'), KARTU.filter(function (p) { return FILTER === 'Semua' || p.kat === FILTER; }).map(kartu)); }
+function drawSkeleton() {
+  isi($('prodList'), [1, 2, 3, 4].map(function () { return el('div', { class: 'kd gl sk', 'aria-hidden': 'true' }, [el('div', { class: 'ft' }), el('i', { style: 'width:70%' }), el('i', { style: 'width:45%' })]); }));
+}
+function terapkanProduk(list) {
+  if (!Array.isArray(list) || !list.length) return false;
+  KARTU = kartuDariSheet(list);
+  var k = ['Semua']; KARTU.forEach(function (c) { if (k.indexOf(c.kat) < 0) k.push(c.kat); });
+  KATEGORI = k; if (KATEGORI.indexOf(FILTER) < 0) FILTER = 'Semua';
+  var out = KARTU.filter(function (c) { return c.online && /outdoor/i.test(c.nama); })[0] || KARTU.filter(function (c) { return c.online; })[0];
+  if (out) Array.prototype.forEach.call(document.querySelectorAll('[data-mulai]'), function (n) { n.textContent = rp(out.harga); });
+  drawChips(); drawProduk(); return true;
+}
+function produkCadangan() { try { return JSON.parse($('produkCadangan').textContent); } catch (e) { return []; } }
+(function () {
+  var cache = null; try { cache = JSON.parse(bacaLokal(PRODUK_KEY) || 'null'); } catch (e) {}
   drawChips();
-  if(!terapkanProduk(cache))drawSkeleton();
-  var cadangan=function(){if(!cache){KARTU=PRODUK;drawProduk()}};
-  if(!/^https:\/\/script\.google\.com\//.test(API_URL)){cadangan();return}
-  fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:'produk',args:{}})})
-    .then(function(r){return r.json()})
-    .then(function(r){
-      if(!r.ok)return cadangan();
-      var list=JSON.parse(r.data);
-      try{localStorage.setItem(PRODUK_KEY,JSON.stringify(list))}catch(e){}
-      if(!terapkanProduk(list))cadangan();
-    }).catch(cadangan);
+  var adaCache = terapkanProduk(cache);
+  if (!adaCache) drawSkeleton();
+  var cadangan = function () { if (!adaCache) terapkanProduk(produkCadangan()); };
+  if (!/^https:\/\/script\.google\.com\//.test(API_URL)) { cadangan(); return; }
+  api('produk').then(function (r) {
+    if (!r.ok) return cadangan();
+    var list = JSON.parse(r.data);
+    simpanLokal(PRODUK_KEY, JSON.stringify(list));
+    if (!terapkanProduk(list)) cadangan();
+  }).catch(cadangan);
 })();
-$('prodList').addEventListener('click',function(e){
-  var b=e.target.closest('.order-btn');
-  if(b&&!ORDER_URL){e.preventDefault();toast('Halaman Order Pesanan segera hadir')}
-});
 
-/* ---------- lacak & pembayaran (tersambung ke Sheet) ---------- */
-function digits(el){el.addEventListener('input',function(){this.value=this.value.replace(/\D/g,'')})}
-['lKode','lHp','cKode','cHp','bKode','bHp'].forEach(function(i){digits($(i))});
+/* ======================= CEK PESANAN ======================= */
+var BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+function tglId(s) { if (!s) return '-'; var p = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(s)); return p && BULAN[+p[2] - 1] ? (+p[3]) + ' ' + BULAN[+p[2] - 1] + ' ' + p[1] : String(s); }
+function hpSamar(h) { return '08xxxxxx' + String(h || '').slice(-4); }
 
-var BULAN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-function tglId(s){if(!s)return '-';var p=String(s).split('-');return p.length<3?s:(+p[2])+' '+BULAN[+p[1]-1]+' '+p[0]}
-function hpSamar(h2){return '08xxxxxx'+String(h2||'').slice(-2)}
-
-// notifikasi kuning dengan tanda seru merah
-function alertSalah(pesan){
-  return '<div class="alert"><span class="ic">!</span><div>'+esc(pesan||'Maaf kode atau no HP salah')+
-    '<small>Periksa kembali kode order di nota dan 2 digit terakhir nomor HP Anda.</small></div></div>';
+/* 4 tahap untuk pelanggan, sama dengan admin. Status lama di Sheet dipetakan ke tahap ini. */
+var TAHAP = ['Diterima', 'Diproses', 'Siap diambil', 'Selesai'];
+function tahapDari(st) {
+  var s = String(st || '').trim().toLowerCase();
+  if (s === 'selesai') return 3;
+  if (s === 'siap diambil' || s === 'siap dikirim') return 2;
+  if (s === 'diterima' || !s) return 0;
+  return 1;   // Diproses, Desain, Menunggu Approval, Produksi, Finishing
 }
-function loadingBox(){return '<div class="card pad loadbox"><span class="spin"></span>Mencari pesanan…</div>'}
+/* Status bayar: dari field statusBayar (server baru). Bila tidak ada (server lama), diturunkan dari konfirmasi.
+   Konfirmasi = true tidak pernah ditampilkan sebagai belum bayar. */
+var BAYAR_SAH = ['LUNAS', 'BELUM BAYAR', 'MENUNGGU ONGKIR', 'PERLU REFUND', 'REFUND SELESAI', 'DIBATALKAN'];
+function statusBayar(o) {
+  var s = String(o.statusBayar || '').trim().toUpperCase(), batal = /dibatalkan/i.test(o.status || '');
+  if (s === 'BATAL') s = 'DIBATALKAN';
+  if (BAYAR_SAH.indexOf(s) < 0) s = '';
+  if (!s) {
+    if (batal) s = o.refund ? 'REFUND SELESAI' : o.konfirmasi === true ? 'PERLU REFUND' : 'DIBATALKAN';
+    else if (o.konfirmasi === true) s = 'LUNAS';
+    else s = o.ongkirMenunggu ? 'MENUNGGU ONGKIR' : 'BELUM BAYAR';
+  }
+  if (s === 'LUNAS' && o.konfirmasi === false) s = 'BELUM BAYAR';                 // "Lunas" hanya bila pembayaran dikonfirmasi admin
+  if (o.konfirmasi === true && (s === 'BELUM BAYAR' || s === 'MENUNGGU ONGKIR')) s = 'LUNAS';
+  if (s === 'BELUM BAYAR' && o.ongkirMenunggu) s = 'MENUNGGU ONGKIR';
+  return s;
+}
 
-/* ---------- batas percobaan: 5x gagal → kunci 5 menit (dijaga juga oleh server) ---------- */
-var KUNCI_KEY='cirrus_kunci',DEV_KEY='cirrus_perangkat',KUNCI_JAM=null,KUNCI_MEM=0;
-function simpanLokal(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function bacaLokal(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
-var PERANGKAT=bacaLokal(DEV_KEY)||(Date.now().toString(36)+Math.random().toString(36).slice(2,12));
-simpanLokal(DEV_KEY,PERANGKAT);
-function sisaKunci(){return Math.max(0,Math.ceil((Math.max(KUNCI_MEM,Number(bacaLokal(KUNCI_KEY))||0)-Date.now())/1000))}
-function menit(d){return Math.floor(d/60)+':'+('0'+d%60).slice(-2)}
-function tampilKunci(hasil){
-  var html='<div class="kunci" role="alert"><b>Anda sudah gagal 5 kali</b><div>Silakan hubungi admin untuk menanyakan kode order Anda, atau coba lagi setelah waktu habis.</div><div class="hitung" data-hitung>'+menit(sisaKunci())+'</div><a class="btn wa block" target="_blank" rel="noopener" href="'+waLink('Hallo Admin Cirrus, saya gagal melacak pesanan. Mohon bantu cek kode order saya.')+'">Hubungi WhatsApp Admin</a></div>';
-  ['lHasil','cHasil','bHasil'].forEach(function(i){if(i===hasil||!$(i).innerHTML||$(i).querySelector('.alert'))$(i).innerHTML=html});
+/* ---------- batas percobaan: 5x gagal → kunci 5 menit (dijaga server) ---------- */
+var KUNCI_KEY = 'cirrus_kunci', DEV_KEY = 'cirrus_perangkat', KUNCI_JAM = null, KUNCI_MEM = 0;
+/* ID acak per browser (dikirim ke lacak & orderWeb). Aman bila localStorage/crypto tidak tersedia. */
+function idPerangkat() {
+  var id = bacaLokal(DEV_KEY);
+  if (!/^[\w-]{8,64}$/.test(id)) {
+    try { id = crypto.randomUUID(); } catch (e) { id = Date.now().toString(36) + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12); }
+    simpanLokal(DEV_KEY, id);
+  }
+  return id;
+}
+var PERANGKAT = idPerangkat();
+function sisaKunci() { return Math.max(0, Math.ceil((Math.max(KUNCI_MEM, Number(bacaLokal(KUNCI_KEY)) || 0) - Date.now()) / 1000)); }
+function menit(d) { return Math.floor(d / 60) + ':' + ('0' + d % 60).slice(-2); }
+
+function cariOrder(kode, hp) {
+  return api('lacak', { kode: kode, hp: hp, perangkat: PERANGKAT }).then(function (r) {
+    if (!r.ok) {
+      var m = String(r.error || ''), c = /^(TERKUNCI|SALAH):(\d+)/.exec(m), e;
+      if (c && c[1] === 'TERKUNCI') { KUNCI_MEM = Date.now() + Number(c[2]) * 1000; simpanLokal(KUNCI_KEY, String(KUNCI_MEM)); e = new Error('TERKUNCI'); e.jenis = 'kunci'; throw e; }
+      if (c) { e = new Error('SALAH'); e.jenis = 'salah'; e.sisa = Number(c[2]); throw e; }
+      if (/tidak ditemukan|Isi 4 digit|salah/i.test(m)) { e = new Error('SALAH'); e.jenis = 'salah'; throw e; }
+      throw new Error(m || 'Gagal memuat pesanan. Coba lagi.');
+    }
+    return JSON.parse(r.data);
+  });
+}
+
+function wadah(kids, extra) { return el('section', { class: 'wr', style: 'padding-block:40px 64px' + (extra || '') }, kids); }
+function tampilSalah(sisa) {
+  var t = 'Periksa kode di nota dan 4 digit terakhir nomor HP Anda.' + (sisa >= 0 && sisa != null ? ' Sisa percobaan ' + sisa + ' kali.' : '');
+  isi($('ckHasil'), [wadah([el('div', { class: 'al al-sl', role: 'alert' }, [el('h2', { text: 'Kode atau no. HP salah' }), el('p', { text: t })])])]);
+}
+function tampilGalat(m) {
+  isi($('ckHasil'), [wadah([el('div', { class: 'al al-sl', role: 'alert' }, [el('h2', { text: 'Pesanan belum bisa dimuat' }), el('p', { text: m })])])]);
+}
+function tampilKunci() {
+  var jam = el('p', { class: 'hitung', 'aria-hidden': 'true', text: menit(sisaKunci()) });
+  var sr = el('p', { class: 'sr', text: 'Coba lagi dalam ' + Math.ceil(sisaKunci() / 60) + ' menit.' });
+  isi($('ckHasil'), [wadah([el('div', { class: 'al al-kc', role: 'alert' }, [jam,
+    el('div', { style: 'flex:1 1 320px;display:flex;flex-direction:column;gap:6px' }, [el('h2', { text: sisaKunci() > 300 ? 'Terlalu banyak percobaan' : 'Sudah gagal 5 kali' }), el('p', { text: 'Coba lagi setelah waktu habis, atau tanyakan kode order Anda ke admin.' }), sr]),
+    el('a', { class: 'bt', href: waLink('Hallo Admin Cirrus, saya gagal mengecek pesanan. Mohon bantu cek kode order saya.'), target: '_blank', rel: 'noopener', text: 'Hubungi admin' })])])]);
   clearInterval(KUNCI_JAM);
-  var tik=function(){
-    var d=sisaKunci();
-    Array.prototype.forEach.call(document.querySelectorAll('[data-hitung]'),function(x){x.textContent=menit(d)});
-    ['fLacak','fCek','fBayar'].forEach(function(f){$(f).querySelector('button').disabled=d>0});
-    if(!d){clearInterval(KUNCI_JAM);KUNCI_MEM=0;Array.prototype.forEach.call(document.querySelectorAll('.kunci'),function(x){x.remove()})}
+  var tik = function () {
+    var d = sisaKunci();
+    jam.textContent = menit(d);
+    $('ckBtn').disabled = d > 0;
+    if (!d) { clearInterval(KUNCI_JAM); KUNCI_MEM = 0; isi($('ckHasil'), []); }
   };
-  tik();KUNCI_JAM=setInterval(tik,1000);
+  tik(); KUNCI_JAM = setInterval(tik, 1000);
+}
+function tampilMuat() { isi($('ckHasil'), [wadah([el('div', { class: 'ld', role: 'status' }, [el('span', { class: 'spin', 'aria-hidden': 'true' }), 'Mencari pesanan…'])])]); }
+
+/* tanggal tiap tahap dari Riwayat ("dd/MM/yyyy HH:mm Status") */
+function tglTahap(o) {
+  var t = {};
+  (o.riwayat || []).forEach(function (r) {
+    var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+\d{1,2}:\d{2}\s+(.+)$/.exec(String(r));
+    if (!m) return;
+    var i = tahapDari(m[4]); if (/dibatalkan/i.test(m[4])) return;
+    if (t[i] == null && BULAN[+m[2] - 1]) t[i] = (+m[1]) + ' ' + BULAN[+m[2] - 1];
+  });
+  if (t[0] == null && o.tanggal) t[0] = tglId(o.tanggal).split(' ').slice(0, 2).join(' ');
+  return t;
 }
 
-// ambil data order dari Sheet lewat Apps Script
-function cariOrder(kode,hp){
-  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({name:'lacak',args:{kode:kode,hp:hp,perangkat:PERANGKAT}})})
-    .then(function(r){return r.json()},function(){throw new Error('Tidak bisa terhubung. Periksa koneksi internet Anda.')})
-    .then(function(r){
-      if(!r.ok){
-        var m=r.error||'',c=/^(TERKUNCI|SALAH):(\d+)/.exec(m);
-        if(c&&c[1]==='TERKUNCI'){KUNCI_MEM=Date.now()+Number(c[2])*1000;simpanLokal(KUNCI_KEY,String(KUNCI_MEM));throw new Error('TERKUNCI')}
-        if(c)throw new Error('Maaf kode atau no HP salah. Sisa percobaan: '+c[2]+' kali.');
-        throw new Error(/tidak ditemukan|Isi 4 digit/i.test(m)?'Maaf kode atau no HP salah':m);
-      }
-      return JSON.parse(r.data);
-    });
+var ORDER_TERAKHIR = null, HP_TERAKHIR = '';
+function tampilOrder(o, h2) {
+  ORDER_TERAKHIR = o; HP_TERAKHIR = h2;
+  var sb = statusBayar(o), batal = /dibatalkan/i.test(o.status || '') || sb === 'DIBATALKAN' || sb === 'PERLU REFUND' || sb === 'REFUND SELESAI';
+  var lunas = sb === 'LUNAS', ongkir = sb === 'MENUNGGU ONGKIR', belum = sb === 'BELUM BAYAR';
+  var idx = tahapDari(o.status), tg = tglTahap(o);
+  var judul, pesan;
+  if (batal) { judul = 'Pesanan dibatalkan'; pesan = 'Hubungi kami bila ada pertanyaan.'; }
+  else if (ongkir) { judul = 'Menunggu ongkir'; pesan = 'Pesanan Anda sudah kami terima.'; }
+  else if (belum) { judul = 'Menunggu pembayaran'; pesan = 'Pesanan dikerjakan setelah pembayaran diterima.'; }
+  else if (idx === 3) { judul = 'Pesanan selesai'; pesan = 'Terima kasih sudah pesan di Cirrus.'; }
+  else if (idx === 2) { judul = 'Pesanan siap diambil'; pesan = 'Silakan ambil di toko, atau tunggu kiriman bila memilih dikirim.'; }
+  else if (idx === 1) { judul = 'Pesanan sedang dikerjakan'; pesan = 'Pembayaran sudah diterima, pesanan sedang diproses.'; }
+  else { judul = 'Pembayaran diterima'; pesan = 'Pesanan segera kami kerjakan.'; }
+
+  var kepala = el('div', { style: 'display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px' }, [
+    el('div', { style: 'display:flex;flex-direction:column;gap:4px' }, [el('h2', { id: 'ckStatus', tabindex: '-1', style: 'font-size:26px;letter-spacing:-.02em;font-weight:800;line-height:1.2', text: judul }), el('p', { style: 'color:#4a5068', text: pesan })]),
+    el('p', { style: 'color:#5b6178', text: 'Order #' + o.kode + ', ' + tglId(o.tanggal) })]);
+
+  var tahap = batal ? null : el('ol', { class: 'th', 'aria-label': 'Tahap pesanan' }, TAHAP.map(function (n, i) {
+    var sudah = i < idx || (i === 3 && idx === 3), kini = i === idx && idx < 3;   // progress tidak dikunci status bayar
+    var kls = kini ? 'k' : sudah ? 's' : '';
+    var li = el('li', { class: kls }, [n, (sudah || kini) && tg[i] ? el('span', { class: 'tg', text: tg[i] }) : null]);
+    if (kini) li.setAttribute('aria-current', 'step');
+    return li;
+  }));
+
+  var items = (o.items || []).map(function (x) {
+    var nama = String(x.produk || '').replace(/\s+—\s+/, ', ');
+    var sub = [x.ukuran, x.qty ? x.qty + ' lembar' : ''].filter(Boolean).join(', ');
+    return el('div', { class: 'br' }, [el('span', null, [nama, sub ? el('span', { class: 'sub', text: sub }) : null]), el('strong', { text: rp(x.total) })]);
+  });
+  var warna = lunas || sb === 'REFUND SELESAI' ? '#0f8a5a' : batal && sb === 'DIBATALKAN' ? '#5b6178' : '#b45309';
+  var labelBayar = { 'LUNAS': 'Lunas', 'BELUM BAYAR': 'Belum lunas', 'MENUNGGU ONGKIR': 'Menunggu ongkir', 'PERLU REFUND': 'Perlu refund', 'REFUND SELESAI': 'Dana dikembalikan', 'DIBATALKAN': 'Dibatalkan' }[sb];
+  var riw = (o.riwayat || []).slice().reverse();
+  var rincian = el('section', { style: 'display:flex;flex-direction:column', 'aria-labelledby': 'jRinci' }, [
+    el('h3', { id: 'jRinci', style: 'font-size:19px;font-weight:800;padding-bottom:6px', text: 'Rincian' })]
+    .concat(items)
+    .concat([
+      el('div', { class: 'br' }, [el('span', { text: ongkir ? 'Total barang' : 'Total' }), el('strong', { text: rp(o.total) })]),
+      !lunas && !batal && Number(o.dibayar) > 0 ? el('div', { class: 'br' }, [el('span', { text: 'Sudah dibayar' }), el('strong', { style: 'color:#0f8a5a', text: rp(o.dibayar) })]) : null,
+      el('div', { class: 'br' }, [el('span', { text: 'Pembayaran' }), el('strong', { style: 'color:' + warna, text: labelBayar })]),
+      o.deadline && !batal ? el('div', { class: 'br' }, [el('span', { text: 'Estimasi selesai' }), el('strong', { text: tglId(o.deadline) })]) : null,
+      o.pengambilan || ongkir ? el('div', { class: 'br' }, [el('span', { text: 'Pengambilan' }), el('strong', { text: o.pengambilan || 'Dikirim' })]) : null,
+      riw.length ? el('details', null, [el('summary', { text: 'Riwayat' })].concat(riw.map(function (r) { return el('p', { text: r }); }))) : null
+    ]));
+
+  var panel;
+  var waTanya = waLink('Hallo Admin Cirrus, saya mau tanya order #' + o.kode + ' a.n. ' + (o.nama || '') + '.');
+  if (lunas) {
+    panel = el('section', { class: 'pn pn-ok', 'aria-labelledby': 'jPanel' }, [
+      el('h2', { id: 'jPanel', style: 'color:#0f7a50', text: 'Pembayaran diterima' }),
+      el('p', { text: rp(o.total) + ' sudah lunas. Tidak ada tagihan lagi.' }),
+      el('button', { class: 'bt p', type: 'button', style: 'min-height:52px', text: 'Unduh invoice', onclick: function () { bukaInvoice(ORDER_TERAKHIR, HP_TERAKHIR); } }),
+      el('a', { class: 'bt', href: waTanya, target: '_blank', rel: 'noopener', text: 'Tanya via WhatsApp' })]);
+  } else if (ongkir) {
+    panel = el('section', { class: 'pn pn-wr', 'aria-labelledby': 'jPanel' }, [
+      el('h2', { id: 'jPanel', text: 'Jangan transfer dulu' }),
+      el('p', { text: 'Ongkir sedang dihitung admin. Tagihan lengkap muncul di halaman ini setelah ongkir diisi.' }),
+      el('a', { class: 'bt', href: waTanya, target: '_blank', rel: 'noopener', style: 'min-height:52px', text: 'Tanya via WhatsApp' })]);
+  } else if (batal) {
+    var tRef = sb === 'REFUND SELESAI' ? (o.refund ? 'Dana ' + rp(o.refund) + ' sudah dikembalikan.' : 'Dana Anda sudah dikembalikan.')
+      : sb === 'PERLU REFUND' ? 'Pembayaran Anda akan dikembalikan admin. Hubungi kami untuk mengatur pengembalian dana.' : 'Tidak ada tagihan untuk pesanan ini.';
+    panel = el('section', { class: 'pn pn-mu', 'aria-labelledby': 'jPanel' }, [
+      el('h2', { id: 'jPanel', text: 'Pesanan dibatalkan' }), el('p', { text: tRef }),
+      el('a', { class: 'bt', href: waTanya, target: '_blank', rel: 'noopener', style: 'min-height:52px', text: 'Hubungi admin' })]);
+  } else {
+    var sisa = Number(o.sisa); if (!(o.sisa != null && !isNaN(sisa))) sisa = Math.max(0, (Number(o.total) || 0) - (Number(o.dibayar) || 0));
+    if (!(sisa > 0)) {
+      panel = el('section', { class: 'pn pn-wr', 'aria-labelledby': 'jPanel' }, [
+        el('h2', { id: 'jPanel', text: 'Tagihan perlu dicek admin' }),
+        el('p', { text: 'Pembayaran belum dikonfirmasi admin. Jangan transfer dulu, tanyakan tagihannya lewat WhatsApp.' }),
+        el('a', { class: 'bt', href: waTanya, target: '_blank', rel: 'noopener', style: 'min-height:52px', text: 'Tanya via WhatsApp' })]);
+    } else {
+      var waBukti = waLink('Hallo Cirrus, saya mau kirim bukti bayar untuk kode order #' + o.kode + ' a.n. ' + (o.nama || '') + ' sebesar ' + rp(sisa) + '.');
+      panel = el('section', { class: 'pn', 'aria-labelledby': 'jPanel', style: 'gap:16px' }, [
+        el('div', null, [el('h2', { id: 'jPanel', style: 'font-size:16px;font-weight:600;font-family:inherit;letter-spacing:0', text: Number(o.dibayar) > 0 ? 'Sisa yang harus dibayar' : 'Yang harus dibayar' }),
+          el('p', { class: 'gt', style: "font:700 44px/1.1 'Space Grotesk',sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums", text: rp(sisa) })]),
+        el('div', { style: 'display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start' }, [
+          el('img', { src: 'foto/qris.jpg', alt: 'Kode QRIS Cirrus Digital Printing', width: 170, height: 241, style: 'width:170px;height:auto;border-radius:14px;background:#fff;padding:6px;box-shadow:0 0 0 1px rgba(46,230,255,.4),0 0 30px -6px rgba(46,230,255,.5);display:block' }),
+          el('div', { style: 'flex:1 1 180px;display:flex;flex-direction:column;gap:12px' }, [
+            el('p', { text: 'Pindai QRIS, atau transfer ' + REKENING.bank + ' ke:' }),
+            el('p', { style: 'font-weight:800;font-size:18px;line-height:1.35' }, [REKENING.nomor, el('span', { style: 'display:block;font-size:14.5px;font-weight:500', text: 'a.n. ' + REKENING.nama })]),
+            el('div', { style: 'display:flex;flex-wrap:wrap;gap:8px' }, [
+              el('button', { class: 'bt', type: 'button', style: 'min-height:44px;padding-inline:14px', text: 'Salin nomor', onclick: function () { copy(REKENING.nomor); } }),
+              el('button', { class: 'bt', type: 'button', style: 'min-height:44px;padding-inline:14px', text: 'Salin nominal', onclick: function () { copy(String(Math.round(sisa))); } }),
+              el('a', { class: 'bt', href: 'foto/qris.jpg', download: 'QRIS-Cirrus.jpg', style: 'min-height:44px;padding-inline:14px', text: 'Simpan QRIS' })])])]),
+        el('a', { class: 'bt p', href: waBukti, target: '_blank', rel: 'noopener', style: 'min-height:52px', text: 'Kirim bukti bayar' }),
+        el('p', { style: 'font-size:14.5px;color:#4a5068', text: 'Admin memeriksa pembayaran Anda. Invoice muncul di halaman ini setelah lunas.' })]);
+    }
+  }
+
+  isi($('ckHasil'), [el('main', { class: 'wr', style: 'display:flex;flex-direction:column;gap:32px;padding-block:40px 64px' }, [
+    kepala, tahap,
+    el('div', { class: 'gr', style: 'display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start' }, [rincian, panel])])]);
+  var j = $('ckStatus'); if (j) j.focus({ preventScroll: true });
 }
 
-function jalankan(form,kode,hp,hasil,tampilkan){
-  var k=$(kode).value.trim(),h=$(hp).value.trim(),btn=$(form).querySelector('button');
-  if(k.length!==4||h.length!==2){$(hasil).innerHTML=alertSalah();return}
-  if(sisaKunci()){tampilKunci(hasil);return}
-  btn.disabled=true;$(hasil).innerHTML=loadingBox();
-  cariOrder(k,h).then(function(o){$(hasil).innerHTML=tampilkan(o)})
-    .catch(function(e){if(e.message==='TERKUNCI'){tampilKunci(hasil);return}$(hasil).innerHTML=alertSalah(e.message)})
-    .then(function(){btn.disabled=sisaKunci()>0});
+function jalankanCek() {
+  var k = $('ckKode').value.trim(), h = $('ckHp').value.trim();
+  if (!/^\d{4}$/.test(k) || !/^\d{4}$/.test(h)) { tampilSalah(null); ($('ckKode').value.length !== 4 ? $('ckKode') : $('ckHp')).focus(); return; }
+  if (sisaKunci()) { tampilKunci(); return; }
+  $('ckBtn').disabled = true; tampilMuat();
+  cariOrder(k, h).then(function (o) { tampilOrder(o, h); })
+    .catch(function (e) {
+      if (e.jenis === 'kunci') return tampilKunci();
+      if (e.jenis === 'salah') return tampilSalah(e.sisa);
+      tampilGalat(e.message);
+    })
+    .then(function () { if (!sisaKunci()) $('ckBtn').disabled = false; });
 }
 
-function htmlLacak(o){
-  var batal=o.status==='Dibatalkan', idx=STATUS.indexOf(o.status);
-  var steps=batal?'':'<div class="steps">'+STATUS.map(function(s,i){
-    var c=i<idx?'done':i===idx?'cur':'';
-    return '<div class="step '+c+'"><div class="d">'+(i<idx||(i===idx&&s==='Selesai')?'✓':i+1)+'</div><span class="lbl">'+(STATUS_LABEL[s]||s)+'</span></div>';
-  }).join('')+'</div>';
-  var items=o.items.map(function(x){
-    return '<div class="line"><span>'+esc(x.produk)+'<br><span class="muted" style="font-size:13px">'+esc(x.ukuran)+' × '+esc(x.qty)+'</span></span><b>'+rp(x.total)+'</b></div>';
+/* ---------- invoice (hanya untuk pembayaran yang sudah lunas/terkonfirmasi) ---------- */
+function bukaInvoice(o, h2) {
+  if (!o || statusBayar(o) !== 'LUNAS') return toast('Invoice hanya tersedia jika pembayaran sudah terkonfirmasi');
+  var base = location.href.replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
+  var noInv = 'INV-' + String(o.tanggal || '').slice(0, 10).replace(/\D/g, '') + '-' + String(o.kode).replace(/\D/g, '');
+  var baris = (o.items || []).map(function (x, i) {
+    return '<tr><td>' + (i + 1) + '</td><td>' + esc(x.produk) + '</td><td>' + esc(x.ukuran) + '</td><td class="c">' + esc(x.qty) + '</td><td class="r">' + rp(x.harga) + '</td><td class="r">' + rp(x.total) + '</td></tr>';
   }).join('');
-  var riw=o.riwayat.length?'<h4 style="margin:16px 0 0;font-size:14px">Riwayat</h4><div class="riw">'+o.riwayat.slice().reverse().map(function(r){return '<div>'+esc(r)+'</div>'}).join('')+'</div>':'';
-  return '<div class="card pad"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="code">#'+esc(o.kode)+'</span>'+
-    '<span class="pill '+(batal?'p-mute':o.status==='Siap Diambil'||o.status==='Selesai'?'p-ok':'p-prod')+'">'+esc(o.status)+'</span></div>'+
-    '<h3 style="margin:14px 0 4px">Halo '+esc(o.nama)+'! 👋</h3><p class="muted" style="margin:0">'+esc(STATUS_PESAN[o.status]||'')+'</p>'+steps+
-    items+
-    '<div class="line"><span class="muted">Tanggal order</span><b>'+tglId(o.tanggal)+'</b></div>'+
-    (o.refund?'<div class="line"><span class="muted">Dana dikembalikan</span><b>'+rp(o.refund)+'</b></div>':'')+
-    (o.deadline&&!batal?'<div class="line"><span class="muted">Estimasi selesai</span><b>'+tglId(o.deadline)+'</b></div>':'')+
-    '<div class="line"><span class="muted">Pembayaran</span><b>'+esc(batal?'Dibatalkan':o.ongkirMenunggu?'Menunggu ongkir':o.statusBayar)+'</b></div>'+riw+'</div>';
+  var html = '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invoice ' + esc(noInv) + '</title><style>' +
+    '*{box-sizing:border-box}body{margin:0;background:#eef0f5;font:13.5px/1.5 Arial,Helvetica,sans-serif;color:#0d0f1a}' +
+    '.page{max-width:800px;margin:20px auto;background:#fff;padding:36px 40px;position:relative;overflow:hidden}' +
+    '.cmyk{height:6px;background:linear-gradient(90deg,#2ee6ff 0 25%,#ff2e93 25% 50%,#ffe14d 50% 75%,#0d0f1a 75%);margin:-36px -40px 28px}' +
+    '.top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.top img{height:52px}' +
+    'h1{margin:0;font-size:30px;letter-spacing:.06em;text-align:right}.no{text-align:right;color:#4a5068}' +
+    '.box{display:flex;gap:20px;flex-wrap:wrap;margin:26px 0 18px}.box>div{flex:1;min-width:200px;background:#f5f6fa;border-radius:10px;padding:12px 14px}' +
+    '.box small{display:block;color:#5b6178;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em}' +
+    'table{width:100%;border-collapse:collapse}th{background:#0d0f1a;color:#fff;text-align:left;padding:9px 8px;font-size:12px}td{padding:9px 8px;border-bottom:1px solid #e4e7ef;vertical-align:top}' +
+    '.r{text-align:right;white-space:nowrap}.c{text-align:center}' +
+    '.totwrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:14px}.tot{width:290px;max-width:100%}.tot div{display:flex;justify-content:space-between;padding:6px 0}.tot .g{border-top:2px solid #0d0f1a;font-size:17px;font-weight:800}' +
+    '.stamp{transform:rotate(-12deg);border:4px solid #0f8a5a;color:#0f8a5a;font-weight:800;font-size:30px;letter-spacing:.12em;padding:6px 18px;border-radius:10px;opacity:.85;margin-left:20px}' +
+    '.foot{margin-top:30px;padding-top:14px;border-top:1px dashed #c9cdd8;color:#4a5068;font-size:12.5px}' +
+    '.bar{max-width:800px;margin:16px auto 0;text-align:center}.bar button{background:#d10f72;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer}' +
+    '@media print{body{background:#fff}.page{margin:0;max-width:none;padding:24px 28px}.cmyk{margin:-24px -28px 22px}.bar{display:none}}' +
+    '@media(max-width:600px){.page{padding:24px 18px}.cmyk{margin:-24px -18px 20px}h1,.no{text-align:left}.stamp{font-size:22px}}' +
+    '</style></head><body>' +
+    '<div class="bar"><button onclick="print()">Simpan sebagai PDF / Cetak</button></div>' +
+    '<div class="page"><div class="cmyk"></div>' +
+    '<div class="top"><div><img src="' + esc(base) + 'logo.png" alt="Cirrus"><div style="margin-top:8px;color:#4a5068">' + esc(INFO.alamat) + '<br>WhatsApp ' + esc(INFO.wa) + '</div></div>' +
+    '<div><h1>INVOICE</h1><div class="no"><b>' + esc(noInv) + '</b><br>Tanggal: ' + esc(tglId(o.tanggal)) + '</div></div></div>' +
+    '<div class="box"><div><small>Ditagihkan kepada</small><b>' + esc(o.nama) + '</b><br>No. HP: ' + esc(hpSamar(h2)) + '</div>' +
+    '<div><small>Kode Order</small><b style="font-size:18px">#' + esc(o.kode) + '</b><br>Status: <b style="color:#0f8a5a">Pembayaran terkonfirmasi</b></div></div>' +
+    '<table><thead><tr><th>No</th><th>Produk</th><th>Ukuran</th><th class="c">Qty</th><th class="r">Harga</th><th class="r">Subtotal</th></tr></thead><tbody>' + baris + '</tbody></table>' +
+    '<div class="totwrap"><div class="stamp">LUNAS</div><div class="tot"><div><span>Subtotal</span><b>' + rp(o.total) + '</b></div><div class="g"><span>TOTAL</span><span>' + rp(o.total) + '</span></div><div style="color:#0f8a5a"><span>Status</span><b>LUNAS</b></div></div></div>' +
+    '<div class="foot">Terima kasih telah mempercayakan cetakan Anda kepada <b>' + esc(INFO.nama) + '</b>.<br>Pantau progres pesanan di <b>cirrusprinting.store</b> → Cek pesanan (kode order + 4 digit terakhir no. HP).<br>Invoice ini dibuat otomatis dan sah tanpa tanda tangan.</div>' +
+    '</div><scr' + 'ipt>window.onload=function(){setTimeout(function(){print()},400)}</scr' + 'ipt></body></html>';
+  var url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  var w = window.open(url, '_blank');
+  if (!w) { location.href = url; return; }
+  setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
 }
 
-/* ---------- PEMBAYARAN: sub-tab ---------- */
-function subBayar(p){
-  $('payCek').classList.toggle('hide',p!=='cek');
-  $('payProses').classList.toggle('hide',p!=='proses');
-  Array.prototype.forEach.call($('payTabs').children,function(b){b.classList.toggle('on',b.dataset.p===p)});
+/* ---------- tampilan: beranda atau cek pesanan (#cek; #lacak/#bayar/#proses = alamat lama) ---------- */
+var HASH_CEK = ['cek', 'lacak', 'bayar', 'proses'];
+function modeCek() { return HASH_CEK.indexOf(location.hash.slice(1)) > -1; }
+function tampilMode(awal) {
+  var cek = modeCek();
+  $('vBeranda').hidden = cek; $('vCek').hidden = !cek;
+  document.title = cek ? 'Cek pesanan · Cirrus Digital Printing' : 'Cirrus Digital Printing: cetak banner, stiker, dan kartu nama di Tangerang';
+  if (cek) {
+    window.scrollTo(0, 0);
+    if (sisaKunci() && !$('ckHasil').firstChild) tampilKunci();
+    if (!awal) $('ckJudul').focus({ preventScroll: true });
+  } else {
+    var t = location.hash.slice(1) && document.getElementById(location.hash.slice(1));
+    if (t && t.id !== 'beranda') t.scrollIntoView(); else if (!awal) window.scrollTo(0, 0);
+  }
 }
-$('payTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)subBayar(b.dataset.p)});
+window.addEventListener('hashchange', function () { tampilMode(false); });
 
-/* ---------- popup ---------- */
-var IKON_OK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-var IKON_WAIT='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
-function popup(html){
-  tutupPopup();
-  var d=document.createElement('div');d.className='pop-ov';d.id='popOv';
-  d.innerHTML='<div class="pop">'+html+'</div>';
-  d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-tutup]'))tutupPopup()});
-  document.body.appendChild(d);
-}
-function tutupPopup(){var d=$('popOv');if(d)d.remove()}
-document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupPopup()});
-
-/* ---------- CEK PEMBAYARAN → popup (+ invoice jika sudah OK) ---------- */
-var ORDER_OK=null;   // data order terakhir yang sudah terkonfirmasi (untuk invoice)
-function cekPembayaran(o){
-  if(o.status==='Dibatalkan'||o.ongkirMenunggu){
-    var bt=o.status==='Dibatalkan';
-    popup('<div class="big wait">'+IKON_WAIT+'</div><h3>'+(bt?'Pesanan Dibatalkan':'Ongkir Sedang Dihitung')+'</h3><p>'+
-      (bt?'Order <span class="code">#'+esc(o.kode)+'</span> dibatalkan.'+(o.refund?' Dana '+rp(o.refund)+' sudah dikembalikan.':' Hubungi admin jika ada pertanyaan.'):'Mohon jangan transfer dulu. Total tagihan order <span class="code">#'+esc(o.kode)+'</span> muncul setelah admin mengisi ongkir.')+
-      '</p><div class="acts"><a class="btn wa block" target="_blank" rel="noopener" href="'+waLink('Hallo Admin Cirrus, saya mau tanya order '+o.kode+' a.n. '+o.nama+'.')+'">Hubungi WhatsApp Admin</a><button class="btn block" data-tutup>Tutup</button></div>');
-    return '';
-  }
-  if(o.konfirmasi){
-    ORDER_OK=o;
-    popup('<div class="big ok">'+IKON_OK+'</div><h3 style="color:var(--ok)">PEMBAYARAN DITERIMA</h3>'+
-      '<p>Terima kasih '+esc(o.nama)+', pembayaran untuk order <span class="code">#'+esc(o.kode)+'</span> sudah kami terima.</p>'+
-      '<div class="acts"><button class="btn wa block" id="btnInvoice">📄 Unduh / Cetak Invoice (PDF)</button>'+
-      '<button class="btn block" data-tutup>Tutup</button></div>');
-    $('btnInvoice').onclick=function(){bukaInvoice(ORDER_OK,$('cHp').value.trim())};
-  }else{
-    var wa=waLink('Hallo Admin Cirrus, saya mau konfirmasi pembayaran untuk kode order '+o.kode+' a.n. '+o.nama+'.');
-    popup('<div class="big wait">'+IKON_WAIT+'</div><h3>Belum Terkonfirmasi</h3>'+
-      '<p>Hubungi WhatsApp admin untuk konfirmasi pembayaran order <span class="code">#'+esc(o.kode)+'</span>.</p>'+
-      '<div class="acts"><a class="btn wa block" target="_blank" rel="noopener" href="'+wa+'">Hubungi WhatsApp Admin</a>'+
-      '<button class="btn block" data-tutup>Tutup</button></div>');
-  }
-  return '';
-}
-
-/* ---------- PROSES PEMBAYARAN → kode order, no HP & nominal yang harus dibayar ---------- */
-function htmlBayar(o){
-  var h2=$('bHp').value.trim();
-  if(o.konfirmasi&&o.status!=='Dibatalkan'){
-    return '<div class="info-ok"><span class="ic">✓</span><div>Kode ini tidak memiliki tagihan, silahkan lacak pesanan.'+
-      '<div class="muted" style="font-weight:500;font-size:13px;margin-top:2px">Pembayaran order #'+esc(o.kode)+' sudah terkonfirmasi. Invoice bisa diunduh di menu Cek Pembayaran.</div></div>'+
-      '<button class="btn pri sm" type="button" data-lacak="'+esc(o.kode)+'" data-hp="'+esc(h2)+'">Lacak Pesanan</button></div>';
-  }
-  if(!o.ongkirMenunggu&&o.status!=='Dibatalkan')$('bWa').href=waLink('Hallo Cirrus, saya mau kirim bukti bayar untuk kode order '+o.kode+' a.n. '+o.nama+' sebesar '+rp(o.sisa)+'.');
-  var items=o.items.map(function(x){
-    return '<div class="line"><span>'+esc(x.produk)+'<br><span class="muted" style="font-size:13px">'+esc(x.ukuran)+' × '+esc(x.qty)+'</span></span><b>'+rp(x.total)+'</b></div>';
-  }).join('');
-  var atas;
-  if(o.ongkirMenunggu){
-    atas='<div class="kunci" style="margin-top:14px"><b>Ongkir sedang dihitung admin</b><div>Mohon jangan transfer dulu. Total tagihan muncul di sini setelah ongkir diisi. Simpan kode order Anda, lalu cek lagi beberapa saat kemudian.</div></div>';
-  }else if(o.statusBayar==='BATAL'||o.status==='Dibatalkan'){
-    atas='<p style="margin:14px 0 0"><span class="pill p-mute">Dibatalkan</span> <span class="muted" style="font-size:13.5px">Pesanan ini dibatalkan, tidak ada tagihan.</span></p>';
-  }else if(!o.sisa){
-    atas='<p style="margin:14px 0 0"><span class="pill p-ok">Lunas</span> <span class="muted" style="font-size:13.5px">Tidak ada tagihan yang perlu dibayar. Terima kasih!</span></p>';
-  }else{
-    atas='<div class="nominal"><div style="flex:1"><small>'+(o.dibayar?'Sisa yang harus dibayarkan':'Nominal yang harus dibayarkan')+'</small><b>'+rp(o.sisa)+'</b></div>'+
-      '<button class="btn sm" type="button" data-n="'+o.sisa+'">Salin nominal</button></div>'+
-      '<p class="muted" style="margin:0;font-size:13px">Transfer tepat sesuai nominal di atas ke rekening atau QRIS di samping.</p>';
-  }
-  return '<div class="card pad"><h3 style="margin:0">Tagihan Pembayaran</h3>'+
-    '<p class="muted" style="margin:4px 0 0;font-size:13.5px">a.n. '+esc(o.nama)+' · '+o.items.length+' item · '+tglId(o.tanggal)+'</p>'+
-    '<div class="inv"><div><small>Kode Order</small><b>#'+esc(o.kode)+'</b></div><div><small>No. HP</small><b>'+esc(hpSamar(h2))+'</b></div></div>'+
-    atas+
-    '<div style="margin-top:12px">'+items+'</div>'+
-    '<div class="line"><span><b>'+(o.ongkirMenunggu?'Total barang (belum termasuk ongkir)':'Total pesanan')+'</b></span><b>'+rp(o.total)+'</b></div>'+
-    (o.dibayar?'<div class="line"><span>Sudah dibayar</span><b style="color:var(--ok)">'+rp(o.dibayar)+'</b></div>':'')+
-    '</div>';
-}
-$('bHasil').addEventListener('click',function(e){
-  var b=e.target.closest('[data-n]');if(b)return copy(b.dataset.n);
-  var l=e.target.closest('[data-lacak]');
-  if(l){location.hash='lacak';$('lKode').value=l.dataset.lacak;$('lHp').value=l.dataset.hp;jalankan('fLacak','lKode','lHp','lHasil',htmlLacak)}
+function hanyaAngka(i) { i.addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); }); }
+['bdKode', 'bdHp', 'ckKode', 'ckHp'].forEach(function (i) { hanyaAngka($(i)); });
+$('fCek').addEventListener('submit', function (e) { e.preventDefault(); jalankanCek(); });
+$('fBand').addEventListener('submit', function (e) {
+  e.preventDefault();
+  $('ckKode').value = $('bdKode').value.trim(); $('ckHp').value = $('bdHp').value.trim();
+  location.hash = 'cek';
+  jalankanCek();
 });
 
-/* ---------- INVOICE (hanya untuk pembayaran yang sudah terkonfirmasi) ---------- */
-function bukaInvoice(o,h2){
-  if(!o||!o.konfirmasi||o.status==='Dibatalkan')return toast('Invoice hanya tersedia jika pembayaran sudah terkonfirmasi');
-  var base=location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'');
-  var noInv='INV-'+String(o.tanggal||'').replace(/-/g,'')+'-'+o.kode;
-  var baris=o.items.map(function(x,i){
-    return '<tr><td>'+(i+1)+'</td><td>'+esc(x.produk)+'</td><td>'+esc(x.ukuran)+'</td><td class="c">'+esc(x.qty)+'</td><td class="r">'+rp(x.harga)+'</td><td class="r">'+rp(x.total)+'</td></tr>';
-  }).join('');
-  var html=('<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invoice '+noInv+'</title><style>'+
-    '*{box-sizing:border-box}body{margin:0;background:#eef0f5;font:13.5px/1.5 Arial,Helvetica,sans-serif;color:#151827}'+
-    '.page{max-width:800px;margin:20px auto;background:#fff;padding:36px 40px;position:relative;overflow:hidden}'+
-    '.cmyk{height:6px;background:linear-gradient(90deg,#04d2e6 0 25%,#ff0e82 25% 50%,#ffcc00 50% 75%,#151827 75%);margin:-36px -40px 28px}'+
-    '.top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.top img{height:52px}'+
-    'h1{margin:0;font-size:30px;letter-spacing:.06em;text-align:right}.no{text-align:right;color:#4a5068}'+
-    '.box{display:flex;gap:20px;flex-wrap:wrap;margin:26px 0 18px}.box>div{flex:1;min-width:200px;background:#f4f5f9;border-radius:10px;padding:12px 14px}'+
-    '.box small{display:block;color:#8a90a6;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em}'+
-    'table{width:100%;border-collapse:collapse}th{background:#151827;color:#fff;text-align:left;padding:9px 8px;font-size:12px}td{padding:9px 8px;border-bottom:1px solid #e4e7ef;vertical-align:top}'+
-    '.r{text-align:right;white-space:nowrap}.c{text-align:center}'+
-    '.totwrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:14px}.tot{width:290px;max-width:100%}.tot div{display:flex;justify-content:space-between;padding:6px 0}.tot .g{border-top:2px solid #151827;font-size:17px;font-weight:800}'+
-    '.stamp{transform:rotate(-12deg);border:4px solid #14915f;color:#14915f;font-weight:800;font-size:30px;letter-spacing:.12em;padding:6px 18px;border-radius:10px;opacity:.85;margin-left:20px}'+
-    '.foot{margin-top:30px;padding-top:14px;border-top:1px dashed #c9cdd8;color:#4a5068;font-size:12.5px}'+
-    '.bar{max-width:800px;margin:16px auto 0;text-align:center}.bar button{background:#ff0e82;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer}'+
-    '@media print{body{background:#fff}.page{margin:0;max-width:none;padding:24px 28px}.cmyk{margin:-24px -28px 22px}.bar{display:none}}'+
-    '@media(max-width:600px){.page{padding:24px 18px}.cmyk{margin:-24px -18px 20px}h1,.no{text-align:left}.stamp{font-size:22px}}'+
-    '</style></head><body>'+
-    '<div class="bar"><button onclick="print()">📄 Simpan sebagai PDF / Cetak</button></div>'+
-    '<div class="page"><div class="cmyk"></div>'+
-    '<div class="top"><div><img src="'+base+'logo.png" alt="Cirrus"><div style="margin-top:8px;color:#4a5068">'+esc(INFO.alamat)+'<br>WhatsApp '+esc(INFO.wa)+'</div></div>'+
-    '<div><h1>INVOICE</h1><div class="no"><b>'+noInv+'</b><br>Tanggal: '+tglId(o.tanggal)+'</div></div></div>'+
-    '<div class="box"><div><small>Ditagihkan kepada</small><b>'+esc(o.nama)+'</b><br>No. HP: '+esc(hpSamar(h2))+'</div>'+
-    '<div><small>Kode Order</small><b style="font-size:18px">#'+esc(o.kode)+'</b><br>Status: <b style="color:#14915f">Pembayaran terkonfirmasi</b></div></div>'+
-    '<table><thead><tr><th>No</th><th>Produk</th><th>Ukuran</th><th class="c">Qty</th><th class="r">Harga</th><th class="r">Subtotal</th></tr></thead><tbody>'+baris+'</tbody></table>'+
-    '<div class="totwrap"><div class="stamp">LUNAS</div><div class="tot"><div><span>Subtotal</span><b>'+rp(o.total)+'</b></div><div class="g"><span>TOTAL</span><span>'+rp(o.total)+'</span></div><div style="color:#14915f"><span>Status</span><b>LUNAS ✓</b></div></div></div>'+
-    '<div class="foot">Terima kasih telah mempercayakan cetakan Anda kepada <b>'+esc(INFO.nama)+'</b>.<br>Pantau progres pesanan di <b>cirrusprinting.store</b> → Lacak Pesanan (kode order + 2 digit terakhir no. HP).<br>Invoice ini dibuat otomatis dan sah tanpa tanda tangan.</div>'+
-    '</div><scr'+'ipt>window.onload=function(){setTimeout(function(){print()},400)}</scr'+'ipt></body></html>');
-  var url=URL.createObjectURL(new Blob([html],{type:'text/html'}));
-  var w=window.open(url,'_blank');
-  if(!w){location.href=url;return}   // pop-up diblokir → buka di tab yang sama
-  setTimeout(function(){URL.revokeObjectURL(url)},60000);
-}
-
-if(sisaKunci())tampilKunci('lHasil');
-$('fLacak').addEventListener('submit',function(e){e.preventDefault();jalankan('fLacak','lKode','lHp','lHasil',htmlLacak)});
-$('fCek').addEventListener('submit',function(e){e.preventDefault();jalankan('fCek','cKode','cHp','cHasil',cekPembayaran)});
-$('fBayar').addEventListener('submit',function(e){e.preventDefault();jalankan('fBayar','bKode','bHp','bHasil',htmlBayar)});
-
-/* ---------- rekening ---------- */
-$('rekList').innerHTML=REKENING.map(function(r){
-  return '<div class="pay"><span class="bank" style="background:'+esc(r.warna||'#151827')+'">'+esc(r.bank)+'</span><div style="flex:1;min-width:0"><b style="font-variant-numeric:tabular-nums;letter-spacing:.02em">'+esc(r.nomor)+'</b><div class="muted" style="font-size:13px">a.n. '+esc(r.nama)+'</div></div><button class="btn sm" data-n="'+esc(r.nomor)+'">Salin</button></div>';
-}).join('');
-$('rekList').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(b)copy(b.dataset.n)});
-
-/* ---------- datang dari halaman order (setelah checkout): tagihan langsung tampil ---------- */
-(function(){
-  var q=new URLSearchParams(location.search),k=q.get('kode')||'',h=q.get('hp')||'';
-  if(!/^\d{4}$/.test(k)||!/^\d{2}$/.test(h))return;
-  history.replaceState(null,'',location.pathname+'#proses');   // kode tidak tertinggal di alamat
-  show('proses');
-  $('bKode').value=k;$('bHp').value=h;
-  if(q.get('baru')){
-    $('fBayar').insertAdjacentHTML('beforebegin','<div class="sukses"><b>✓ Pesanan berhasil dibuat!</b>'+
-      '<p style="margin:6px 0 0">Kode order Anda: <span class="code" style="font-size:18px">#'+esc(k)+'</span><br>'+
-      '<span class="muted" style="font-size:13px">Simpan kode ini untuk Lacak Pesanan & Cek Pembayaran.</span></p></div>');
+/* ---------- datang dari halaman order: kode order baru langsung dicek ---------- */
+(function () {
+  // order baru: kode + 4 digit HP dititipkan di sessionStorage oleh halaman order (tidak lewat alamat URL)
+  var q = new URLSearchParams(location.search), baru = {};
+  try { baru = JSON.parse(sessionStorage.getItem('cirrus_order_baru') || '{}') || {}; sessionStorage.removeItem('cirrus_order_baru'); } catch (e) {}
+  var k = String(baru.kode || ''), h = String(baru.hp4 || '');
+  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+  if (q.get('baru') && /^\d{4}$/.test(k) && /^\d{4}$/.test(h)) {
+    $('ckKode').value = k; $('ckHp').value = h;
+    {
+      var totServer = Number(baru.total) > 0 ? Number(baru.total) : 0;   // total dihitung server, bukan browser
+      $('ckBaru').hidden = false;
+      isi($('ckBaru'), [el('div', { class: 'ok-baru', role: 'status' }, [
+        el('p', { style: 'font-weight:800;color:#0f7a50', text: 'Pesanan berhasil dibuat.' }),
+        el('p', null, ['Kode order Anda: ', el('b', { class: 'kode', text: '#' + k })]),
+        el('p', null, ['4 digit terakhir no. HP: ', el('b', { class: 'kode', text: h })]),
+        totServer ? el('p', null, ['Total pesanan: ', el('b', { text: rp(totServer) })]) : null,
+        el('p', { style: 'font-size:14px;color:#5b6178', text: 'Simpan kode ini. Dengan kode order dan 4 digit terakhir nomor HP, Anda bisa cek pesanan kapan saja.' })])]);
+    }
+    tampilMode(true);
+    jalankanCek();
+    return;
   }
-  jalankan('fBayar','bKode','bHp','bHasil',htmlBayar);
-  setTimeout(function(){$('bayar').scrollIntoView({behavior:'smooth'})},200);
+  tampilMode(true);
 })();
 </script>
 </body>

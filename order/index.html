@@ -3,587 +3,398 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Order Pesanan — Cirrus Digital Printing</title>
-<meta name="description" content="Pesan cetak banner outdoor dan indoor di Cirrus Digital Printing. Hitung harga otomatis, upload desain, dan checkout.">
-<link rel="icon" href="../logo.png">
+<title>Pesan banner · Cirrus Digital Printing</title>
+<meta name="description" content="Pesan banner outdoor di Cirrus Digital Printing. Harga dihitung otomatis dari ukuran, unggah desain, lalu dapatkan kode order.">
+<link rel="icon" type="image/png" href="../logo1-1.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f4f5f9; --card:#fff; --ink:#151827; --ink2:#4a5068; --mute:#8a90a6; --line:#e4e7ef;
-  --c:#04d2e6; --m:#ff0e82; --y:#ffcc00;
-  --ok:#14915f; --okbg:#e5f6ee; --bad:#d03050; --badbg:#fde9ee;
-  --r:16px; --sh:0 1px 2px rgba(20,24,39,.05),0 8px 28px rgba(20,24,39,.07);
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-button,input,select,textarea{font:inherit;color:inherit}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
-.hide{display:none!important}
-svg.i{width:18px;height:18px;flex:none;vertical-align:-3px}
-
-/* header */
-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
-header .wrap{display:flex;align-items:center;gap:12px;height:64px}
-.logo{height:40px;display:block}
-.btn{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink);white-space:nowrap;transition:transform .1s,background .15s}
-.btn:active{transform:scale(.98)}
-.btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
-.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn.pink{background:var(--m);border-color:var(--m);color:#fff}
-.btn.wa{background:#1fa855;border-color:#1fa855;color:#fff}
-.btn.ghost{background:#f1f3f8;border-color:transparent;color:var(--ink2)}
-.btn:disabled{opacity:.5;cursor:default}
-.hdr-right{margin-left:auto;display:flex;gap:8px;align-items:center}
-.cart-pill{position:relative}
-.cart-pill b{position:absolute;top:-6px;right:-6px;background:var(--m);color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
-@media(max-width:560px){.hide-sm{display:none}.logo{height:34px}}
-
-.page-head{padding:26px 0 8px}
-.page-head h1{margin:0;font-size:28px;letter-spacing:-.02em}
-.page-head p{margin:4px 0 0;color:var(--mute)}
-.cmyk{height:5px;width:96px;border-radius:5px;margin-bottom:12px;background:linear-gradient(90deg,var(--c) 0 25%,var(--m) 25% 50%,var(--y) 50% 75%,var(--ink) 75%)}
-
-.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:16px 0 70px;align-items:start}
-@media(max-width:900px){.layout{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
-.pad{padding:22px}
-.sec-title{display:flex;align-items:center;gap:9px;margin:0 0 16px;padding-bottom:12px;border-bottom:3px solid var(--ink);font-size:19px;letter-spacing:-.01em}
-.sec-title svg{width:20px;height:20px;color:var(--m)}
-.muted{color:var(--mute)}
-
-/* tabs */
-.tabs{display:flex;gap:4px;background:#eceef4;padding:5px;border-radius:13px;margin-bottom:18px}
-.tabs button{flex:1;border:0;background:none;padding:11px 8px;border-radius:9px;font-weight:700;color:var(--ink2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;font-size:14px}
-.tabs button.on{background:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(21,24,39,.25)}
-.tabs button.on svg{color:var(--c)}
-.tabs.light button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.tabs.light button.on svg{color:var(--m)}
-@media(max-width:480px){.tabs button{font-size:12.5px;gap:5px;padding:10px 4px}.tabs button svg{display:none}}
-
-/* form */
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.full{grid-column:1/-1}
-@media(max-width:480px){.fgrid{grid-template-columns:1fr}}
-label.f{display:block}
-label.f>span{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px;margin-bottom:7px;color:var(--ink)}
-label.f>span svg{color:var(--mute);width:16px;height:16px}
-label.f>span em{color:var(--m);font-style:normal}
-.in{width:100%;border:1px solid #d9dce6;background:#fff;border-radius:10px;padding:11px 13px;outline:none;transition:border-color .15s,box-shadow .15s}
-.in:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(4,210,230,.22)}
-.in[readonly]{background:#f1f3f8;color:var(--ink2);font-weight:700}
-.in.total-in{color:var(--m);font-size:18px;font-weight:800;background:#fff0f7;border-color:#ffc2df}
-textarea.in{min-height:80px;resize:vertical}
-select.in{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23151827' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 13px center;padding-right:36px}
-.help{margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--y);color:var(--ink);font-weight:800;font-size:13px;display:grid;place-items:center;cursor:help;position:relative}
-.help:hover .tip,.help:focus .tip{display:block}
-.tip{display:none;position:absolute;right:0;top:28px;width:240px;background:var(--ink);color:#fff;font-weight:500;font-size:12.5px;line-height:1.45;padding:10px 12px;border-radius:10px;z-index:5;box-shadow:var(--sh)}
-.divider{display:flex;align-items:center;gap:10px;margin:4px 0 -2px;color:var(--m);font-weight:800;font-size:12.5px;letter-spacing:.06em}
-.divider::after{content:"";flex:1;border-top:2px dotted #d9dce6}
-.calc{background:#f7f8fb;border:1px dashed #d6dae4;border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink2)}
-.calc b{color:var(--ink)}
-.lock{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff8db;border:1px solid #f3dc7a;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px;font-weight:600}
-.lock svg{width:22px;height:22px;color:#b26a00;flex:none}
-.lock span{flex:1;min-width:180px}
-.fgrid.terkunci{opacity:.5;pointer-events:none}
-.err{border-color:var(--bad)!important;box-shadow:0 0 0 3px rgba(208,48,80,.12)!important}
-
-/* upload */
-.drop{border:2px dashed #cfd4e0;border-radius:14px;padding:26px 16px;text-align:center;background:#fafbfd;cursor:pointer;transition:border-color .15s,background .15s}
-.drop.over{border-color:var(--c);background:#e9fbfd}
-.drop svg.big{width:40px;height:40px;color:var(--m)}
-.drop h4{margin:8px 0 2px;font-size:15px}
-.file-ok{display:flex;align-items:center;gap:10px;background:var(--okbg);border:1px solid #bfe6d2;border-radius:12px;padding:12px 14px;margin-top:12px}
-.file-ok b{word-break:break-all}
-.up-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
-@media(max-width:560px){.up-grid{grid-template-columns:1fr}}
-.tips{background:#fff0f7;border-left:4px solid var(--m);border-radius:12px;padding:14px 16px;font-size:13px}
-.tips h4{margin:0 0 6px;color:var(--m);display:flex;align-items:center;gap:6px;font-size:14px}
-.tips ul{margin:0;padding-left:18px;color:var(--ink2)}
-.tips li{margin-bottom:5px}
-.formats{background:#f1f3f8;border-radius:12px;padding:14px 16px;font-size:13px;color:var(--ink2);margin-top:14px}
-.formats b{color:var(--ink)}
-
-/* checkout */
-.total-row{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
-.total-row .big{font-size:28px;font-weight:800;color:var(--m);letter-spacing:-.02em;line-height:1.1}
-.total-row .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.cart{margin-top:16px;border-top:1px solid var(--line)}
-.ci{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line);align-items:start}
-.ci .no{width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-weight:800;font-size:12.5px;display:grid;place-items:center}
-.ci h4{margin:0;font-size:14.5px}
-.ci .meta{font-size:12.5px;color:var(--mute);line-height:1.5}
-.ci .price{font-weight:800;text-align:right;white-space:nowrap}
-.ci .x{border:0;background:none;color:var(--bad);font-size:12.5px;font-weight:700;cursor:pointer;padding:4px 0}
-.empty{padding:20px;text-align:center;color:var(--mute);font-size:13.5px}
-
-/* modal */
-.ov{position:fixed;inset:0;background:rgba(15,18,30,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:30px 14px;overflow-y:auto}
-.modal{background:#fff;border-radius:18px;width:100%;max-width:560px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.modal .mh{display:flex;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
-.modal .mh h3{margin:0;font-size:18px}
-.modal .mb{padding:20px 22px}
-.modal .mf{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.xbtn{margin-left:auto;border:0;background:none;font-size:24px;cursor:pointer;color:var(--mute);line-height:1}
-.opt{display:flex;gap:8px}
-.opt label{flex:1;border:1px solid #d9dce6;border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
-.opt input{accent-color:var(--m)}
-.opt label:has(input:checked){border-color:var(--ink);background:#f7f8fb}
-.sum-line{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-bottom:1px dashed var(--line)}
-.sum-line:last-child{border-bottom:0}
-.success{text-align:center;padding:10px 0}
-
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw;text-align:center}
-.toast.err{background:var(--bad)}
-.kirim-load{text-align:center;padding:14px 0}
-.kirim-load .spin{width:46px;height:46px;border:5px solid #eceef4;border-top-color:var(--m);border-radius:50%;margin:0 auto 14px;animation:sp .8s linear infinite}
+body{margin:0;background:#fff}
+a{color:#0e7490}a:hover{color:#d10f72}
+[hidden]{display:none!important}
+.or{--bg:#ffffff;--s2:#f5f6fa;--ln:rgba(13,15,26,.1);--ln2:rgba(13,15,26,.18);--tx:#0d0f1a;--mu:#5b6178;--c:#0e7490;--m:#d10f72;--y:#ffd21f;--bad:#b4123f;
+ font:400 16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--tx);background-color:var(--bg);
+ background-image:linear-gradient(rgba(13,15,26,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(13,15,26,.028) 1px,transparent 1px);background-size:56px 56px;overflow-x:clip;padding-bottom:64px;min-height:100vh}
+.or *{box-sizing:border-box;min-width:0}
+.or h1,.or h2,.or h3,.or p{margin:0;text-wrap:pretty}
+.or h1,.or h2,.or h3{font-family:"Space Grotesk","Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em}
+.or button,.or input,.or select{font-family:inherit}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ln2);background:rgba(13,15,26,.04);color:var(--tx);font:700 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:border-color .2s,box-shadow .2s,transform .2s,filter .2s}
+.bt:hover{color:#0d0f1a;border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset,0 0 26px -4px rgba(46,230,255,.45)}
+.bt.p{background:linear-gradient(100deg,#d10f72,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 10px 34px -10px rgba(255,46,147,.75)}
+.bt.p:hover{color:#fff;filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 14px 40px -10px rgba(255,46,147,.9)}
+.bt:disabled{opacity:.55;cursor:default;transform:none;filter:none}
+.bt.kc{min-height:36px;padding:0 12px;font-size:13.5px}
+.or :focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.mo{font:700 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.gt{background:linear-gradient(92deg,#0891b2 0%,#d10f72 55%,#7c3aed 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.in{height:50px;border:1px solid var(--ln2);border-radius:12px;padding:0 14px;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--tx);background:var(--s2);width:100%;transition:border-color .2s,box-shadow .2s}
+.in::placeholder{color:#767c93}.in:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(46,230,255,.25);outline:none}
+.in[aria-invalid="true"]{border-color:var(--bad);box-shadow:0 0 0 3px rgba(180,18,63,.12)}
+select.in{color-scheme:light}
+.wr{max-width:1200px;margin:0 auto;padding-inline:24px}
+.hd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.fl{display:flex;flex-direction:column;gap:7px;font-size:14.5px;font-weight:600;color:#2a2f45}
+.er{font-size:13.5px;font-weight:600;color:var(--bad)}
+.bx{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:20px;box-shadow:0 1px 2px rgba(13,15,26,.04),0 14px 36px -20px rgba(13,15,26,.22)}
+.bx h2{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}
+.bx h2 .n{font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:#fff;background:var(--c);border-radius:8px;padding:7px 8px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.opsi{display:grid;gap:12px}
+.pl{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--ln2);border-radius:14px;padding:14px;cursor:pointer;font-weight:600;background:rgba(13,15,26,.03);transition:border-color .2s,box-shadow .2s,background .2s}
+.pl:hover{border-color:rgba(14,116,144,.5)}
+.pl.on{border-color:var(--m);background:rgba(255,46,147,.08);box-shadow:0 0 0 1px var(--m) inset,0 0 26px -8px rgba(255,46,147,.6)}
+.pl.mati{cursor:default;color:#5b6178}
+.pl:focus-within:has(input:focus-visible),.pl.fk{outline:2px solid var(--c);outline-offset:3px}
+.pl input{width:20px;height:20px;margin:2px 0 0;accent-color:#d10f72;flex:none}
+.pl small{display:block;font-size:13.5px;font-weight:500;color:var(--mu)}
+.drop{border:1.5px dashed rgba(14,116,144,.55);border-radius:16px;background:rgba(46,230,255,.05);padding:26px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;transition:background .2s,border-color .2s}
+.drop.over{background:rgba(46,230,255,.14);border-color:var(--c)}
+.fok{display:flex;align-items:center;gap:12px;background:#f2fcf7;border:1px solid rgba(15,138,90,.4);border-radius:12px;padding:12px 14px}
+.fok b{word-break:break-all}
+.sm{position:relative;overflow:hidden}.sm::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#2ee6ff,#ff2e93,#ffe14d)}
+.ri{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(13,15,26,.09);padding-bottom:16px}
+.ri p.s{font-size:14.5px;color:#5b6178}
+.ri strong{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.ri .hap{background:none;border:0;padding:4px 0;color:var(--bad);font:700 13.5px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:underline}
+.lm{position:fixed;inset:0;z-index:60;background:rgba(13,15,26,.45);display:grid;place-items:center;padding:20px}
+.lm>div{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:30px 26px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.spin{width:46px;height:46px;border:5px solid #eceef4;border-top-color:var(--m);border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-footer{text-align:center;color:var(--mute);font-size:12.5px;padding:0 0 26px}
-.produk-row{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-top:8px}
-.produk-row button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--ink2);white-space:nowrap}
-.produk-row button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.produk-row button.lk{color:var(--mute)}
-.tabs .promo{background:var(--m);color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;letter-spacing:.04em}
-.calc s.coret{color:var(--mute)}
-.calc .disk{background:#ffe3f0;color:#c4005f;font-weight:800;font-size:11.5px;padding:1px 6px;border-radius:6px}
-.produk-row button svg{width:14px;height:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0d0f1a;color:#fff;padding:11px 18px;border-radius:12px;font:600 15px "Plus Jakarta Sans",sans-serif;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+.toast.err{background:var(--bad)}
+@media(max-width:980px){.gr{grid-template-columns:minmax(0,1fr)!important}.sm{position:static!important}}
+@media(max-width:640px){.bx{padding:20px}.wr{padding-inline:16px}.or h1{font-size:40px!important}.hd .bt{padding:0 14px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.or *{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<div class="or">
+<header class="hd"><div class="wr" style="display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px"><a href="../" aria-label="Kembali ke beranda" style="display:flex"><img src="../logo.png" alt="Cirrus Digital Printing" width="113" height="40" style="height:40px;width:auto;display:block"></a><a class="bt" data-wa href="#" target="_blank" rel="noopener">Tanya via WhatsApp</a></div></header>
 
-<!-- ikon -->
-<svg width="0" height="0" style="position:absolute">
-  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="i-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="1"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/></symbol>
-  <symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h14M5 15h14M10 3L8 21M16 3l-2 18"/></symbol>
-  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
-  <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h14v12l-6 6H5z"/><path d="M13 21v-6h6"/></symbol>
-  <symbol id="i-form" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/></symbol>
-  <symbol id="i-cloud" viewBox="0 0 24 24" fill="currentColor"><path d="M19 18H7a5 5 0 1 1 1-9.9A6 6 0 0 1 19.6 10 4 4 0 0 1 19 18zm-6-7l-3 3h2v3h2v-3h2z"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
-  <symbol id="i-bulb" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v1a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></symbol>
-  <symbol id="i-cart" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 4l.6 3H21l-2 8H7.4L4.3 2H1v2z"/></symbol>
-  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
-  <symbol id="i-folder" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h6l2 2h10v12H3z"/></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></symbol>
-</svg>
+<main class="wr" style="display:flex;flex-direction:column;gap:28px;padding-top:40px">
+<div style="display:flex;flex-direction:column;gap:10px"><p class="mo">// Order online · banner outdoor</p><h1 style="font-size:48px;line-height:1.02;letter-spacing:-.035em;font-weight:700">Pesan <span class="gt">banner</span></h1><p style="color:#4a5068">Isi dari atas ke bawah. Totalnya ikut berubah di ringkasan.</p></div>
 
-<header>
-  <div class="wrap">
-    <a class="btn sm ghost" href="../"><svg class="i"><use href="#i-back"/></svg><span class="hide-sm">Beranda</span></a>
-    <a href="../"><img class="logo" src="../logo.png" alt="Cirrus Digital Printing"></a>
-    <div class="hdr-right">
-      <a class="btn sm ghost cart-pill" href="#checkout" title="Keranjang"><svg class="i"><use href="#i-cart"/></svg><b id="cartCount">0</b></a>
-      <a class="btn wa sm" id="hdrWa" target="_blank" rel="noopener">Chat WhatsApp</a>
-    </div>
-  </div>
-</header>
+<form id="fOrder" novalidate class="gr" style="display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:20px">
 
-<main class="wrap">
-  <div class="page-head">
-    <div class="cmyk"></div>
-    <h1>Order Pesanan</h1>
-    <p>Pilih jenis cetak, isi ukuran, upload desain, lalu checkout. Bisa pesan beberapa item sekaligus.</p>
-  </div>
-  <div class="produk-row" id="produkRow"></div>
-  <div class="layout">
-    <!-- ================= FORM ORDER ================= -->
-    <section class="card pad">
-      <h2 class="sec-title"><svg><use href="#i-form"/></svg>Form Order</h2>
-      <nav class="tabs" id="jenisTabs"></nav>
-      <div class="lock hide" id="lockBox"><svg><use href="#i-lock"/></svg><span>Untuk produk ini silahkan hubungi WhatsApp.</span><a class="btn wa sm" id="lockWa" target="_blank" rel="noopener">Chat WhatsApp</a></div>
+<section class="bx" aria-labelledby="j1"><h2 id="j1"><span class="n" aria-hidden="true">01</span>Ukuran dan bahan</h2>
+<fieldset><legend class="sr">Jenis banner</legend><div class="opsi" id="jenisList" style="grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))"></div></fieldset>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:16px">
+<div class="fl"><label for="fP">Panjang (cm)</label><input class="in" id="fP" inputmode="decimal" autocomplete="off" placeholder="300" aria-describedby="eP"><p class="er" id="eP" hidden></p></div>
+<div class="fl"><label for="fL">Lebar (cm)</label><input class="in" id="fL" inputmode="decimal" autocomplete="off" placeholder="100" aria-describedby="eL"><p class="er" id="eL" hidden></p></div>
+<div class="fl"><label for="fQ">Jumlah</label><input class="in" id="fQ" inputmode="numeric" autocomplete="off" value="1" aria-describedby="eQ"><p class="er" id="eQ" hidden></p></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px">
+<div class="fl"><label for="fB">Bahan</label><select class="in" id="fB" aria-describedby="eB"><option>Memuat harga…</option></select><p class="er" id="eB" hidden></p></div>
+<div class="fl"><label for="fF">Finishing (gratis)</label><select class="in" id="fF" aria-describedby="eF"><option value="">Pilih finishing</option></select><p class="er" id="eF" hidden></p></div>
+</div>
+<p id="hitungan" aria-live="polite" style="font-size:14.5px;color:#4a5068">Isi panjang dan lebar untuk melihat harganya.</p>
+</section>
 
-      <div class="fgrid" id="formGrid">
-        <label class="f"><span><svg><use href="#i-doc"/></svg>Bahan <em>*</em></span><select class="in" id="fBahan"></select></label>
-        <label class="f"><span><svg><use href="#i-clock"/></svg>Waktu Produksi <em>*</em>
-          <i class="help" tabindex="0">?<span class="tip" id="waktuTip"></span></i></span>
-          <select class="in" id="fWaktu"></select></label>
-        <label class="f"><span><svg><use href="#i-ruler"/></svg>Panjang (cm) <em>*</em></span><input class="in" id="fP" type="number" min="1" inputmode="decimal" placeholder="Masukkan panjang"></label>
-        <label class="f"><span><svg><use href="#i-ruler"/></svg>Lebar (cm) <em>*</em></span><input class="in" id="fL" type="number" min="1" inputmode="decimal" placeholder="Masukkan lebar"></label>
-        <label class="f"><span><svg><use href="#i-hash"/></svg>Jumlah <em>*</em></span><input class="in" id="fQty" type="number" min="1" value="1" inputmode="numeric"></label>
-        <label class="f"><span><svg><use href="#i-tag"/></svg>Harga Satuan</span><input class="in" id="fHarga" readonly value="Rp 0"></label>
-        <label class="f full"><span><svg><use href="#i-tag"/></svg>Total Harga (harga satuan × jumlah)</span><input class="in total-in" id="fTotal" readonly value="Rp 0"></label>
-        <div class="divider full">TAMBAHAN</div>
-        <label class="f full"><span><svg><use href="#i-pen"/></svg>Finishing <em>*</em></span><select class="in" id="fFinish"></select></label>
-        <label class="f full"><span><svg><use href="#i-note"/></svg>Catatan</span><textarea class="in" id="fCatatan" placeholder="Masukkan catatan khusus untuk pesanan ini..."></textarea></label>
-        <div class="calc full" id="calcInfo">Isi panjang & lebar untuk melihat perhitungan harga.</div>
-      </div>
-    </section>
+<section class="bx" aria-labelledby="j2"><h2 id="j2"><span class="n" aria-hidden="true">02</span>Desain</h2>
+<fieldset><legend class="sr">Cara mengirim desain</legend><div class="opsi" style="grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))">
+<label class="pl"><input type="radio" name="desain" value="file" checked><span>Unggah file</span></label>
+<label class="pl"><input type="radio" name="desain" value="link"><span>Tempel link</span></label>
+<label class="pl"><input type="radio" name="desain" value="nanti"><span>Menyusul</span></label></div></fieldset>
+<div id="dFile">
+<div class="drop" id="drop"><div style="flex:1 1 240px"><p style="font-weight:700">Taruh file di sini</p><p style="font-size:14px;color:#5b6178" id="fmtTeks">PDF, AI, CDR, PSD, EPS, TIFF, JPG, PNG, ZIP, atau RAR. Maksimal 25 MB.</p></div><button class="bt" type="button" id="pilihFile" aria-describedby="fmtTeks">Pilih file</button><input type="file" id="fileIn" hidden accept=".pdf,.ai,.cdr,.psd,.eps,.tif,.tiff,.jpg,.jpeg,.png,.zip,.rar"></div>
+<div id="fileOk" style="margin-top:12px" hidden></div>
+<p class="er" id="eFile" role="alert" style="margin-top:8px" hidden></p>
+</div>
+<div id="dLink" class="fl" hidden><label for="fLink">Link desain</label><input class="in" id="fLink" type="url" inputmode="url" placeholder="https://drive.google.com/..." aria-describedby="eLink bLink"><p id="bLink" style="font-size:14px;font-weight:500;color:#5b6178">Pastikan aksesnya dibuka untuk umum.</p><p class="er" id="eLink" hidden></p></div>
+<p id="dNanti" style="color:#4a5068" hidden>Kirim desainnya lewat WhatsApp dengan menyebut kode order.</p>
+<p style="font-size:14.5px;color:#4a5068">Supaya tajam: minimal 150 DPI pada ukuran asli, warna CMYK, dan teks sudah dijadikan outline.</p>
+<div class="fl"><label for="fC">Catatan (boleh kosong)</label><input class="in" id="fC" maxlength="300" autocomplete="off" placeholder="mis. dipasang di pagar, butuh lubang tambahan"></div>
+</section>
 
-    <div style="display:grid;gap:22px">
-      <!-- ================= UPLOAD DESAIN ================= -->
-      <section class="card pad">
-        <h2 class="sec-title"><svg><use href="#i-cloud"/></svg>Upload Desain</h2>
-        <nav class="tabs light" id="upTabs">
-          <button data-u="file" class="on"><svg class="i"><use href="#i-up"/></svg>Upload File</button>
-          <button data-u="link"><svg class="i"><use href="#i-link"/></svg>Link Desain</button>
-        </nav>
-        <div class="up-grid">
-          <div>
-            <div id="upFile">
-              <div class="drop" id="drop">
-                <svg class="big"><use href="#i-cloud"/></svg>
-                <h4>Drag &amp; Drop file desain Anda di sini</h4>
-                <div class="muted" style="font-size:13px;margin-bottom:12px">atau klik untuk memilih file</div>
-                <span class="btn pink sm"><svg class="i"><use href="#i-folder"/></svg>Pilih File</span>
-                <input type="file" id="fileIn" class="hide" accept=".pdf,.ai,.cdr,.psd,.jpg,.jpeg,.png,.zip,.rar,.tif,.tiff,.eps,.svg">
-              </div>
-              <div id="fileOk"></div>
-            </div>
-            <div id="upLink" class="hide">
-              <label class="f"><span><svg><use href="#i-link"/></svg>Link desain</span>
-                <input class="in" id="fLink" type="url" placeholder="https://drive.google.com/..."></label>
-              <p class="muted" style="font-size:12.5px;margin:8px 0 0">Google Drive, Dropbox, WeTransfer, dll. Pastikan akses link sudah dibuka untuk umum.</p>
-            </div>
-          </div>
-          <div class="tips">
-            <h4><svg class="i"><use href="#i-bulb"/></svg>Tips Upload Desain</h4>
-            <ul>
-              <li>Pastikan desain sudah siap cetak</li>
-              <li>Resolusi minimal 150 DPI (ukuran asli) untuk banner, 300 DPI untuk print kecil</li>
-              <li>Gunakan mode warna CMYK agar warna akurat</li>
-              <li>Ubah teks menjadi outline/curve</li>
-            </ul>
-          </div>
-        </div>
-        <div class="formats">
-          <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><svg class="i" style="color:var(--m)"><use href="#i-info"/></svg><b>Format yang diterima:</b></div>
-          PDF, AI, CDR, PSD, EPS, TIFF, JPG, PNG, ZIP, RAR<br>
-          <i>Jika file lebih dari 1 (satu), silakan gabungkan dengan ZIP/RAR.</i>
-          <div style="margin-top:6px"><b>Ukuran maksimal:</b> <span id="maxMb"></span> MB per file · file lebih besar kirim lewat <b>Link Desain</b>.</div>
-        </div>
-      </section>
+<section class="bx" aria-labelledby="j3"><h2 id="j3"><span class="n" aria-hidden="true">03</span>Data pemesan</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px">
+<div class="fl"><label for="fN">Nama lengkap</label><input class="in" id="fN" autocomplete="name" maxlength="60" placeholder="Nama Anda" aria-describedby="eN" required><p class="er" id="eN" hidden></p></div>
+<div class="fl"><label for="fW">No. WhatsApp</label><input class="in" id="fW" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="08xxxxxxxxxx" aria-describedby="eW" required><p class="er" id="eW" hidden></p></div>
+</div>
+<fieldset><legend class="sr">Pengambilan</legend><div class="opsi" style="grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))">
+<label class="pl"><input type="radio" name="ambil" value="Ambil di toko" checked><span>Ambil di toko</span></label>
+<label class="pl"><input type="radio" name="ambil" value="Dikirim"><span>Dikirim<small>Ongkir dihitung admin</small></span></label></div></fieldset>
+<div class="fl" id="dAlamat" hidden><label for="fA">Alamat pengiriman</label><input class="in" id="fA" autocomplete="street-address" maxlength="300" placeholder="Alamat lengkap, patokan, kecamatan" aria-describedby="eA"><p class="er" id="eA" hidden></p></div>
+</section>
+</div>
 
-      <!-- ================= CHECKOUT ================= -->
-      <section class="card pad" id="checkout">
-        <h2 class="sec-title"><svg><use href="#i-cart"/></svg>Checkout</h2>
-        <div class="total-row">
-          <div>
-            <div class="muted" style="font-size:13px;font-weight:600">Total Pesanan</div>
-            <div class="big" id="grandTotal">Rp 0</div>
-            <div class="muted" style="font-size:12.5px" id="grandNote">Belum termasuk biaya pengiriman</div>
-          </div>
-          <div class="acts">
-            <button class="btn" id="btnAdd"><svg class="i"><use href="#i-cart"/></svg>Tambah ke Keranjang</button>
-            <button class="btn pink" id="btnCheckout"><svg class="i"><use href="#i-card"/></svg>Checkout</button>
-          </div>
-        </div>
-        <div class="cart" id="cartList"></div>
-      </section>
-    </div>
-  </div>
+<aside class="bx sm" aria-labelledby="jR" style="position:sticky;top:96px;gap:16px">
+<h2 id="jR">Ringkasan</h2>
+<div id="ringkas" style="display:flex;flex-direction:column;gap:16px"></div>
+<button class="bt" type="button" id="btnTambah" style="min-height:44px">Tambah item lain</button>
+<div style="display:flex;justify-content:space-between;gap:16px"><span>Pengerjaan</span><strong style="text-align:right">2 sampai 3 hari kerja</strong></div>
+<div style="display:flex;justify-content:space-between;gap:16px"><span>Pengambilan</span><strong style="text-align:right" id="rAmbil">Ambil di toko</strong></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid rgba(13,15,26,.17);padding-top:16px"><span class="mo" style="color:#5b6178">Total</span><strong class="gt" id="rTotal" aria-live="polite" style="font:700 34px/1.05 'Space Grotesk',sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums">Rp0</strong></div>
+<p id="rOngkir" style="background:rgba(255,225,77,.18);border-radius:10px;padding:12px 14px;font-size:14.5px" hidden><strong>Jangan transfer dulu.</strong> Tagihan muncul setelah admin mengisi ongkir.</p>
+<p class="er" id="eKirim" role="alert" hidden></p>
+<button class="bt p" type="submit" id="btnBuat" style="min-height:52px;font-size:16px">Buat pesanan</button>
+<p style="font-size:14px;color:#5b6178">Anda mendapat kode order dan langsung melihat tagihannya. Harga akhir dihitung ulang oleh sistem kami. Butuh selesai 1 hari? <a data-wa href="#" target="_blank" rel="noopener">Tanya via WhatsApp</a>.</p>
+</aside>
+</form>
 </main>
-<footer id="foot"></footer>
-<div id="modalRoot"></div>
+<div id="muat" class="lm" role="dialog" aria-modal="true" aria-labelledby="muatJ" hidden><div><span class="spin" aria-hidden="true"></span><p id="muatJ" style="font-weight:800" tabindex="-1">Menyimpan pesanan…</p><p id="muatK" style="font-size:14px;color:#5b6178">Mohon tunggu, jangan tutup halaman ini.</p></div></div>
+</div>
 
 <script>
 /* =================================================================
-   ✏️ UBAH ISI DI SINI SAJA
+   UBAH ISI DI SINI SAJA
    ================================================================= */
-var INFO = {
-  nama:    'Cirrus Digital Printing',
-  wa:      '0881080007701',
-  pesanWa: 'Hallo Cirrus, saya mau order..'
-};
+var INFO = { nama: 'Cirrus Digital Printing', wa: '0881080007701', pesanWa: 'Hallo Cirrus, saya mau order..' };
 
 // Link Apps Script (berakhiran /exec) — pesanan & file desain langsung masuk ke Sheet
 var API_URL = 'https://script.google.com/macros/s/AKfycbwa6lJbvoLVHZXk_RHkzt3ln5Mpf14NIRJbJ2ZeGUEeJ0f078I97wxjutpIHY65lqW7/exec';
+var BERANDA_URL = '../';      // beranda: cek pesanan (#cek) dan sumber harga cadangan
+var MAX_MB = 25, MAX_FILE = 5, MAX_ITEM = 30;
+var FORMAT = /\.(pdf|ai|cdr|psd|eps|tiff?|jpe?g|png|zip|rar)$/i;   // sama dengan daftar yang diterima server
+var WAKTU = 'Standart';       // Express (1 hari) lewat WhatsApp
 
-// Halaman pembayaran (homepage → Pembayaran → Proses Pembayaran)
-var BAYAR_URL = '../';
-
-var MAX_MB = 25;   // batas ukuran file upload
-
-// Waktu produksi — kunci: true → belum bisa dipesan online, diarahkan ke WhatsApp
-var WAKTU = [
-  { nama: 'Standart', ket: '2–3 hari kerja' },
-  { nama: 'Express',  ket: '1 hari kerja — hubungi WhatsApp', kunci: true }
-];
-
-// Jenis cetak & bahan. HARGA, DISKON & daftar bahan diambil otomatis dari Sheet (admin → Daftar Produk):
-// kategori yang diawali "Banner" dengan satuan m² = pilihan bahan. Harga jual 0 → diarahkan ke WhatsApp.
-// Angka di bawah hanya cadangan kalau Sheet belum bisa dihubungi.
-var JENIS = [
-  { id: 'outdoor', nama: 'Print Outdoor', ikon: 'i-sun', produk: ['Banner Outdoor'], minLuas: 1,
-    bahan: [   // harga per m²
-      { nama: 'Flexy China 280 gsm', harga: 25000 },
-      { nama: 'Flexy China 340 gsm', harga: 35000 },
-      { nama: 'Flexy Korea 380 gsm', harga: 55000 },
-      { nama: 'Flexy Korea 440 gsm', harga: 60000 },
-      { nama: 'Flexy Jerman',        harga: 0 }
-    ],
-    finishing: [   // finishing GRATIS (tanpa biaya tambahan)
-      { nama: 'Tanpa finishing (potong pas)' },
-      { nama: 'Mata ayam 4 sudut' },
-      { nama: 'Mata ayam keliling' },
-      { nama: 'Lipat & lem keliling' },
-      { nama: 'Selongsong atas-bawah' }
-    ] },
-  { id: 'indoor', nama: 'Print Indoor', ikon: 'i-home', produk: ['Banner Indoor'], minLuas: 1,
-    bahan: [
-      { nama: 'Flexy China 280 gsm', harga: 0 },
-      { nama: 'Flexy China 340 gsm', harga: 0 },
-      { nama: 'Flexy Korea 380 gsm', harga: 0 },
-      { nama: 'Flexy Korea 440 gsm', harga: 0 },
-      { nama: 'Flexy Jerman',        harga: 0 }
-    ],
-    finishing: [
-      { nama: 'Tanpa finishing (potong pas)' }
-    ] }
-];
+// Finishing gratis per jenis banner. Harga & bahan diambil dari Sheet (admin → Daftar Produk);
+// cadangannya ada di beranda (index.html, #produkCadangan), satu sumber untuk kedua halaman.
+var FINISHING = {
+  'Banner Outdoor': ['Mata ayam 4 sudut', 'Mata ayam keliling', 'Lipat & lem keliling', 'Selongsong atas-bawah', 'Tanpa finishing (potong pas)'],
+  lain: ['Tanpa finishing (potong pas)']
+};
+var KET_JENIS = { 'Banner Outdoor': 'Tahan cuaca', 'Banner Indoor': 'Untuk dalam ruangan' };
 /* ================================================================= */
 
-var S = { jenis: JENIS[0].id, up: 'file', file: null, cart: [], formItem: null };
+var JENIS = [], S = { jenis: '', desain: 'file', file: null, cart: [] };
+var PRODUK_KEY = 'cirrus_produk_v1', CART_KEY = 'cirrus_cart_v2', CUST_KEY = 'cirrus_cust';
 function $(id) { return document.getElementById(id); }
-function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function rp(n) { return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID'); }
+function rp(n) { return 'Rp' + Math.round(Number(n) || 0).toLocaleString('id-ID'); }
 function num(v) { var n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? 0 : n; }
+function m2(x) { return (Math.round(x * 100) / 100).toLocaleString('id-ID') + ' m²'; }
+function mb(b) { return (b / 1048576).toFixed(b > 10485760 ? 0 : 1).replace('.', ','); }
 function waNum(n) { n = String(n).replace(/\D/g, ''); return n.indexOf('0') === 0 ? '62' + n.slice(1) : n; }
 function waLink(t) { return 'https://wa.me/' + waNum(INFO.wa) + '?text=' + encodeURIComponent(t); }
-function jenis() { return JENIS.filter(function (j) { return j.id === S.jenis; })[0]; }
-function toast(m, err) { var t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3500); }
-function ikon(id) { return '<svg class="i"><use href="#' + id + '"/></svg>'; }
-function mb(b) { return (b / 1048576).toFixed(b > 10485760 ? 0 : 1).replace('.', ','); }
-
-$('hdrWa').href = waLink(INFO.pesanWa);
-$('maxMb').textContent = MAX_MB;
-$('foot').textContent = '© ' + new Date().getFullYear() + ' ' + INFO.nama;
-
-/* ---------- keranjang (dimuat lebih dulu) ---------- */
-var CART_KEY = 'cirrus_cart_v2';
-try { S.cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch (e) { S.cart = []; }
-function simpanCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(S.cart.map(function (c) { var x = Object.assign({}, c); delete x.fileObj; return x; }))); } catch (e) {} }
-
-/* ---------- tab jenis cetak ---------- */
-function drawJenisTabs() {
-  $('jenisTabs').innerHTML = JENIS.map(function (j) {
-    var promo = j.bahan.some(function (b) { return b.diskon > 0 && !b.kunci; });
-    return '<button data-j="' + j.id + '">' + ikon(j.ikon) + esc(j.nama) + (promo ? ' <span class="promo">PROMO</span>' : '') + '</button>';
-  }).join('');
+function toast(m, err) { var t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.setAttribute('role', err ? 'alert' : 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3500); }
+function el(tag, at, kids) {
+  var e = document.createElement(tag);
+  if (at) Object.keys(at).forEach(function (k) {
+    var v = at[k]; if (v == null || v === false) return;
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else if (k === 'style') e.style.cssText = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
+  });
+  (kids || []).forEach(function (c) { if (c == null || c === false) return; e.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c); });
+  return e;
 }
-$('jenisTabs').addEventListener('click', function (e) {
-  var b = e.target.closest('button'); if (!b) return;
-  pilihJenis(b.dataset.j);
-  if (jenis().kunci) notifWa(jenis().nama);
-});
-$('fWaktu').innerHTML = WAKTU.map(function (w, i) { return '<option value="' + i + '">' + (w.kunci ? '🔒 ' + esc(w.nama) + ' — hubungi WA' : esc(w.nama)) + '</option>'; }).join('');
-$('fWaktu').addEventListener('change', function () {
-  var w = WAKTU[+this.value];
-  if (w && w.kunci) { this.value = 0; hitung(); notifWa(jenis().nama + ' — ' + w.nama); }
-});
-$('waktuTip').innerHTML = WAKTU.map(function (w) { return '<b>' + esc(w.nama) + '</b>: ' + esc(w.ket); }).join('<br>');
+function isi(node, kids) { node.textContent = ''; kids.forEach(function (c) { if (c) node.appendChild(c); }); }
+function bacaLokal(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function simpanLokal(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+/* ID acak per browser, sama dengan beranda (kunci cirrus_perangkat) */
+function idPerangkat() {
+  var id = bacaLokal('cirrus_perangkat');
+  if (!/^[\w-]{8,64}$/.test(id)) {
+    try { id = crypto.randomUUID(); } catch (e) { id = Date.now().toString(36) + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12); }
+    simpanLokal('cirrus_perangkat', id);
+  }
+  return id;
+}
+var PERANGKAT = idPerangkat();
+function radio(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
 
-function pilihJenis(id) {
+Array.prototype.forEach.call(document.querySelectorAll('[data-wa]'), function (a) { a.href = waLink(INFO.pesanWa); });
+
+/* kartu pilihan (radio): tanda terpilih/nonaktif/fokus lewat kelas, tidak bergantung :has() */
+function tandaiPilihan() {
+  Array.prototype.forEach.call(document.querySelectorAll('.pl'), function (l) {
+    var i = l.querySelector('input'); l.classList.toggle('on', !!(i && i.checked)); l.classList.toggle('mati', !!(i && i.disabled));
+  });
+}
+document.addEventListener('change', function (e) { if (e.target.type === 'radio') tandaiPilihan(); });
+document.addEventListener('focusin', function (e) { if (e.target.type === 'radio' && e.target.matches(':focus-visible')) e.target.closest('.pl').classList.add('fk'); });
+document.addEventListener('focusout', function (e) { if (e.target.type === 'radio') e.target.closest('.pl').classList.remove('fk'); });
+
+/* ---------- pesan salah per kolom ---------- */
+function salah(id, eid, m) { var i = $(id); if (i) i.setAttribute('aria-invalid', 'true'); $(eid).textContent = m; $(eid).hidden = false; }
+function bersih(id, eid) { var i = $(id); if (i) i.removeAttribute('aria-invalid'); $(eid).hidden = true; $(eid).textContent = ''; }
+[['fP', 'eP'], ['fL', 'eL'], ['fQ', 'eQ'], ['fB', 'eB'], ['fF', 'eF'], ['fLink', 'eLink'], ['fN', 'eN'], ['fW', 'eW'], ['fA', 'eA']].forEach(function (x) {
+  $(x[0]).addEventListener('input', function () { bersih(x[0], x[1]); $('eKirim').hidden = true; });
+  $(x[0]).addEventListener('change', function () { bersih(x[0], x[1]); });
+});
+
+/* ---------- keranjang tersimpan (file tidak ikut tersimpan) ---------- */
+try { S.cart = JSON.parse(bacaLokal(CART_KEY) || '[]'); if (!Array.isArray(S.cart)) S.cart = []; } catch (e) { S.cart = []; }
+S.cart = S.cart.filter(function (c) { return c && c.desain && num(c.p) > 0 && num(c.l) > 0; });
+function simpanCart() { simpanLokal(CART_KEY, JSON.stringify(S.cart.map(function (c) { var x = Object.assign({}, c); delete x.fileObj; return x; }))); }
+
+/* ---------- data pemesan tersimpan ---------- */
+(function () { var d = {}; try { d = JSON.parse(bacaLokal(CUST_KEY) || '{}') || {}; } catch (e) {} $('fN').value = String(d.nama || '').slice(0, 60); $('fW').value = String(d.hp || '').slice(0, 20); $('fA').value = String(d.alamat || '').slice(0, 300); })();
+
+/* ---------- jenis & bahan ---------- */
+function jenis() { return JENIS.filter(function (j) { return j.id === S.jenis; })[0]; }
+function drawJenis() {
+  isi($('jenisList'), JENIS.map(function (j) {
+    var inp = el('input', { type: 'radio', name: 'jenis', value: j.id, disabled: !!j.kunci, checked: j.id === S.jenis });
+    inp.addEventListener('change', function () { pilihJenis(j.id); });
+    return el('label', { class: 'pl' }, [inp, el('span', null, [j.nama, el('small', { text: j.kunci ? 'Harga lewat WhatsApp' : (KET_JENIS[j.nama] || 'Pesan online') })])]);
+  }));
+  tandaiPilihan();
+}
+function pilihJenis(id, namaBahan) {
+  var bLama = namaBahan || (jenis() && jenis().bahan[+$('fB').value] || {}).nama, fLama = $('fF').value;
   S.jenis = id;
-  var j = jenis();
-  Array.prototype.forEach.call($('jenisTabs').children, function (b) { b.classList.toggle('on', b.dataset.j === id); });
-  $('fBahan').innerHTML = j.bahan.map(function (b, i) { return '<option value="' + i + '">' + (b.kunci && !j.kunci ? '🔒 ' + esc(b.nama) + ' — hubungi WA' : esc(b.nama) + (b.diskon > 0 ? ' · Diskon ' + b.diskon + '%' : '')) + '</option>'; }).join('');
-  var awal = 0; j.bahan.some(function (b, i) { if (!b.kunci) { awal = i; return true; } });
-  $('fBahan').value = awal; S.bahanTerakhir = awal;
-  $('fFinish').innerHTML = '<option value="">Pilih finishing</option>' + j.finishing.map(function (f, i) { return '<option value="' + i + '">' + esc(f.nama) + '</option>'; }).join('');
-  $('lockBox').classList.toggle('hide', !j.kunci);
-  $('formGrid').classList.toggle('terkunci', !!j.kunci);
-  $('lockWa').href = waLink(INFO.pesanWa + ' (' + j.nama + ')');
+  var j = jenis(); if (!j) return hitung();
+  isi($('fB'), j.bahan.map(function (b, i) {
+    return el('option', { value: String(i), disabled: !!b.kunci, text: b.kunci ? b.nama + ', tanya via WhatsApp' : b.nama + ', ' + rp(b.harga) + '/m²' + (b.diskon > 0 ? ' (diskon ' + b.diskon + '%)' : '') });
+  }));
+  var pilih = -1;
+  j.bahan.forEach(function (b, i) { if (pilih < 0 && !b.kunci && b.nama === bLama) pilih = i; });
+  if (pilih < 0) j.bahan.some(function (b, i) { if (!b.kunci) { pilih = i; return true; } });
+  $('fB').value = String(Math.max(0, pilih)); $('fB').disabled = false;
+  isi($('fF'), [el('option', { value: '', text: 'Pilih finishing' })].concat(j.finishing.map(function (f) { return el('option', { value: f, text: f }); })));
+  if (j.finishing.indexOf(fLama) > -1) $('fF').value = fLama;
   hitung();
 }
-function notifWa(produk) {
-  modal('Hubungi WhatsApp',
-    '<div class="success"><svg class="i" style="width:44px;height:44px;color:#b26a00"><use href="#i-lock"/></svg>' +
-    '<p style="font-size:16px;font-weight:700;margin:10px 0 4px">Untuk produk ini silahkan hubungi WhatsApp</p>' +
-    '<p class="muted" style="margin:0;font-size:13.5px">' + esc(produk) + '</p></div>',
-    '<button class="btn" onclick="tutup()">Tutup</button><a class="btn wa" target="_blank" rel="noopener" href="' + waLink(INFO.pesanWa + ' (' + produk + ')') + '">Chat WhatsApp</a>');
-}
-$('fBahan').addEventListener('change', function () {
-  var j = jenis(), b = j.bahan[+this.value];
-  if (b && b.kunci && !j.kunci) { this.value = S.bahanTerakhir; hitung(); notifWa(j.nama + ' — ' + b.nama); return; }
-  S.bahanTerakhir = +this.value;
-});
 
-/* ---------- perhitungan harga ---------- */
-// Pembulatan luas per lembar: x,0 tetap · x,01–x,50 → x,5 · x,51–x,99 → naik ke (x+1)
-function bulatLuas(t) {
-  var bawah = Math.floor(t + 1e-9), sisa = t - bawah;
-  if (sisa < 1e-9) return bawah;
-  return sisa <= 0.5 + 1e-9 ? bawah + 0.5 : bawah + 1;
-}
-function fmtM2(x) { return (Math.round(x * 100) / 100).toLocaleString('id-ID') + ' m²'; }
+/* ---------- harga ---------- */
+// Pembulatan luas per lembar: x,0 tetap · x,01–x,50 → x,5 · x,51–x,99 → naik ke (x+1). Minimal 1 m².
+function bulatLuas(t) { var bawah = Math.floor(t + 1e-9), sisa = t - bawah; if (sisa < 1e-9) return bawah; return sisa <= 0.5 + 1e-9 ? bawah + 0.5 : bawah + 1; }
+var ITEM = null;
 function hitung() {
-  var j = jenis(), b = j.bahan[+$('fBahan').value] || j.bahan[0];
-  var P = num($('fP').value), L = num($('fL').value), q = Math.max(1, Math.floor(num($('fQty').value)) || 1);
-  var fi = $('fFinish').value === '' ? null : j.finishing[+$('fFinish').value];
-  var w = WAKTU[+$('fWaktu').value] || WAKTU[0];
-  S.formItem = null;
-  if (j.kunci || b.kunci) { $('fHarga').value = '-'; $('fTotal').value = '-'; $('calcInfo').innerHTML = 'Untuk produk ini silahkan hubungi WhatsApp.'; updateGrand(); return null; }
-  if (!P || !L) { $('fHarga').value = 'Rp 0'; $('fTotal').value = 'Rp 0'; $('calcInfo').innerHTML = 'Isi panjang & lebar untuk melihat perhitungan harga.'; updateGrand(); return null; }
-  var luasPcs = P * L / 10000;
-  var luasBulat = bulatLuas(luasPcs), luasHit = Math.max(luasBulat, j.minLuas || 0);
-  var satuan = Math.ceil(luasHit * b.harga / 500) * 500;
-  var total = satuan * q;
-  $('fHarga').value = rp(satuan);
-  $('fTotal').value = rp(total);
-  $('calcInfo').innerHTML =
-    'Luas per lembar <b>' + fmtM2(luasPcs) + '</b>' +
-    (luasHit !== luasPcs ? ' → dihitung <b>' + fmtM2(luasHit) + '</b>' + (luasHit > luasBulat ? ' (minimal order)' : ' (pembulatan)') : '') +
-    '<br>' + fmtM2(luasHit) + ' × ' + (b.diskon > 0 ? '<s class="coret">' + rp(b.jual) + '</s> ' : '') + rp(b.harga) + '/m²' + (b.diskon > 0 ? ' <span class="disk">-' + b.diskon + '%</span>' : '') + ' = <b>' + rp(satuan) + '</b> per lembar' +
-    '<br>' + rp(satuan) + ' × ' + q + ' pcs = <b>' + rp(total) + '</b>' + (fi ? ' · Finishing gratis' : '');
-  S.formItem = { jenis: j.nama, bahan: b.nama, produk: b.produk || (j.produk[0] + ' — ' + b.nama), waktu: w.nama, p: P, l: L, qty: q, luas: luasHit, finishing: fi ? fi.nama : '', harga: satuan, total: total, catatan: $('fCatatan').value.trim() };
-  updateGrand();
-  return S.formItem;
+  var j = jenis(), b = j && j.bahan[+$('fB').value];
+  var P = num($('fP').value), L = num($('fL').value), q = Math.max(1, Math.floor(num($('fQ').value)) || 1);
+  ITEM = null;
+  if (!j) { $('hitungan').textContent = 'Memuat harga…'; return ringkas(); }
+  if (!b || b.kunci) { $('hitungan').textContent = 'Bahan ini harganya lewat WhatsApp.'; return ringkas(); }
+  if (!(P > 0) || !(L > 0)) { $('hitungan').textContent = 'Isi panjang dan lebar untuk melihat harganya.'; return ringkas(); }
+  var luas = P * L / 10000, bulat = bulatLuas(luas), hit = Math.max(bulat, j.minLuas || 0);
+  var satuan = Math.ceil(hit * b.harga / 500) * 500, total = satuan * q;
+  $('hitungan').textContent = 'Luas ' + m2(luas) + (hit !== luas ? ', dihitung ' + m2(hit) + (hit > bulat ? ' (minimal pesan)' : ' (pembulatan)') : '') + '. ' +
+    m2(hit) + ' × ' + rp(b.harga) + ' = ' + rp(satuan) + ' per lembar' + (q > 1 ? ', × ' + q + ' lembar = ' + rp(total) : '') + '.' +
+    (b.diskon > 0 ? ' Sudah termasuk diskon ' + b.diskon + '% dari ' + rp(b.jual) + '/m².' : '');
+  var fi = $('fF').value;
+  ITEM = { jenis: j.nama, bahan: b.nama, produk: b.produk, waktu: WAKTU, p: P, l: L, qty: q, luas: hit, finishing: fi, harga: satuan, total: total, catatan: $('fC').value.trim().slice(0, 300) };
+  ringkas();
+  return ITEM;
 }
-/* Total Pesanan = isi keranjang + item yang sedang diisi di form */
-function updateGrand() {
-  var cart = S.cart.reduce(function (a, c) { return a + c.total; }, 0);
-  var form = S.formItem ? S.formItem.total : 0;
-  $('grandTotal').textContent = rp(cart + form);
-  $('grandNote').textContent = (S.cart.length ? S.cart.length + ' item di keranjang' : 'Keranjang kosong') + (form ? ' + item di form' : '') + ' · belum termasuk ongkir';
-}
-['fBahan', 'fWaktu', 'fP', 'fL', 'fQty', 'fFinish', 'fCatatan'].forEach(function (id) {
-  $(id).addEventListener('input', function () { this.classList.remove('err'); hitung(); });
-  $(id).addEventListener('change', hitung);
-});
+['fP', 'fL', 'fQ', 'fB', 'fF', 'fC'].forEach(function (id) { $(id).addEventListener('input', hitung); $(id).addEventListener('change', hitung); });
 
-/* ---------- upload desain ---------- */
-$('upTabs').addEventListener('click', function (e) {
-  var b = e.target.closest('button'); if (!b) return;
-  S.up = b.dataset.u;
-  Array.prototype.forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); });
-  $('upFile').classList.toggle('hide', S.up !== 'file');
-  $('upLink').classList.toggle('hide', S.up !== 'link');
-});
+/* ---------- ringkasan ---------- */
+function teksDesain(d, adaFile) { return d.tipe === 'file' ? 'File: ' + d.isi + (adaFile ? '' : ' (file hilang setelah halaman dimuat ulang, hapus lalu tambahkan lagi)') : d.tipe === 'link' ? 'Desain lewat link' : 'Desain menyusul'; }
+function ringkas() {
+  var baris = S.cart.map(function (c, i) {
+    var hilang = c.desain.tipe === 'file' && !c.fileObj;
+    return el('div', { class: 'ri' }, [
+      el('div', null, [el('p', { style: 'font-weight:700', text: (i + 1) + '. ' + c.bahan }),
+        el('p', { class: 's', text: num(c.p) + ' × ' + num(c.l) + ' cm, ' + num(c.qty) + ' lembar' }),
+        el('p', { class: 's', text: c.finishing }),
+        el('p', { class: 's', style: hilang ? 'color:#b4123f;font-weight:600' : '', text: teksDesain(c.desain, !hilang) })]),
+      el('div', { style: 'display:flex;flex-direction:column;align-items:flex-end;gap:4px' }, [el('strong', { text: rp(c.total) }),
+        el('button', { type: 'button', class: 'hap', text: 'Hapus', 'aria-label': 'Hapus item ' + (i + 1), onclick: function () { S.cart = S.cart.filter(function (x) { return x.id !== c.id; }); simpanCart(); ringkas(); } })])]);
+  });
+  var j = jenis(), b = j && j.bahan[+$('fB').value];
+  var P = num($('fP').value), L = num($('fL').value), q = Math.max(1, Math.floor(num($('fQ').value)) || 1);
+  baris.push(el('div', { class: 'ri' }, [
+    el('div', null, [el('p', { style: 'font-weight:700', text: (S.cart.length ? (S.cart.length + 1) + '. ' : '') + (b ? b.nama : 'Banner') }),
+      el('p', { class: 's', text: P > 0 && L > 0 ? P + ' × ' + L + ' cm, ' + q + ' lembar' : 'Isi panjang dan lebar' }),
+      $('fF').value ? el('p', { class: 's', text: $('fF').value }) : null]),
+    el('strong', { text: ITEM ? rp(ITEM.total) : 'Rp0' })]));
+  isi($('ringkas'), baris);
+  var tot = S.cart.reduce(function (a, c) { return a + (Number(c.total) || 0); }, 0) + (ITEM ? ITEM.total : 0);
+  $('rTotal').textContent = rp(tot);
+  var kirim = radio('ambil') === 'Dikirim';
+  $('rAmbil').textContent = kirim ? 'Dikirim, ongkir dihitung admin' : 'Ambil di toko';
+  $('rOngkir').hidden = !kirim; $('dAlamat').hidden = !kirim;
+}
+Array.prototype.forEach.call(document.querySelectorAll('input[name=ambil]'), function (r) { r.addEventListener('change', ringkas); });
+
+/* ---------- desain ---------- */
+function tampilDesain() {
+  S.desain = radio('desain');
+  $('dFile').hidden = S.desain !== 'file'; $('dLink').hidden = S.desain !== 'link'; $('dNanti').hidden = S.desain !== 'nanti';
+  $('eFile').hidden = true;
+}
+Array.prototype.forEach.call(document.querySelectorAll('input[name=desain]'), function (r) { r.addEventListener('change', tampilDesain); });
 var drop = $('drop');
-drop.addEventListener('click', function () { $('fileIn').click(); });
+$('pilihFile').addEventListener('click', function () { $('fileIn').click(); });
 $('fileIn').addEventListener('change', function () { if (this.files[0]) setFile(this.files[0]); });
 ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
 ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
 drop.addEventListener('drop', function (e) { var f = e.dataTransfer.files[0]; if (f) setFile(f); });
+function galatFile(m) { $('eFile').textContent = m; $('eFile').hidden = false; }
 function setFile(f) {
-  var ok = /\.(pdf|ai|cdr|psd|eps|tiff?|jpe?g|png|zip|rar|svg)$/i.test(f.name);
-  if (!ok) { toast('Format file tidak didukung', true); return; }
-  if (f.size > MAX_MB * 1048576) { toast('File ' + mb(f.size) + ' MB terlalu besar. Kirim lewat Link Desain.', true); return; }
+  $('eFile').hidden = true;
+  if (!FORMAT.test(f.name)) { $('fileIn').value = ''; return galatFile('Format ' + (f.name.split('.').pop() || 'file') + ' tidak diterima. Pakai PDF, AI, CDR, PSD, EPS, TIFF, JPG, PNG, ZIP, atau RAR.'); }
+  if (f.size > MAX_MB * 1048576) { $('fileIn').value = ''; return galatFile('File ' + mb(f.size) + ' MB terlalu besar (maksimal ' + MAX_MB + ' MB). Kirim lewat Tempel link.'); }
   S.file = f; drawFile();
 }
 function drawFile() {
-  $('fileOk').innerHTML = S.file ? '<div class="file-ok">' + ikon('i-check') + '<div style="flex:1;min-width:0"><b>' + esc(S.file.name) + '</b><div class="muted" style="font-size:12px">' + mb(S.file.size) + ' MB · akan dilampirkan ke item berikutnya</div></div><button class="btn sm" id="rmFile">Hapus</button></div>' : '';
-  if (S.file) $('rmFile').onclick = function () { S.file = null; $('fileIn').value = ''; drawFile(); };
+  if (!S.file) { $('fileOk').hidden = true; isi($('fileOk'), []); return; }
+  $('fileOk').hidden = false;
+  isi($('fileOk'), [el('div', { class: 'fok' }, [el('div', { style: 'flex:1;min-width:0' }, [el('b', { text: S.file.name }), el('p', { style: 'font-size:13.5px;color:#5b6178', text: mb(S.file.size) + ' MB, siap diunggah' })]),
+    el('button', { type: 'button', class: 'bt kc', text: 'Hapus file', onclick: function () { S.file = null; $('fileIn').value = ''; drawFile(); $('pilihFile').focus(); } })])]);
 }
 
-/* ---------- keranjang ---------- */
-function validasi() {
-  if (jenis().kunci) { notifWa(jenis().nama); return false; }
-  var bad = [];
-  if (!num($('fP').value)) bad.push('fP');
-  if (!num($('fL').value)) bad.push('fL');
-  if (!(num($('fQty').value) >= 1)) bad.push('fQty');
-  if ($('fFinish').value === '') bad.push('fFinish');
-  bad.forEach(function (id) { $(id).classList.add('err'); });
-  if (bad.length) { $(bad[0]).focus(); toast(bad.indexOf('fFinish') > -1 && bad.length === 1 ? 'Pilih finishing terlebih dahulu' : 'Lengkapi kolom yang bertanda *', true); }
-  return !bad.length;
-}
-function formTerisi() { return num($('fP').value) || num($('fL').value); }
-
-function tambahItem(diam) {
-  if (!validasi()) return false;
+/* ---------- validasi item yang sedang diisi ---------- */
+function validasiItem() {
+  var j = jenis(), b = j && j.bahan[+$('fB').value], bad = [];
+  if (!j) { toast('Harga belum termuat. Coba muat ulang halaman.', true); return null; }
+  if (!b || b.kunci) { salah('fB', 'eB', 'Pilih bahan yang tersedia, atau tanya via WhatsApp.'); bad.push('fB'); }
+  if (!(num($('fP').value) > 0)) { salah('fP', 'eP', 'Isi panjang dalam cm.'); bad.push('fP'); }
+  if (!(num($('fL').value) > 0)) { salah('fL', 'eL', 'Isi lebar dalam cm.'); bad.push('fL'); }
+  if (!(Math.floor(num($('fQ').value)) >= 1)) { salah('fQ', 'eQ', 'Jumlah minimal 1.'); bad.push('fQ'); }
+  if (!$('fF').value) { salah('fF', 'eF', 'Pilih finishing.'); bad.push('fF'); }
+  var d = null, lk = $('fLink').value.trim();
+  if (S.desain === 'file') { if (S.file) d = { tipe: 'file', isi: S.file.name, ukuran: S.file.size }; else { galatFile('Pilih file desain, atau pilih Tempel link / Menyusul.'); bad.push('pilihFile'); } }
+  else if (S.desain === 'link') { if (/^https?:\/\/\S+$/i.test(lk) && lk.length <= 500) d = { tipe: 'link', isi: lk }; else { salah('fLink', 'eLink', lk ? 'Link harus diawali https://' : 'Tempel link desain, atau pilih Menyusul.'); bad.push('fLink'); } }
+  else d = { tipe: 'menyusul', isi: 'Desain menyusul' };
+  if (bad.length) { $(bad[0]).focus(); return null; }
   var it = Object.assign({}, hitung());
-  if (S.up === 'link' && $('fLink').value.trim()) it.desain = { tipe: 'link', isi: $('fLink').value.trim() };
-  else if (S.up === 'file' && S.file) { it.desain = { tipe: 'file', isi: S.file.name, ukuran: S.file.size }; it.fileObj = S.file; }
-  else it.desain = { tipe: 'menyusul', isi: 'Desain menyusul' };
+  it.qty = Math.floor(num($('fQ').value));
+  it.desain = d; if (d.tipe === 'file') it.fileObj = S.file;
   it.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  S.cart.push(it); simpanCart();
-  // kosongkan form ukuran & desain (pilihan bahan dibiarkan)
-  $('fP').value = ''; $('fL').value = ''; $('fQty').value = 1; $('fCatatan').value = ''; $('fFinish').value = '';
-  S.file = null; $('fileIn').value = ''; $('fLink').value = ''; drawFile(); hitung(); drawCart();
-  if (!diam) toast('Ditambahkan ke keranjang (' + S.cart.length + ' item)');
-  return true;
+  return it;
 }
-function drawCart() {
-  updateGrand();
-  $('cartCount').textContent = S.cart.length;
-  $('cartList').innerHTML = S.cart.length ? S.cart.map(function (c, i) {
-    var d = c.desain.tipe === 'file' ? '📎 ' + esc(c.desain.isi) + (c.fileObj ? '' : ' <span style="color:var(--bad)">(file hilang karena halaman dimuat ulang — hapus item ini lalu tambahkan lagi)</span>') : c.desain.tipe === 'link' ? '🔗 Link desain' : '⏳ Desain menyusul';
-    return '<div class="ci"><span class="no">' + (i + 1) + '</span><div><h4>' + esc(c.jenis) + ' — ' + esc(c.bahan) + '</h4>' +
-      '<div class="meta">' + c.p + ' × ' + c.l + ' cm · ' + c.qty + ' pcs · ' + esc(c.finishing) + ' · ' + esc(c.waktu) + '<br>' + d + (c.catatan ? '<br>📝 ' + esc(c.catatan) : '') + '</div></div>' +
-      '<div><div class="price">' + rp(c.total) + '</div><div class="muted" style="font-size:12px;text-align:right">' + rp(c.harga) + '/pcs</div><div style="text-align:right"><button class="x" data-del="' + c.id + '">Hapus</button></div></div></div>';
-  }).join('') : '<div class="empty">Keranjang masih kosong. Isi form lalu klik <b>Tambah ke Keranjang</b>.</div>';
+function formTerisi() { return num($('fP').value) > 0 || num($('fL').value) > 0 || $('fP').value.trim() || $('fL').value.trim(); }
+function kosongkanItem() {
+  $('fP').value = ''; $('fL').value = ''; $('fQ').value = '1'; $('fC').value = ''; $('fF').value = ''; $('fLink').value = '';
+  S.file = null; $('fileIn').value = ''; drawFile(); hitung();
 }
-$('cartList').addEventListener('click', function (e) {
-  var b = e.target.closest('[data-del]'); if (!b) return;
-  S.cart = S.cart.filter(function (c) { return c.id !== b.dataset.del; }); simpanCart(); drawCart();
-});
-$('btnAdd').addEventListener('click', function () { tambahItem(); });
-$('btnCheckout').addEventListener('click', function () {
-  if (formTerisi()) { if (!tambahItem(true)) return; }
-  if (!S.cart.length) { if (validasi()) toast('Keranjang masih kosong', true); return; }
-  if (S.cart.some(function (c) { return c.desain.tipe === 'file' && !c.fileObj; })) {
-    toast('Ada file desain yang hilang. Hapus item bertanda merah lalu tambahkan lagi.', true); return;
-  }
-  bukaCheckout();
+$('btnTambah').addEventListener('click', function () {
+  if (S.cart.length + 1 >= MAX_ITEM) return toast('Maksimal ' + MAX_ITEM + ' item per pesanan.', true);
+  var it = validasiItem(); if (!it) return;
+  S.cart.push(it); simpanCart(); kosongkanItem();
+  toast('Item ' + S.cart.length + ' disimpan. Isi ukuran item berikutnya.');
+  $('fP').focus();
 });
 
-/* ---------- checkout ---------- */
-function modal(judul, isi, kaki) {
-  $('modalRoot').innerHTML = '<div class="ov" id="ov"><div class="modal"><div class="mh"><h3>' + judul + '</h3><button class="xbtn" id="xM">×</button></div><div class="mb">' + isi + '</div>' + (kaki ? '<div class="mf">' + kaki + '</div>' : '') + '</div></div>';
-  $('xM').onclick = tutup; $('ov').addEventListener('mousedown', function (e) { if (e.target.id === 'ov') tutup(); });
-}
-function tutup() { $('modalRoot').innerHTML = ''; }
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutup(); });
+/* ---------- buat pesanan ---------- */
+function bersihNama(s) { return String(s || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60); }
+$('fOrder').addEventListener('submit', function (e) {
+  e.preventDefault();
+  $('eKirim').hidden = true;
+  var items = S.cart.slice();
+  if (formTerisi() || !items.length) { var it = validasiItem(); if (!it) return; items.push(it); }
+  if (items.some(function (c) { return c.desain.tipe === 'file' && !c.fileObj; })) return galatKirim('Ada file desain yang hilang setelah halaman dimuat ulang. Hapus item bertanda merah di ringkasan lalu tambahkan lagi.');
+  if (items.filter(function (c) { return c.fileObj; }).length > MAX_FILE) return galatKirim('Maksimal ' + MAX_FILE + ' file per pesanan. Gabungkan file dalam ZIP, atau kirim lewat link.');
+  var nama = bersihNama($('fN').value), hp = $('fW').value.trim(), dg = hp.replace(/\D/g, ''), kirim = radio('ambil'), alamat = $('fA').value.replace(/\s+/g, ' ').trim().slice(0, 300), bad = [];
+  if (nama.length < 2) { salah('fN', 'eN', 'Isi nama Anda.'); bad.push('fN'); }
+  else if (/https?:|www\./i.test(nama)) { salah('fN', 'eN', 'Nama tidak boleh berisi link.'); bad.push('fN'); }
+  if (!dg) { salah('fW', 'eW', 'No. WhatsApp wajib diisi.'); bad.push('fW'); }
+  else if (dg.length < 9 || dg.length > 15 || !/^[\d\s+\-().]+$/.test(hp)) { salah('fW', 'eW', 'No. WhatsApp belum benar, contoh 081234567890.'); bad.push('fW'); }
+  if (kirim === 'Dikirim' && alamat.length < 5) { salah('fA', 'eA', 'Isi alamat pengiriman.'); bad.push('fA'); }
+  if (bad.length) { $(bad[0]).focus(); return; }
+  simpanLokal(CUST_KEY, JSON.stringify({ nama: nama, hp: hp, alamat: alamat }));
+  kirimKeServer({ nama: nama, hp: hp, pengambilan: kirim, alamat: kirim === 'Dikirim' ? alamat : '' }, items);
+});
+function galatKirim(m) { $('eKirim').textContent = m; $('eKirim').hidden = false; $('btnBuat').focus(); }
 
-function bukaCheckout() {
-  var tot = S.cart.reduce(function (a, c) { return a + c.total; }, 0);
-  var dataLama = {}; try { dataLama = JSON.parse(localStorage.getItem('cirrus_cust') || '{}'); } catch (e) {}
-  modal('Data Pemesan',
-    '<div class="fgrid">' +
-      '<label class="f full"><span>Nama lengkap <em>*</em></span><input class="in" id="cNama" value="' + esc(dataLama.nama || '') + '" autocomplete="name"></label>' +
-      '<label class="f full"><span>No. WhatsApp <em>*</em></span><input class="in" id="cHp" inputmode="tel" placeholder="08xxxxxxxxxx" value="' + esc(dataLama.hp || '') + '" autocomplete="tel"></label>' +
-      '<div class="full"><span style="display:block;font-weight:700;font-size:14px;margin-bottom:7px">Pengambilan <em style="color:var(--m);font-style:normal">*</em></span>' +
-        '<div class="opt"><label><input type="radio" name="kirim" value="Ambil di toko" checked> Ambil di toko</label><label><input type="radio" name="kirim" value="Dikirim"> Dikirim</label></div></div>' +
-      '<label class="f full hide" id="alamatWrap"><span>Alamat pengiriman <em>*</em></span><textarea class="in" id="cAlamat" placeholder="Alamat lengkap, patokan, kecamatan">' + esc(dataLama.alamat || '') + '</textarea></label>' +
-    '</div>' +
-    '<div style="margin-top:16px;background:#f7f8fb;border-radius:12px;padding:12px 14px">' +
-      S.cart.map(function (c, i) { return '<div class="sum-line"><span>' + (i + 1) + '. ' + esc(c.bahan) + ' ' + c.p + '×' + c.l + ' cm ×' + c.qty + '</span><b>' + rp(c.total) + '</b></div>'; }).join('') +
-      '<div class="sum-line" style="font-size:16px"><b>Total</b><b style="color:var(--m)">' + rp(tot) + '</b></div></div>' +
-    '<p class="hide" id="ketOngkir" style="font-size:13px;margin:12px 0 0;background:#fff4dc;border-radius:12px;padding:10px 14px"><b>Ongkir dihitung admin.</b> Total tagihan muncul di halaman pembayaran setelah ongkir diisi, jadi mohon jangan transfer dulu.</p>' +
-    '<p class="muted" style="font-size:12.5px;margin:12px 0 0">Setelah klik <b>Lanjutkan Pembayaran</b>, pesanan & file desain tersimpan dan Anda diarahkan ke halaman pembayaran.</p>',
-    '<button class="btn" onclick="tutup()">Kembali</button><button class="btn pink" id="btnKirim">' + ikon('i-card') + 'Lanjutkan Pembayaran</button>');
-  Array.prototype.forEach.call(document.querySelectorAll('input[name=kirim]'), function (r) {
-    r.addEventListener('change', function () { var kirim = this.value === 'Dikirim' && this.checked; $('alamatWrap').classList.toggle('hide', !kirim); $('ketOngkir').classList.toggle('hide', !kirim); });
-  });
-  $('btnKirim').onclick = kirimPesanan;
-}
-
-function kirimPesanan() {
-  var nama = $('cNama').value.trim(), hp = $('cHp').value.trim(), kirim = document.querySelector('input[name=kirim]:checked').value, alamat = $('cAlamat').value.trim();
-  if (!nama) { $('cNama').classList.add('err'); $('cNama').focus(); return toast('Isi nama Anda', true); }
-  if (hp.replace(/\D/g, '').length < 9) { $('cHp').classList.add('err'); $('cHp').focus(); return toast('Nomor WhatsApp belum benar', true); }
-  if (kirim === 'Dikirim' && !alamat) { $('cAlamat').classList.add('err'); $('cAlamat').focus(); return toast('Isi alamat pengiriman', true); }
-  try { localStorage.setItem('cirrus_cust', JSON.stringify({ nama: nama, hp: hp, alamat: alamat })); } catch (e) {}
-  var pemesan = { nama: nama, hp: hp, pengambilan: kirim, alamat: kirim === 'Dikirim' ? alamat : '' };
-  kirimKeServer(pemesan);
-}
-
-/* ---------- simpan ke Sheet lalu ke halaman pembayaran ---------- */
-function kirimKeServer(p) {
-  var adaFile = S.cart.some(function (c) { return c.fileObj; });
-  modal('Menyimpan pesanan',
-    '<div class="kirim-load"><div class="spin"></div><b>' + (adaFile ? 'Mengunggah file desain & menyimpan pesanan…' : 'Menyimpan pesanan…') + '</b>' +
-    '<p class="muted" style="margin:6px 0 0;font-size:13px">Mohon tunggu, jangan tutup halaman ini.' + (adaFile ? ' File besar bisa butuh 1–2 menit.' : '') + '</p></div>');
-  $('xM').style.display = 'none';
-  $('ov').replaceWith($('ov').cloneNode(true));   // tidak bisa ditutup selama proses
-
-  var items = S.cart.map(function (c) { var x = Object.assign({}, c); delete x.fileObj; return x; });
+/* ---------- simpan ke Sheet lalu ke halaman cek pesanan ---------- */
+var SIDIK = '', REQ_ID = '';
+function kirimKeServer(p, cart) {
+  var adaFile = cart.some(function (c) { return c.fileObj; });
+  $('muatJ').textContent = adaFile ? 'Mengunggah desain dan menyimpan pesanan…' : 'Menyimpan pesanan…';
+  $('muatK').textContent = 'Mohon tunggu, jangan tutup halaman ini.' + (adaFile ? ' File besar bisa butuh 1–2 menit.' : '');
+  $('muat').hidden = false; $('muatJ').focus(); $('btnBuat').disabled = true;
+  var items = cart.map(function (c) { var x = Object.assign({}, c); delete x.fileObj; return x; });
   // isi pesanan yang sama = ID yang sama, supaya klik ulang saat koneksi putus tidak membuat order dobel
   var sidik = JSON.stringify([p, items]);
-  if (S.sidik !== sidik) { S.sidik = sidik; S.reqId = Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
-  var butuhUpload = S.cart.filter(function (c) { return c.fileObj; });
-  Promise.all(butuhUpload.map(function (c) {
+  if (SIDIK !== sidik) { SIDIK = sidik; REQ_ID = Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+  Promise.all(cart.filter(function (c) { return c.fileObj; }).map(function (c) {
     return new Promise(function (res, rej) {
       var r = new FileReader();
       r.onerror = function () { rej(new Error('Gagal membaca file ' + c.fileObj.name)); };
@@ -592,110 +403,68 @@ function kirimKeServer(p) {
     });
   })).then(function (files) {
     return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ name: 'orderWeb', args: { reqId: S.reqId, pemesan: p, items: items, files: files } }) })
+      body: JSON.stringify({ name: 'orderWeb', args: { reqId: REQ_ID, perangkat: PERANGKAT, pemesan: p, items: items, files: files } }) })
       .then(function (r) { return r.json(); }, function () { throw new Error('Tidak bisa terhubung. Periksa internet lalu coba lagi.'); });
   }).then(function (r) {
     if (!r.ok) throw new Error(r.error || 'Gagal menyimpan pesanan');
-    var hasil = JSON.parse(r.data);
-    S.cart = []; simpanCart(); drawCart();
-    // ke halaman pembayaran — tagihan langsung tampil sesuai nominal checkout
-    location.href = BAYAR_URL + '?kode=' + encodeURIComponent(hasil.kode) + '&hp=' + encodeURIComponent(hasil.hp2) + '&baru=1#proses';
+    var hasil = JSON.parse(r.data), kode = String(hasil.kode || '');
+    var hp4 = String(hasil.hp4 || '').replace(/\D/g, '');
+    if (!/^\d{4}$/.test(hp4)) hp4 = String(p.hp).replace(/\D/g, '').slice(-4);   // cadangan: dari nomor yang diketik
+    if (!/^\d{4}$/.test(kode)) throw new Error('Jawaban server tidak dikenali. Hubungi admin via WhatsApp.');
+    S.cart = []; simpanCart(); S.file = null;
+    try { sessionStorage.setItem('cirrus_order_baru', JSON.stringify({ kode: kode, hp4: hp4, total: Number(hasil.total) || 0 })); } catch (e) {}
+    location.href = BERANDA_URL + '?baru=1#cek';   // kode & HP tidak lewat alamat URL
   }).catch(function (e) {
-    tutup();
-    toast((e && e.message) || 'Gagal menyimpan, coba lagi', true);
+    $('muat').hidden = true; $('btnBuat').disabled = false;
+    galatKirim((e && e.message) || 'Gagal menyimpan, coba lagi.');
   });
 }
 
-/* ---------- menu produk (baris atas) ---------- */
-// "Banner" bisa dipesan online. Produk lain (dari Daftar Produk di Sheet) → diarahkan ke WhatsApp.
-var MENU = [
-  { nama: 'Banner' },
-  { nama: 'Stiker Vinyl',         kunci: true },
-  { nama: 'Stiker Cromo A3+',     kunci: true },
-  { nama: 'Print A3+ Art Carton', kunci: true },
-  { nama: 'Kartu Nama',           kunci: true },
-  { nama: 'X-Banner + Rangka',    kunci: true },
-  { nama: 'Roll Up Banner',       kunci: true }
-];
-function drawMenu() {
-  $('produkRow').innerHTML = MENU.map(function (m, i) {
-    return '<button class="' + (m.kunci ? 'lk' : 'on') + '" data-m="' + i + '">' + (m.kunci ? ikon('i-lock') : '') + esc(m.nama) + '</button>';
-  }).join('');
-}
-$('produkRow').addEventListener('click', function (e) {
-  var b = e.target.closest('button'); if (!b) return;
-  var m = MENU[+b.dataset.m];
-  if (m.kunci) notifWa(m.nama);
-});
-// dari homepage: tombol "Order Sekarang" produk yang dikunci langsung memunculkan notif
-var QP = new URLSearchParams(location.search).get('produk'), QP_SUDAH = false;
-function cekProdukDariHomepage() {
-  if (QP_SUDAH || !QP) return;
-  MENU.forEach(function (m) { if (m.kunci && m.nama === QP) { QP_SUDAH = true; setTimeout(function () { notifWa(m.nama); }, 300); } });
-}
-
-/* ---------- harga dari Sheet (Daftar Produk) ---------- */
-var PRODUK_KEY = 'cirrus_produk_v1';
+/* ---------- harga dari Sheet (Daftar Produk); cadangan dari beranda ---------- */
 function isM2(s) { return /m\s*(²|2)/i.test(String(s || '')); }
-function isBanner(p) { return /^banner/i.test(p.kategori) && isM2(p.satuan); }
-function kunciOtomatis() {
-  JENIS.forEach(function (j) {
-    j.bahan.forEach(function (b) { b.kunci = !(b.harga > 0); if (b.jual == null) b.jual = b.harga; b.diskon = b.diskon || 0; });
-    j.kunci = !j.bahan.some(function (b) { return !b.kunci; });
-  });
-}
+function isBanner(p) { return p && /^banner/i.test(p.kategori) && isM2(p.satuan); }
 function terapkanProduk(list) {
-  if (!list || !list.length) return;
+  if (!Array.isArray(list)) return false;
   var kat = [];
   list.forEach(function (p) { if (isBanner(p) && kat.indexOf(p.kategori) < 0) kat.push(p.kategori); });
-  if (!kat.length) return;
-  var baru = kat.map(function (k) {
-    var lama = JENIS.filter(function (j) { return j.produk[0] === k; })[0];
-    var j = lama || { id: k.toLowerCase().replace(/[^a-z0-9]+/g, '-'), nama: k, ikon: 'i-sun', produk: [k], minLuas: 1, finishing: [{ nama: 'Tanpa finishing (potong pas)' }] };
-    j.bahan = list.filter(function (p) { return p.kategori === k && isBanner(p); }).map(function (p) {
-      var pref = k + ' — ', nm = p.nama.indexOf(pref) === 0 ? p.nama.slice(pref.length) : p.nama;
-      return { nama: nm, produk: p.nama, harga: Number(p.akhir) || 0, jual: Number(p.jual) || 0, diskon: Number(p.diskon) || 0 };
+  if (!kat.length) return false;
+  var bLama = (jenis() && jenis().bahan[+$('fB').value] || {}).nama;
+  JENIS = kat.map(function (k) {
+    var bahan = list.filter(function (p) { return p.kategori === k && isBanner(p); }).map(function (p) {
+      var pref = k + ' — ', nm = String(p.nama).indexOf(pref) === 0 ? String(p.nama).slice(pref.length) : String(p.nama);
+      var h = Number(p.akhir) || 0;
+      return { nama: nm, produk: String(p.nama), harga: h, jual: Number(p.jual) || 0, diskon: Number(p.diskon) || 0, kunci: !(h > 0) };
     });
-    return j;
+    return { id: k.toLowerCase().replace(/[^a-z0-9]+/g, '-'), nama: k, minLuas: 1, finishing: FINISHING[k] || FINISHING.lain, bahan: bahan, kunci: !bahan.some(function (b) { return !b.kunci; }) };
   });
-  JENIS = baru;
-  MENU = [{ nama: 'Banner' }].concat(list.filter(function (p) { return !isBanner(p); }).map(function (p) { return { nama: p.nama, kunci: true }; }));
+  if (!jenis() || jenis().kunci) {
+    var qp = new URLSearchParams(location.search).get('produk') || '', pilih = '';
+    JENIS.forEach(function (j) { if (!pilih && !j.kunci && j.nama === qp) pilih = j.id; });
+    JENIS.forEach(function (j) { if (!pilih && !j.kunci) pilih = j.id; });
+    S.jenis = pilih || JENIS[0].id;
+  }
+  drawJenis(); pilihJenis(S.jenis, bLama);
+  return true;
 }
-function segarkanForm() {
-  var bLama = (jenis() && jenis().bahan[+$('fBahan').value] || {}).nama, fLama = $('fFinish').value;
-  kunciOtomatis(); drawJenisTabs(); drawMenu();
-  if (!jenis()) S.jenis = JENIS[0].id;
-  pilihJenis(S.jenis);
-  var j = jenis();
-  j.bahan.forEach(function (b, i) { if (b.nama === bLama && !b.kunci) { $('fBahan').value = i; S.bahanTerakhir = i; } });
-  if (fLama !== '' && j.finishing[+fLama]) $('fFinish').value = fLama;
-  hitung();
-  cekProdukDariHomepage();
-}
-function muatProduk() {
-  try { terapkanProduk(JSON.parse(localStorage.getItem(PRODUK_KEY) || 'null')); } catch (e) {}
+(function muatProduk() {
+  var dariServer = false, ada = false;
+  try { ada = terapkanProduk(JSON.parse(bacaLokal(PRODUK_KEY) || 'null')); } catch (e) {}
+  fetch(BERANDA_URL, { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) {
+    if (dariServer || ada) return;
+    var n = new DOMParser().parseFromString(t, 'text/html').getElementById('produkCadangan');
+    if (n) ada = terapkanProduk(JSON.parse(n.textContent));
+  }).catch(function () {});
   if (!/^https:\/\/script\.google\.com\//.test(API_URL)) return;
   fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: 'produk', args: {} }) })
     .then(function (r) { return r.json(); })
     .then(function (r) {
       if (!r.ok) return;
       var list = JSON.parse(r.data);
-      try { localStorage.setItem(PRODUK_KEY, JSON.stringify(list)); } catch (e) {}
-      terapkanProduk(list); segarkanForm();
+      if (terapkanProduk(list)) { dariServer = true; ada = true; simpanLokal(PRODUK_KEY, JSON.stringify(list)); }
     }).catch(function () {});
-}
-
-/* ---------- mulai ---------- */
-(function () {
-  muatProduk();   // pakai harga tersimpan dulu, lalu diperbarui dari Sheet
-  kunciOtomatis(); drawJenisTabs(); drawMenu();
-  var pilih = JENIS[0].id;
-  if (QP) JENIS.forEach(function (j) { if (j.produk.indexOf(QP) > -1) pilih = j.id; });
-  pilihJenis(pilih);
-  if (jenis().kunci && QP && jenis().produk.indexOf(QP) > -1) setTimeout(function () { notifWa(jenis().nama); }, 300);
-  drawCart();
-  cekProdukDariHomepage();
 })();
+
+tampilDesain(); hitung(); tandaiPilihan();
 </script>
 </body>
 </html>

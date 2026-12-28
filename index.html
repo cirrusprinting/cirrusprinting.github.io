@@ -50,9 +50,10 @@ a{color:#0e7490}a:hover{color:#d10f72}
 .sp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ln);border-radius:16px;overflow:hidden;margin:8px 0 0}
 .sp3>div{padding:14px 16px;display:flex;flex-direction:column;gap:4px}.sp3>div+div{border-left:1px solid var(--ln)}
 .sp3 dt{color:#5b6178;font-size:11px}.sp3 dd{margin:0;font-weight:700}
-.mq{border-block:1px solid var(--ln);background:rgba(13,15,26,.02);overflow:hidden;white-space:nowrap}
+.mqw{overflow:hidden;padding-block:14px 22px}
+.mq{background:#0d0f1a;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg);margin:4px -20px 0;box-shadow:0 18px 40px -22px rgba(13,15,26,.6)}
 .mq div{display:inline-flex;gap:34px;padding:18px 0;animation:jalan 38s linear infinite;font:700 26px/1 "Space Grotesk",sans-serif;letter-spacing:-.01em}
-.mq span{color:transparent;-webkit-text-stroke:1px rgba(13,15,26,.45)}.mq b{color:var(--c);font-weight:700}
+.mq span{color:#fff}.mq b{color:#2ee6ff;font-weight:700}.mq b:nth-of-type(3n+2){color:#ff2e93}.mq b:nth-of-type(3n){color:#ffd21f}
 @keyframes jalan{to{transform:translateX(-50%)}}
 .sh{display:flex;flex-direction:column;gap:10px}.sh h2{font-size:42px;line-height:1.05;font-weight:700}
 .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(13,15,26,.17);background:rgba(13,15,26,.04);color:#0d0f1a;font:600 14.5px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
@@ -85,7 +86,7 @@ a{color:#0e7490}a:hover{color:#d10f72}
 .fl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
 footer h3.mo{font:700 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em}
 @media(max-width:1020px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.hr{grid-template-columns:minmax(0,1fr)!important}.hr h1{font-size:46px!important}.nv{display:none!important}}
-@media(max-width:640px){.pg{gap:14px}.kd{padding:8px 8px 14px}.pg .bt{padding:0 10px;font-size:13.5px;white-space:normal;text-align:center}.tb{display:none!important}.hr h1{font-size:36px!important}.wr{padding-inline:18px}.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gal figure{grid-column:auto!important}.gal figure:first-child,.gal figure:last-child{grid-column:1/-1!important}.gal img{height:190px}.hb .bt{flex:1 1 100%}.sp3{grid-template-columns:minmax(0,1fr)}.sp3>div+div{border-left:0;border-top:1px solid var(--ln)}.tag{display:none!important}.mq div{font-size:20px}.sh h2{font-size:34px}.hd .bt{padding:0 16px}}
+@media(max-width:640px){.pg{gap:14px}.kd{padding:8px 8px 14px}.pg .bt{padding:0 10px;font-size:13.5px;white-space:normal;text-align:center}.tb{display:none!important}.hr h1{font-size:36px!important}.wr{padding-inline:18px}.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gal figure{grid-column:auto!important}.gal figure:first-child,.gal figure:last-child{grid-column:1/-1!important}.gal img{height:190px}.hb .bt{flex:1 1 100%}.sp3{grid-template-columns:minmax(0,1fr)}.sp3>div+div{border-left:0;border-top:1px solid var(--ln)}.tag{display:none!important}.mq div{font-size:20px}.sh h2{font-size:34px}.hd .wr{gap:8px!important}.hd .bt{padding:0 12px!important;font-size:13.5px!important;min-height:42px}.hd img{height:34px!important}}
 
 /* cek pesanan */
 .ck .in{height:54px;font:700 22px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.2em}
@@ -135,7 +136,7 @@ footer h3.mo{font:700 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-sp
 <header class="hd" id="beranda"><div class="wr" style="display:flex;align-items:center;gap:32px;min-height:76px">
 <a href="#beranda" aria-label="Beranda Cirrus Digital Printing" style="display:flex"><img src="logo.png" alt="Cirrus Digital Printing" width="118" height="42" style="height:42px;width:auto;display:block"></a>
 <nav class="nv" aria-label="Menu utama" style="display:flex;gap:30px;margin-left:16px"><a href="#produk">Produk</a><a href="#cara">Cara pesan</a><a href="#hasil">Hasil cetak</a><a href="#cek">Cek pesanan</a></nav>
-<a class="bt p" data-order href="order/" style="margin-left:auto">Pesan banner</a>
+<a class="bt ad" href="admin/keuangan/" aria-label="Masuk admin" style="margin-left:auto;min-height:42px;padding:0 14px;font-size:14px;gap:7px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Admin</a><a class="bt p" data-order href="order/">Pesan banner</a>
 </div></header>
 
 <main id="isi" tabindex="-1">
@@ -157,14 +158,14 @@ footer h3.mo{font:700 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-sp
 <div style="position:relative;padding:36px 8px">
 <svg class="rg" aria-hidden="true" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.2" style="left:-6px;top:0"><circle cx="17" cy="17" r="8"></circle><path d="M17 0v34M0 17h34"></path></svg>
 <svg class="rg" aria-hidden="true" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.2" style="right:-6px;bottom:0"><circle cx="17" cy="17" r="8"></circle><path d="M17 0v34M0 17h34"></path></svg>
-<img src="foto/hero-banner.png" width="880" height="586" alt="Banner Cirrus Digital Printing terpasang di rangka besi" style="position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(13,15,26,.2))">
+<img src="foto/hero-banner.webp" width="880" height="586" alt="Banner Cirrus Digital Printing terpasang di rangka besi" style="position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(13,15,26,.2))">
 <div class="tag gl" style="left:-18px;bottom:26px"><span class="mo" style="font-size:11px">Banner outdoor</span><strong style="font:700 24px/1.1 'Space Grotesk',sans-serif"><span data-mulai>Rp25.000</span><span style="font-size:14px;color:#5b6178;font-weight:500"> / m²</span></strong></div>
 <div class="tag gl" style="right:-10px;top:10px;flex-direction:row;align-items:center;gap:12px"><div class="cm" aria-hidden="true" style="width:56px;height:8px"><i style="background:#2ee6ff"></i><i style="background:#ff2e93"></i><i style="background:#ffe14d"></i><i style="background:#0d0f1a"></i></div><span class="mo" style="color:#0d0f1a;font-size:11px">CMYK · 1440 DPI</span></div>
 </div>
 </div>
 </section>
 
-<div class="mq" aria-hidden="true"><div><span>Banner outdoor</span><b>✦</b><span>Stiker vinyl</span><b>✦</b><span>Kartu nama</span><b>✦</b><span>X-banner</span><b>✦</b><span>Roll up</span><b>✦</b><span>Print A3+</span><b>✦</b><span>Banner outdoor</span><b>✦</b><span>Stiker vinyl</span><b>✦</b><span>Kartu nama</span><b>✦</b><span>X-banner</span><b>✦</b><span>Roll up</span><b>✦</b><span>Print A3+</span><b>✦</b></div></div>
+<div class="mqw" aria-hidden="true"><div class="mq"><div><span>Banner outdoor</span><b>✦</b><span>Stiker vinyl</span><b>✦</b><span>Kartu nama</span><b>✦</b><span>X-banner</span><b>✦</b><span>Roll up</span><b>✦</b><span>Print A3+</span><b>✦</b><span>Banner outdoor</span><b>✦</b><span>Stiker vinyl</span><b>✦</b><span>Kartu nama</span><b>✦</b><span>X-banner</span><b>✦</b><span>Roll up</span><b>✦</b><span>Print A3+</span><b>✦</b></div></div></div>
 
 <section id="produk" aria-labelledby="jProduk" style="padding-block:88px 80px;scroll-margin-top:80px"><div class="wr" style="display:flex;flex-direction:column;gap:34px">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px">
@@ -207,7 +208,7 @@ footer h3.mo{font:700 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-sp
 <div style="display:flex;flex-direction:column;gap:8px"><h3 class="mo">Hubungi</h3><a data-wa href="#" target="_blank" rel="noopener" style="color:#0d0f1a">WhatsApp <span data-info="waNo"></span></a><a data-ig href="#" target="_blank" rel="noopener" style="color:#0d0f1a">@cirrusdigitalprinting</a></div>
 <div style="display:flex;flex-direction:column;gap:8px"><h3 class="mo">Pembayaran</h3><p style="color:#5b6178">QRIS semua e-wallet dan bank</p><p style="color:#5b6178">DANA <span data-info="dana"></span><br>a.n. <span data-info="danaNama"></span></p></div>
 </div>
-<div class="wr" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(13,15,26,.07);padding-block:18px 28px;font-size:13.5px;color:#5b6178"><span class="mo" style="color:#5b6178;font-size:11px" data-info="copy"></span><a href="admin/" style="color:#5b6178">Masuk admin</a></div>
+<div class="wr" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(13,15,26,.07);padding-block:18px 28px;font-size:13.5px;color:#5b6178"><span class="mo" style="color:#5b6178;font-size:11px" data-info="copy"></span><a href="admin/keuangan/" style="color:#5b6178">Masuk admin</a></div>
 </footer>
 </div>
 
